@@ -1,0 +1,51 @@
+import { type Components, type Theme } from "@mui/material/styles";
+
+declare module '@mui/material/Button' {
+    interface ButtonPropsVariantOverrides {
+        authPrimary: true;
+    }
+}
+
+export const buttonCustomizations: Components<Theme> = {
+    MuiButton: {
+        defaultProps: {
+            disableElevation: true,
+        },
+        styleOverrides: {
+            root: () => ({
+                textTransform: "none",
+                fontWeight: 600,
+            }),
+        },
+        variants: [
+            {
+                props: {
+                    variant: "contained",
+                },
+                style: ({ theme }) => ({
+                    backgroundColor: theme.palette.brand["blue-700"],
+                })
+            },
+            {
+                props: {
+                    variant: "text",
+                },
+                style: ({ theme }) => ({
+                    color: theme.palette.brand["blue-700"],
+                })
+            },
+            {
+                props: {
+                    variant: "authPrimary",
+                },
+                style: ({ theme }) => ({
+                    paddingTop: theme.spacing(1),
+                    paddingBottom: theme.spacing(1),
+                    backgroundColor: theme.palette.brand["blue-700"],
+                    color: theme.palette.common.white,
+                    borderRadius: theme.spacing(12.5),
+                })
+            }
+        ]
+    },
+};

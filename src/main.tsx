@@ -1,9 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
+import AppRouterProvider from './routes/AppRouterProvider.tsx'
+import AppProvider from './components/AppProvider/index.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AppProvider>
+      <AppRouterProvider />
+    </AppProvider>
   </StrictMode>,
 )
