@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router"
 import SignIn from "@module/Authentication/SignIn"
 import SignUp from "@module/Authentication/SignUp"
 import ForgotPassword from "@module/Authentication/ForgotPassword"
+import AuthLayout from "@module/Authentication/components/AuthLayout"
 import { SIGNIN_PATH, SIGNUP_PATH, FORGOT_PASSWORD_PATH } from "../constants"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
@@ -13,17 +14,22 @@ export const useAppRoutes = () => {
 
     const public_routes: BrowserRouter[0] = useMemo(() => [
         {
-            path: SIGNIN_PATH,
-            index: true,
-            element: <SignIn />
-        },
-        {
-            path: SIGNUP_PATH,
-            element: <SignUp />
-        },
-        {
-            path: FORGOT_PASSWORD_PATH,
-            element: <ForgotPassword />
+            element: <AuthLayout />,
+            children: [
+                {
+                    path: SIGNIN_PATH,
+                    index: true,
+                    element: <SignIn />
+                },
+                {
+                    path: SIGNUP_PATH,
+                    element: <SignUp />
+                },
+                {
+                    path: FORGOT_PASSWORD_PATH,
+                    element: <ForgotPassword />
+                }
+            ]
         }
     ], [])
 

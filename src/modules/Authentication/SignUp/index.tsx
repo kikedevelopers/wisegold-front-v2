@@ -13,7 +13,6 @@ const SignUp = () => {
     const navigate = useNavigate()
     const { control, errors, handleSignUp, password, showSuccessMessage, isLoading } = useSignUp()
 
-
     return (
         <>
             <Form onSubmit={handleSignUp}>
@@ -44,12 +43,12 @@ const SignUp = () => {
                         </Stack>
                     ) : (
                         <>
-                            <Box mt={6}>
+                            <Box mt={4}>
                                 <Typography variant="body1" textAlign="center" fontWeight="600">
                                     Create your account on the WiseGold platform.
                                 </Typography>
                             </Box>
-                            <Stack spacing={2} mt={6}>
+                            <Stack spacing={2} mt={4}>
                                 <TextField
                                     autoFocus
                                     isControlled
@@ -104,11 +103,11 @@ const SignUp = () => {
                     )}
 
                     {!showSuccessMessage && (
-                        <Stack mt={6}>
+                        <Stack mt={4}>
                             <Button variant="authPrimary" type="submit" disabled={isLoading}>
                                 {isLoading ? "Creating account..." : "Sign Up"}
                             </Button>
-                            <Stack direction="row" justifyContent="center" my={6}>
+                            <Stack direction="row" justifyContent="center" my={3}>
                                 <Link onClick={() => navigate(SIGNIN_PATH)} sx={{ cursor: 'pointer' }}>
                                     Already registered? <Box component="span" fontWeight="bold">Go to Sign In</Box>
                                 </Link>
