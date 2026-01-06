@@ -7,16 +7,12 @@ import { useSignIn } from "./hooks/useSignIn";
 import Form from "@component/Form";
 import InputPassword from "@component/TextField/components/InputPassword";
 import { useNavigate } from "react-router";
-import { SIGNUP_PATH } from "@/routes/constants";
+import { SIGNUP_PATH, FORGOT_PASSWORD_PATH } from "@/routes/constants";
 
 const SignIn = () => {
     const navigate = useNavigate()
     const { control, errors, handleSignIn, waitAuthUser, rememberAccount, handleAnotherAccount } = useSignIn()
     const hasRememberAccount = !!rememberAccount
-
-    const goToForgetPassword = () => {
-        console.log("Navigate to Forget Password")
-    }
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString)
@@ -89,7 +85,7 @@ const SignIn = () => {
                             <Link onClick={() => navigate(SIGNUP_PATH)} sx={{ cursor: 'pointer' }} >
                                 Not registered? <Box component="span" fontWeight={"bold"} >Create an account.</Box>
                             </Link>
-                            <Link fontWeight={"bold"} onClick={() => goToForgetPassword()} sx={{ cursor: 'pointer' }} >
+                            <Link fontWeight={"bold"} onClick={() => navigate(FORGOT_PASSWORD_PATH)} sx={{ cursor: 'pointer' }} >
                                 Forgot your password?
                             </Link>
                         </Stack>
