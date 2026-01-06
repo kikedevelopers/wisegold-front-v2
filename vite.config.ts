@@ -8,6 +8,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
+      '@': path.resolve(__dirname, './src'),
       '@component': path.resolve(__dirname, './src/components'),
       '@module': path.resolve(__dirname, './src/modules'),
       '@util': path.resolve(__dirname, './src/utils'),

@@ -6,14 +6,13 @@ import Footer from "../components/Footer";
 import { useSignIn } from "./hooks/useSignIn";
 import Form from "@component/Form";
 import InputPassword from "@component/TextField/components/InputPassword";
+import { useNavigate } from "react-router";
+import { SIGNUP_PATH } from "@/routes/constants";
 
 const SignIn = () => {
+    const navigate = useNavigate()
     const { control, errors, handleSignIn, waitAuthUser, rememberAccount, handleAnotherAccount } = useSignIn()
     const hasRememberAccount = !!rememberAccount
-
-    const goToSignUp = () => {
-        console.log("Navigate to Sign Up")
-    }
 
     const goToForgetPassword = () => {
         console.log("Navigate to Forget Password")
@@ -87,7 +86,7 @@ const SignIn = () => {
                             )}
                         </Stack>
                         <Stack direction="row" justifyContent="space-between" my={6} >
-                            <Link onClick={() => goToSignUp()} sx={{ cursor: 'pointer' }} >
+                            <Link onClick={() => navigate(SIGNUP_PATH)} sx={{ cursor: 'pointer' }} >
                                 Not registered? <Box component="span" fontWeight={"bold"} >Create an account.</Box>
                             </Link>
                             <Link fontWeight={"bold"} onClick={() => goToForgetPassword()} sx={{ cursor: 'pointer' }} >
