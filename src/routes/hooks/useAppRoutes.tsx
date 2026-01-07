@@ -5,6 +5,8 @@ import SignUp from "@module/Authentication/SignUp"
 import ForgotPassword from "@module/Authentication/ForgotPassword"
 import AuthLayout from "@module/Authentication/components/AuthLayout"
 import { SIGNIN_PATH, SIGNUP_PATH, FORGOT_PASSWORD_PATH } from "../constants"
+import { loaderGetBrokerCodeBySubDomain } from "../loaders/brokerLoader"
+import PageNotFound from "@component/PagesError/PageNotFound"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -15,6 +17,13 @@ export const useAppRoutes = () => {
     const public_routes: BrowserRouter[0] = useMemo(() => [
         {
             element: <AuthLayout />,
+            loader: async () => {
+                const brokerCode = await loaderGetBrokerCodeBySubDomain()
+                return {
+                    brokerCode
+                }
+            },
+            errorElement: <PageNotFound goHome={false} />,
             children: [
                 {
                     path: SIGNIN_PATH,

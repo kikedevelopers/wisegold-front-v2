@@ -8,10 +8,13 @@ import Form from "@component/Form";
 import InputPassword from "@component/TextField/components/InputPassword";
 import { useNavigate } from "react-router";
 import { SIGNIN_PATH } from "@/routes/constants";
+import Lottie from "lottie-react";
+import successAnimation from "@/styles/animations/success_animation.json";
+import PasswordRulesValidator from "../components/PasswordRulesValidator";
 
 const SignUp = () => {
     const navigate = useNavigate()
-    const { control, errors, handleSignUp, password, showSuccessMessage, isLoading } = useSignUp()
+    const { control, errors, handleSignUp, password, repeatPassword, showSuccessMessage, isLoading } = useSignUp()
 
     return (
         <>
@@ -20,26 +23,25 @@ const SignUp = () => {
                     <BrandLogo />
 
                     {showSuccessMessage ? (
-                        <Stack mt={6} alignItems="center" spacing={3}>
-                            <Box
-                                sx={{
-                                    width: 80,
-                                    height: 80,
-                                    borderRadius: "50%",
-                                    backgroundColor: "#4CAF50",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center"
-                                }}
-                            >
-                                <Typography variant="h4" color="white">✓</Typography>
+                        <Stack mt={4} alignItems="center" >
+                            <Box>
+                                <Lottie
+                                    animationData={successAnimation}
+                                    loop={false}
+                                    style={{
+                                        width: 220,
+                                        height: 220,
+                                    }}
+                                />
                             </Box>
                             <Typography variant="body1" textAlign="center" fontWeight="500">
-                                Your account has been created successfully!
+                                We've sent you an email with a verification link. Please verify your account to continue.
                             </Typography>
-                            <Button variant="authPrimary" onClick={() => navigate(SIGNIN_PATH)}>
-                                Go to Sign In
-                            </Button>
+                            <Box mt={2} mb={6} >
+                                <Button variant="authPrimary" onClick={() => navigate(SIGNIN_PATH)} >
+                                    Go to Sign In
+                                </Button>
+                            </Box>
                         </Stack>
                     ) : (
                         <>
@@ -86,17 +88,7 @@ const SignUp = () => {
                                     }}
                                 />
                                 {password.length >= 1 && (
-                                    <Stack spacing={0.5} mt={1}>
-                                        <Typography variant="caption" color={password.length >= 8 ? "success.main" : "text.secondary"}>
-                                            {password.length >= 8 ? "✓" : "○"} At least 8 characters
-                                        </Typography>
-                                        <Typography variant="caption" color={/[A-Z]/.test(password) ? "success.main" : "text.secondary"}>
-                                            {/[A-Z]/.test(password) ? "✓" : "○"} At least one uppercase letter
-                                        </Typography>
-                                        <Typography variant="caption" color={/[0-9]/.test(password) ? "success.main" : "text.secondary"}>
-                                            {/[0-9]/.test(password) ? "✓" : "○"} At least one number
-                                        </Typography>
-                                    </Stack>
+                                    <PasswordRulesValidator password={password} repeatPassword={repeatPassword} />
                                 )}
                             </Stack>
                         </>

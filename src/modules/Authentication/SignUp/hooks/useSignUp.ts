@@ -1,36 +1,36 @@
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { createSignUpSchema, transformSignUpData } from "../schemas/signUp.schema"
+import { useGetBrokerCodeBySubDomain } from "./useGetBrokerCodeBySubDomain"
+import { useRegisterAsCustomerMutation } from "./useRegisterAsCustomerMutation"
+import { isValidObjectId } from "@util/validation"
 
 export const useSignUp = () => {
+    const brokerData = useGetBrokerCodeBySubDomain()
+    const { broker_code = "" } = (brokerData || {})
+    const registerAsCustomer = useRegisterAsCustomerMutation()
+
     const [showSuccessMessage, setShowSuccessMessage] = useState<boolean>(false)
-    const [isLoading, setIsLoading] = useState<boolean>(false)
 
-    const signUpSchema = z.object({
-        email: z.string().email("Invalid email format"),
-        password: z.string().min(8, "Password must be at least 8 characters"),
-        repeat_password: z.string().min(8, "Password must be at least 8 characters")
-    }).refine((data) => data.password === data.repeat_password, {
-        message: "Passwords do not match",
-        path: ["repeat_password"]
-    })
-
-    type SignUpSchemaType = z.infer<typeof signUpSchema>
+    const schema = createSignUpSchema()
+    type SignUpSchemaType = z.infer<typeof schema>
 
     const {
         control,
         handleSubmit,
         formState: { errors },
-        watch
+        watch,
+        setValue,
     } = useForm<SignUpSchemaType>({
-        resolver: zodResolver(signUpSchema),
+        resolver: zodResolver(schema),
         defaultValues: {
             email: "",
             password: "",
             repeat_password: ""
         },
-        mode: "onChange"
+        mode: "onSubmit"
     })
 
     const password = watch("password")
@@ -38,28 +38,23 @@ export const useSignUp = () => {
 
     const handleSignUp = handleSubmit(async (data) => {
         try {
-            setIsLoading(true)
-            console.log("SignUp data:", data)
-
-            await new Promise(resolve => setTimeout(resolve, 1500))
-
-            const timestamp = new Date().getTime()
-            const mockUser = {
-                id: `user-${timestamp}`,
-                email: data.email,
-                createdAt: new Date().toISOString()
-            }
-
-            localStorage.setItem("registeredUser", JSON.stringify(mockUser))
-
-            setShowSuccessMessage(true)
-
+            const payload = transformSignUpData(data)
+            registerAsCustomer.mutate(payload, {
+                onSuccess: (resp) => {
+                    const customer_id = (resp?.data?.user_id || "")
+                    if ((isValidObjectId(customer_id) === true)) {
+                        setShowSuccessMessage(true)
+                    }
+                }
+            })
         } catch (error) {
             console.log(error)
-        } finally {
-            setIsLoading(false)
         }
     })
+
+    useEffect(() => {
+        setValue("broker_code", String(broker_code))
+    }, [broker_code, setValue])
 
     return {
         control,
@@ -68,6 +63,6 @@ export const useSignUp = () => {
         password,
         repeatPassword,
         showSuccessMessage,
-        isLoading
+        isLoading: registerAsCustomer.isPending
     }
 }
