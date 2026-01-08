@@ -7,12 +7,35 @@ import AuthLayout from "@module/Authentication/components/AuthLayout"
 import { SIGNIN_PATH, SIGNUP_PATH, FORGOT_PASSWORD_PATH } from "../constants"
 import { loaderGetBrokerCodeBySubDomain } from "../loaders/brokerLoader"
 import PageNotFound from "@component/PagesError/PageNotFound"
+import { getToken } from "@util/token"
+import { isValidJWTFormat } from "@/utils/validation"
+import AppLayout from "@module/AppLayout"
+import { loaderGetAuthenticatedUser } from "../loaders/getAuthenticatedUser"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
 export const useAppRoutes = () => {
 
-    // const protected_routes: BrowserRouter[0] = []
+    const access_token = getToken()
+
+    const protected_routes: BrowserRouter[0] = useMemo(() => [
+        {
+            element: <AppLayout />,
+            loader: async () => {
+                const user_data = await loaderGetAuthenticatedUser()
+                return {
+                    user_data,
+                }
+            },
+            children: [
+                {
+                    path: "/",
+                    index: true,
+                    element: <div>Dashboard</div>
+                }
+            ]
+        }
+    ], [])
 
     const public_routes: BrowserRouter[0] = useMemo(() => [
         {
@@ -44,8 +67,11 @@ export const useAppRoutes = () => {
 
 
     const routes = useMemo(() => {
+        if (isValidJWTFormat(access_token || "") === true) {
+            return protected_routes
+        }
         return public_routes
-    }, [public_routes])
+    }, [public_routes, protected_routes, access_token])
 
     return {
         routes

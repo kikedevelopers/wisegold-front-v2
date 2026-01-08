@@ -9,11 +9,19 @@ declare module '@mui/material/styles' {
     interface Palette {
         brand: {
             "blue-700": string;
+            "blue-500": string;
+            whithe: {
+                "900": string;
+            }
         };
     }
     interface PaletteOptions {
         brand?: {
             "blue-700": string;
+            "blue-500": string;
+            whithe?: {
+                "900": string;
+            }
         };
     }
 }
@@ -21,7 +29,11 @@ declare module '@mui/material/styles' {
 const theme = createTheme({
     palette: {
         brand: {
-            "blue-700": "#1A1D4C"
+            "blue-700": "#1A1D4C",
+            "blue-500": "#73A4ED",
+            whithe: {
+                "900": "#FDFDFF"
+            }
         },
         error: {
             main: "#FF0303"

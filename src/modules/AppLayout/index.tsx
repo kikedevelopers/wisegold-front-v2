@@ -1,25 +1,27 @@
-import { Box, Toolbar, Container } from '@mui/material';
+import { Box, Toolbar } from '@mui/material';
+import { Outlet } from 'react-router';
+import Navbar from './components/Navbar';
+import Sidebar from './components/Sidebar';
 
 const AppLayout = () => {
 
   return (
     <Box sx={{ display: 'flex' }}>
+      <Navbar />
+      <Sidebar />
       <Box
         component="main"
         sx={{
-          backgroundColor: (theme) =>
-            theme.palette.mode === 'light'
-              ? theme.palette.grey[100]
-              : theme.palette.grey[900],
+          backgroundColor: "#FFF",
           flexGrow: 1,
           height: '100vh',
           overflow: 'auto',
+          px: 4,
+          py: 2,
         }}
       >
         <Toolbar />
-        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-
-        </Container>
+        <Outlet />
       </Box>
     </Box>
   );
