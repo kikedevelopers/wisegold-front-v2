@@ -1,6 +1,6 @@
 import { USER_TYPES } from "@/utils/constants";
 
-export type AuthenticatedUserType = USER_TYPES[keyof typeof USER_TYPES];
+export type AuthenticatedUserType = "backoffice" | "client" | "broker_account" | "representative";
 
 interface BaseUser {
     _id: string;
@@ -15,6 +15,8 @@ export interface BackofficeUser extends BaseUser {
 
 export interface ClientUser extends BaseUser {
     user_type: USER_TYPES.CLIENT;
+    profile_details: string;
+    identity_verification: string;
     // Agregar campos específicos de client aquí
 }
 

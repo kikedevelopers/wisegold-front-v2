@@ -24,13 +24,28 @@ export const backofficeUserSchema = baseUserApiSchema
 
 export const clientUserSchema = baseUserApiSchema
     .extend({
-        user_type: z.literal(USER_TYPES.CLIENT)
+        user_type: z.literal(USER_TYPES.CLIENT),
+        identity_process: z.enum(["pending", "admin_review_pending", "admin_rejected", "admin_declined"]),
+        is_registered: z.boolean()
     })
-    .transform((data) => ({
-        _id: data.user_id,
-        email: data.email,
-        user_type: data.user_type
-    }))
+    .transform((data) => {
+
+        const identity_process_status = {
+            pending: "PENDING",
+            admin_review_pending: "ADMIN_REVIEW",
+            admin_rejected: "ADMIN_REJECTED",
+            admin_declined: "ADMIN_DECLINED",
+            admin_active: "COMPLETED"
+        }
+
+        return {
+            _id: data.user_id,
+            email: data.email,
+            user_type: data.user_type,
+            profile_details: data.is_registered ? "COMPLETED" : "PENDING",
+            identity_verification: identity_process_status[data.identity_process] ?? "PENDING"
+        }
+    })
 
 export const brokerAccountUserSchema = baseUserApiSchema
     .extend({

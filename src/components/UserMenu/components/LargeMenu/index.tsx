@@ -1,6 +1,8 @@
 import { List, ListItemAvatar, ListItemText, Avatar, styled, ListItemButton, Box } from "@mui/material";
 import type { FC } from "react";
 import type { UserMenuProps } from "../../types";
+import Dropdown from "../Dropdown";
+import { useUserMenu } from "../../hooks/useUserMenu";
 
 const UserMenu = styled(List)(({ theme }) => {
     return {
@@ -41,11 +43,12 @@ const UserMenu = styled(List)(({ theme }) => {
 
 export const LargeMenu: FC<UserMenuProps> = ({ email, role }) => {
     const letter = email?.charAt(0).toUpperCase() || ""
+    const { menuAnchorEl, onOpenMenu, onCloseMenu } = useUserMenu()
 
     return (
         <>
             <UserMenu>
-                <ListItemButton disableRipple>
+                <ListItemButton disableRipple onClick={(event) => onOpenMenu(event.currentTarget)} >
                     <ListItemAvatar>
                         <Avatar sx={{ width: 35, height: 35 }}>
                             <Box>{letter}</Box>
@@ -57,6 +60,10 @@ export const LargeMenu: FC<UserMenuProps> = ({ email, role }) => {
                     />
                 </ListItemButton>
             </UserMenu>
+            <Dropdown
+                parentRef={menuAnchorEl}
+                onClose={onCloseMenu}
+            />
         </>
     )
 }

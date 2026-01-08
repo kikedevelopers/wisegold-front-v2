@@ -2,13 +2,34 @@ import { Box, Toolbar } from '@mui/material';
 import { Outlet } from 'react-router';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
+import { useGetAuthenticatedUser } from '@/hooks/useGetAuthenticatedUser';
+import { useMemo } from 'react';
+import { isCustomerUser } from '@/utils/typeGuards';
 
 const AppLayout = () => {
+  const { data } = useGetAuthenticatedUser()
+
+  const isClientWithProfileComplete = useMemo(() => {
+    if (isCustomerUser(data)) {
+      if (data.profile_details === "COMPLETED" && data.identity_verification === "COMPLETED") {
+        return true
+      }
+    }
+    return false
+  }, [data])
+
+  console.log(isClientWithProfileComplete)
 
   return (
     <Box sx={{ display: 'flex' }}>
       <Navbar />
-      <Sidebar />
+      {isCustomerUser(data) ?
+        <>
+          {isClientWithProfileComplete && <Sidebar />}
+        </>
+        :
+        <Sidebar />
+      }
       <Box
         component="main"
         sx={{
