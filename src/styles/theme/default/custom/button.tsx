@@ -45,7 +45,21 @@ export const buttonCustomizations: Components<Theme> = {
                     color: theme.palette.common.white,
                     borderRadius: theme.spacing(12.5),
                 })
-            }
+            },
+            {
+                props: {
+                    loading: true,
+                },
+                style: ({ theme }) => ({
+                    backgroundColor: "transparent",
+                    borderWidth: 1,
+                    borderStyle: "solid",
+                    borderColor: theme.palette.brand["blue-700"],
+                    "& .MuiButton-loadingIndicator": {
+                        color: theme.palette.brand["blue-700"],
+                    }
+                })
+            },
         ]
     },
 };

@@ -1,86 +1,70 @@
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { createSignInSchema, type SignInSchemaType, transformSignInData } from "../schemas/signIn.schema";
+import { useLoginMutation } from "./useLoginMutation";
+import { useAccountStore } from "../store/signIn.store";
+import { saveToken } from "@util/token";
+import localforage from "localforage";
+import { useState } from "react";
 
 export const useSignIn = () => {
-    const credentialSchema = z.object({
-        email: z.string().email("Invalid email format"),
-        password: z.string().min(8, "Password must be at least 8 characters")
-    })
+    const rememberAccount = useAccountStore((state) => state.rememberAccount)
+    const rememberedAccount = useAccountStore((state) => state.rememberedAccount)
+    const [errorMessage, setErrorMessage] = useState<string>("")
 
-    type CredentialSchemaType = z.infer<typeof credentialSchema>
-    const [rememberAccount, setRememberAccount] = useState<{ email: string, createdAt: string } | undefined>(undefined)
-
-    const hasRememberAccount = useRef<boolean>(false)
+    const loginMutation = useLoginMutation()
+    const schema = createSignInSchema()
 
     const {
         control,
         handleSubmit,
         formState: { errors },
         setValue,
-    } = useForm<CredentialSchemaType>({
-        resolver: zodResolver(credentialSchema),
+    } = useForm<SignInSchemaType>({
+        resolver: zodResolver(schema),
         defaultValues: {
-            email: "",
+            email: (rememberedAccount?.email || ""),
             password: ""
-        }
+        },
+        mode: "onSubmit"
     })
-
-    const reviewRememberedAccount = useCallback(async () => {
-        const mockRememberAccount = localStorage.getItem("rememberAccount")
-        if (mockRememberAccount) {
-            const parsedAccount = JSON.parse(mockRememberAccount)
-            const { success } = credentialSchema.pick({ email: true }).safeParse({ email: parsedAccount?.email })
-
-            if (success === true) {
-                setRememberAccount(parsedAccount as { email: string, createdAt: string })
-                setValue("email", (parsedAccount?.email || ""))
-            }
-        }
-    }, [credentialSchema, setValue, setRememberAccount])
 
     const handleSignIn = handleSubmit(async (data) => {
         try {
-            console.log("SignIn data:", data)
-
-            const timestamp = new Date().getTime()
-            const mockToken = `mock-jwt-token-${timestamp}`
-
-            localStorage.setItem("rememberAccount", JSON.stringify({
-                email: data.email,
-                createdAt: new Date().toISOString()
-            }))
-
-            localStorage.setItem("sessionToken", mockToken)
-
-            alert("Sign in successful! (Mock)")
-            window.location.replace("/")
-
+            setErrorMessage("")
+            const payload = transformSignInData(data)
+            loginMutation.mutate(payload, {
+                onSuccess: async (resp) => {
+                    const token = resp?.data
+                    if (token) {
+                        saveToken(token)
+                        rememberAccount(payload.email)
+                        await localforage.ready()
+                        window.location.replace("/")
+                    }
+                },
+                onError: (error) => {
+                    const { message = "" } = (error || {})
+                    setErrorMessage(message)
+                }
+            })
         } catch (error) {
             console.log(error)
         }
     })
 
-    const handleAnotherAccount = () => {
-        localStorage.removeItem("rememberAccount")
+    const handleUseAnotherAccount = () => {
         setValue("email", "")
-        setRememberAccount(undefined)
+        rememberAccount(null)
     }
-
-    useLayoutEffect(() => {
-        if (hasRememberAccount.current === false) {
-            reviewRememberedAccount()
-        }
-        hasRememberAccount.current = true
-    }, [reviewRememberedAccount])
 
     return {
         control,
         errors,
         handleSignIn,
-        waitAuthUser: false,
-        rememberAccount,
-        handleAnotherAccount,
+        waitAuthUser: loginMutation.isPending,
+        rememberedAccount,
+        handleUseAnotherAccount,
+        errorMessage,
     };
 }

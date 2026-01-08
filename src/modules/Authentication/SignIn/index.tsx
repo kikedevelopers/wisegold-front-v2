@@ -8,20 +8,14 @@ import Form from "@component/Form";
 import InputPassword from "@component/TextField/components/InputPassword";
 import { useNavigate } from "react-router";
 import { SIGNUP_PATH, FORGOT_PASSWORD_PATH } from "@/routes/constants";
+import dayjs from "dayjs";
+import Alert from "@component/Alert";
 
 const SignIn = () => {
     const navigate = useNavigate()
-    const { control, errors, handleSignIn, waitAuthUser, rememberAccount, handleAnotherAccount } = useSignIn()
-    const hasRememberAccount = !!rememberAccount
+    const { control, errors, handleSignIn, waitAuthUser, rememberedAccount, handleUseAnotherAccount, errorMessage } = useSignIn()
 
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString)
-        return date.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        })
-    }
+    const hasRememberAccount = !!rememberedAccount
 
     return (
         <>
@@ -36,11 +30,11 @@ const SignIn = () => {
                     <Stack spacing={2} mt={6} >
                         {hasRememberAccount ?
                             <Stack>
-                                <Typography textAlign={"center"} fontWeight={"500"} variant="body1" >
-                                    {rememberAccount?.email}
+                                <Typography textAlign={"center"} fontWeight={"500"} variant="body1" color={"text.primary"} >
+                                    {rememberedAccount?.email}
                                 </Typography>
-                                <Typography textAlign={"center"} variant="body2" >
-                                    {formatDate(rememberAccount?.createdAt)}
+                                <Typography textAlign={"center"} variant="body2" fontSize={".8rem"} color={"text.secondary"} >
+                                    Last login: {dayjs(rememberedAccount?.createdAt).format("YYYY-MM-DD, HH:mm A")}
                                 </Typography>
                             </Stack>
                             :
@@ -69,14 +63,20 @@ const SignIn = () => {
                                 }
                             }}
                         />
+
+                        {errorMessage && (
+                            <Alert severity="error" >
+                                {errorMessage}
+                            </Alert>
+                        )}
                     </Stack>
                     <Stack mt={6} >
                         <Stack gap={2} >
-                            <Button variant="authPrimary" type="submit" disabled={waitAuthUser} >
+                            <Button variant="authPrimary" type="submit" loading={waitAuthUser} >
                                 Sign In
                             </Button>
                             {hasRememberAccount && (
-                                <Button variant="text" onClick={() => handleAnotherAccount()} >
+                                <Button variant="text" onClick={() => handleUseAnotherAccount()} >
                                     Use another account
                                 </Button>
                             )}
