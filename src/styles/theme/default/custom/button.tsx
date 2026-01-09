@@ -12,9 +12,10 @@ export const buttonCustomizations: Components<Theme> = {
             disableElevation: true,
         },
         styleOverrides: {
-            root: () => ({
+            root: ({ theme }) => ({
                 textTransform: "none",
                 fontWeight: 600,
+                borderRadius: theme.spacing(1.5),
             }),
         },
         variants: [

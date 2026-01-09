@@ -1,0 +1,46 @@
+import { useMemo } from "react"
+import StepCustomer from "../steps/StepCustomer"
+
+export const useSteps = () => {
+
+    const steps = useMemo(() => [
+        {
+            label: "Customer",
+            component: <StepCustomer />
+        },
+        {
+            label: "Nationality",
+            component: <div>Nationality</div>
+        },
+        {
+            label: "Phone",
+            component: <div>Phone</div>
+        },
+        {
+            label: "Employment",
+            component: <div>Employment</div>
+        },
+        {
+            label: "Experience",
+            component: <div>Experience</div>
+        },
+        {
+            label: "Affiliants",
+            component: <div>Affiliants</div>
+        },
+        {
+            label: "Upload ID",
+            component: <div>Upload ID</div>
+        },
+    ].map((step, index) => ({
+        ...step,
+        id: `step-${index + 1}`,
+        index: (index + 1),
+    })), [])
+
+    const stepsLabels = useMemo(() => {
+        return steps.map((step) => step.label)
+    }, [steps])
+
+    return { steps, stepsLabels }
+}

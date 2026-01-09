@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar';
 import { useGetAuthenticatedUser } from '@/hooks/useGetAuthenticatedUser';
 import { useMemo } from 'react';
 import { isCustomerUser } from '@/utils/typeGuards';
+import CustomerProfileForm from '../Customer/components/CustomerProfileForm';
 
 const AppLayout = () => {
   const { data } = useGetAuthenticatedUser()
@@ -42,7 +43,14 @@ const AppLayout = () => {
         }}
       >
         <Toolbar />
-        <Outlet />
+
+        {isCustomerUser(data) ?
+          <>
+            {isClientWithProfileComplete ? <Outlet /> : <CustomerProfileForm />}
+          </>
+          :
+          <Outlet />
+        }
       </Box>
     </Box>
   );

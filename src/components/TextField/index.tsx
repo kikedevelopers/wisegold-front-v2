@@ -15,6 +15,7 @@ const TextField: FC<Props> = ({ isControlled = false, control, controllerName = 
         return (
             <MuiTextField
                 {...props}
+                fullWidth
                 autoComplete={autoComplete}
                 slotProps={{
                     ...props.slotProps,

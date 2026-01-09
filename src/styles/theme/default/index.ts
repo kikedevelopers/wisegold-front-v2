@@ -3,6 +3,7 @@ import { buttonCustomizations } from "./custom/button";
 import { cardCustomizations } from "./custom/cards";
 import { linkCustomizations } from "./custom/link";
 import { textFieldCustomizations } from "./custom/textField";
+import { selectCustomizations } from "./custom/select";
 
 // 1. Extendemos la interfaz de la Paleta
 declare module '@mui/material/styles' {
@@ -43,7 +44,8 @@ const theme = createTheme({
         ...buttonCustomizations,
         ...cardCustomizations,
         ...linkCustomizations,
-        ...textFieldCustomizations
+        ...textFieldCustomizations,
+        ...selectCustomizations
     }
 })
 
