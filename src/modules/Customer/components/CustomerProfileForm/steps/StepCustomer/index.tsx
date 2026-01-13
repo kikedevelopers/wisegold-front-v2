@@ -1,12 +1,14 @@
-
 import { Grid, Stack } from "@mui/material"
 import Subtitle from "../../components/Subtitle"
 import NamePrefixSearch from "@/components/NamePrefixSearch"
 import TextField from "@/components/TextField"
+import { useCustomerProfileForm } from "../../hooks/useCustomerProfileForm"
 
 const StepCustomer = () => {
+    const { control, errors, handleStepCustomerSubmit } = useCustomerProfileForm()
+
     return (
-        <>
+        <form onSubmit={handleStepCustomerSubmit}>
             <Stack spacing={4} >
                 <Grid container spacing={2} >
                     <Grid size={12} >
@@ -16,16 +18,41 @@ const StepCustomer = () => {
                         />
                     </Grid>
                     <Grid size={1.5} >
-                        <NamePrefixSearch />
+                        <NamePrefixSearch
+                            isControlled
+                            control={control}
+                            controllerName="prefix"
+                        />
                     </Grid>
                     <Grid size={3.5} >
-                        <TextField label="First Name" />
+                        <TextField
+                            label="First Name"
+                            isControlled
+                            control={control}
+                            controllerName="first_name"
+                            error={Boolean(errors.first_name)}
+                            helperText={errors.first_name?.message}
+                        />
                     </Grid>
                     <Grid size={3.5} >
-                        <TextField label="Middle Name" />
+                        <TextField
+                            label="Middle Name"
+                            isControlled
+                            control={control}
+                            controllerName="middle_name"
+                            error={Boolean(errors.middle_name)}
+                            helperText={errors.middle_name?.message}
+                        />
                     </Grid>
                     <Grid size={3.5} >
-                        <TextField label="Last Name" />
+                        <TextField
+                            label="Last Name"
+                            isControlled
+                            control={control}
+                            controllerName="last_name"
+                            error={Boolean(errors.last_name)}
+                            helperText={errors.last_name?.message}
+                        />
                     </Grid>
                 </Grid>
                 <Grid container spacing={2} >
@@ -36,11 +63,18 @@ const StepCustomer = () => {
                         />
                     </Grid>
                     <Grid size={3.5} >
-                        <TextField label="Date of Birth" />
+                        <TextField
+                            label="Date of Birth"
+                            isControlled
+                            control={control}
+                            controllerName="date_birth"
+                            error={Boolean(errors.date_birth)}
+                            helperText={errors.date_birth?.message}
+                        />
                     </Grid>
                 </Grid>
             </Stack>
-        </>
+        </form>
     )
 }
 
