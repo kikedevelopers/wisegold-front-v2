@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { CustomerProfileProps } from "../schemas/customerProfile.schema";
+import { legalAge } from "@util/validation";
 
 interface State {
     customer_profile: CustomerProfileProps,
@@ -19,7 +20,7 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
         first_name: "",
         middle_name: "",
         last_name: "",
-        date_birth: "",
+        date_birth: legalAge.getInitialDate(),
     },
     step_config: {
         step_active: 0

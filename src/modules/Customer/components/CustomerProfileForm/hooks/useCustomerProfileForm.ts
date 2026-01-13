@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { createCustomerProfileSchema } from "../schemas/customerProfile.schema"
 import { useCustomerProfileFormStore } from "./useCustomerProfileForm.store"
+import { legalAge } from "@util/validation"
 
 const createStepCustomerSchema = () => {
     const schema = createCustomerProfileSchema()
@@ -36,7 +37,7 @@ export const useCustomerProfileForm = () => {
             first_name: customerProfile.first_name || "",
             middle_name: customerProfile.middle_name || "",
             last_name: customerProfile.last_name || "",
-            date_birth: customerProfile.date_birth || "",
+            date_birth: customerProfile.date_birth || legalAge.getInitialDate() as unknown as string,
         },
         mode: "onSubmit"
     })
@@ -47,7 +48,7 @@ export const useCustomerProfileForm = () => {
             first_name: data.first_name,
             middle_name: data.middle_name ?? "",
             last_name: data.last_name,
-            date_birth: data.date_birth,
+            date_birth: data.date_birth ?? legalAge.getInitialDate(),
         })
         setStepActive(stepActive + 1)
     })

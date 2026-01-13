@@ -34,7 +34,7 @@ const CustomerProfileForm = () => {
                         {stepSelected.component}
                     </Wrapper>
                     <Stack direction={"row"} justifyContent={"flex-end"} mt={2} >
-                        <Button variant="contained" endIcon={<ArrowRightIcon size={18} />} >
+                        <Button type="submit" form="onboarding-form" variant="contained" endIcon={<ArrowRightIcon size={18} />} >
                             Continue
                         </Button>
                     </Stack>

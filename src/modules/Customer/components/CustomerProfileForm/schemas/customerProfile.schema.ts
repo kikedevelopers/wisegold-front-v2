@@ -1,19 +1,20 @@
 import { z } from "zod"
 import prefixData from "@component/NamePrefixSearch/prefix.json"
 import dayjs from "dayjs"
+import { legalAge } from "@/utils/validation"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 
 export const createCustomerProfileSchema = () => z.object({
-    prefix: z.enum(PrefixEnum, { error: "Please select a valid prefix." }),
+    prefix: z.enum(PrefixEnum, { error: "Select a valid prefix." }),
     first_name: z.string().trim().min(1, "First name is required."),
     middle_name: z.string().trim().optional().default(""),
     last_name: z.string().trim().min(1, "Last name is required."),
     date_birth: z
-        .string()
-        .trim()
-        .min(1, "Date of birth is required.")
-        .refine((value) => dayjs(value).isValid(), "Invalid date format"),
+        .instanceof(dayjs as unknown as typeof dayjs.Dayjs)
+        .refine((value) => value.isValid(), "Invalid date format")
+        .refine((value) => legalAge.isValid(value.toISOString()), "You must be at least 18 years old")
+        .default(legalAge.getInitialDate() as unknown as dayjs.Dayjs),
     // contact: {
     //     country_citizenship
     //     country_residency

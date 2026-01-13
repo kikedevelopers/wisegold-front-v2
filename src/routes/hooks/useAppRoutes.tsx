@@ -11,6 +11,7 @@ import { getToken } from "@util/token"
 import { isValidJWTFormat } from "@/utils/validation"
 import AppLayout from "@module/AppLayout"
 import { loaderGetAuthenticatedUser } from "../loaders/getAuthenticatedUser"
+import PagesError from "@component/PagesError"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -27,6 +28,7 @@ export const useAppRoutes = () => {
                     user_data,
                 }
             },
+            errorElement: <PagesError />,
             children: [
                 {
                     path: "/",

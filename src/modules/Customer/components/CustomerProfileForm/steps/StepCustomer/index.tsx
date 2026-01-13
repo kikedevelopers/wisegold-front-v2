@@ -3,12 +3,15 @@ import Subtitle from "../../components/Subtitle"
 import NamePrefixSearch from "@/components/NamePrefixSearch"
 import TextField from "@/components/TextField"
 import { useCustomerProfileForm } from "../../hooks/useCustomerProfileForm"
+import Form from "@component/Form"
+import DatePicker from "@component/DatePicker"
+import { legalAge } from "@util/validation"
 
 const StepCustomer = () => {
     const { control, errors, handleStepCustomerSubmit } = useCustomerProfileForm()
 
     return (
-        <form onSubmit={handleStepCustomerSubmit}>
+        <Form id="onboarding-form" onSubmit={handleStepCustomerSubmit}>
             <Stack spacing={4} >
                 <Grid container spacing={2} >
                     <Grid size={12} >
@@ -63,18 +66,19 @@ const StepCustomer = () => {
                         />
                     </Grid>
                     <Grid size={3.5} >
-                        <TextField
+                        <DatePicker
                             label="Date of Birth"
                             isControlled
                             control={control}
                             controllerName="date_birth"
                             error={Boolean(errors.date_birth)}
                             helperText={errors.date_birth?.message}
+                            maxDate={legalAge.getInitialDate()}
                         />
                     </Grid>
                 </Grid>
             </Stack>
-        </form>
+        </Form>
     )
 }
 
