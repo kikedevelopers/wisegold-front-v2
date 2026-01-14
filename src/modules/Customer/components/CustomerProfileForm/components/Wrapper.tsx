@@ -12,7 +12,7 @@ const Wrapper: FC<Props> = ({ children }) => {
                 px: 4,
                 py: 2,
                 height: "100dvh",
-                maxHeight: "calc(100vh - 400px)",
+                maxHeight: "calc(100vh - 350px)",
             }} >
                 <CardContent>
                     {children}

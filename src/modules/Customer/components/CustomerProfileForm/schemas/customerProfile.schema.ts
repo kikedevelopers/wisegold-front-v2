@@ -2,6 +2,7 @@ import { z } from "zod"
 import prefixData from "@component/NamePrefixSearch/prefix.json"
 import dayjs from "dayjs"
 import { legalAge } from "@/utils/validation"
+import { countrySchema } from "@/shared/country.schema"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 
@@ -15,20 +16,18 @@ export const createCustomerProfileSchema = () => z.object({
         .refine((value) => value.isValid(), "Invalid date format")
         .refine((value) => legalAge.isValid(value.toISOString()), "You must be at least 18 years old")
         .default(legalAge.getInitialDate() as unknown as dayjs.Dayjs),
-    // contact: {
-    //     country_citizenship
-    //     country_residency
-    //     country
-    //     state
-    //     city
-    //     address1
-    //     address2
-    //     zipcode
-    //     mobile_phone
-    //     work_phone
-    //     home_phone
-    // }
-
+    contact: {
+        country_citizenship: countrySchema,
+        country_residency: countrySchema,
+        state: z.any(),
+        city: z.string(),
+        address_1: z.string(),
+        address_2: z.string(),
+        zip_code: z.string(),
+        mobile_phone: z.string(),
+        work_phone: z.string(),
+        home_phone: z.string(),
+    }
 })
 
 export type CustomerProfileProps = z.infer<ReturnType<typeof createCustomerProfileSchema>>

@@ -14,6 +14,10 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import "@fontsource/roboto/900.css";
 
+import i18ncountries from 'i18n-iso-countries';
+import en from 'i18n-iso-countries/langs/en.json';
+i18ncountries.registerLocale(en);
+
 const AppProvider: FC<AppProviderProps> = ({ children }) => {
     return (
         <>
