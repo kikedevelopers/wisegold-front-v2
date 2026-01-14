@@ -4,6 +4,7 @@ import { createCustomerContactSchema, refineCustomerContactSchema } from "../../
 import { z } from "zod"
 import { useCallback } from "react"
 import type { CountrySchemaBase, StateSchemaBase } from "@/shared/country.schema"
+import { useCustomerProfileFormStore } from "../../../hooks/useCustomerProfileForm.store"
 
 const createStepNationalitySchema = () => {
     const schema = createCustomerContactSchema()
@@ -22,6 +23,10 @@ type StepNationalitySchemaType = z.input<ReturnType<typeof createStepNationality
 export const useStepNationality = () => {
     const stepNationalitySchema = createStepNationalitySchema()
 
+    const customer_profile_contact = useCustomerProfileFormStore((state) => state.customer_profile.contact)
+    const setStepContact = useCustomerProfileFormStore((state) => state.setStepContact)
+    const setStepActive = useCustomerProfileFormStore((state) => state.setStepActive)
+
     const {
         control,
         handleSubmit,
@@ -31,14 +36,14 @@ export const useStepNationality = () => {
     } = useForm<StepNationalitySchemaType>({
         resolver: zodResolver(stepNationalitySchema),
         defaultValues: {
-            country_citizenship: null,
+            country_citizenship: (customer_profile_contact?.country_citizenship || null),
             isResidentDifferentFromCitizen: false,
-            country_residency: null,
-            state_residency: null,
-            city_residency: null,
-            address_1: "",
-            address_2: "",
-            zip_code: "",
+            country_residency: (customer_profile_contact?.country_residency || null),
+            state_residency: (customer_profile_contact?.state_residency || null),
+            city_residency: (customer_profile_contact?.city_residency || null),
+            address_1: (customer_profile_contact?.address_1 || ""),
+            address_2: (customer_profile_contact?.address_2 || ""),
+            zip_code: (customer_profile_contact?.zip_code || ""),
         },
         mode: "onSubmit"
     })
@@ -49,7 +54,9 @@ export const useStepNationality = () => {
     const isResidentDifferentFromCitizen = watch("isResidentDifferentFromCitizen")
 
     const handleStepSubmit = handleSubmit((data) => {
-        console.log(data)
+        delete data.isResidentDifferentFromCitizen
+        setStepContact(data)
+        setStepActive(2)
     })
 
     const handleSelectCountryofCitizenship = useCallback((country: CountrySchemaBase) => {
