@@ -27,3 +27,27 @@ export const countrySchema = countrySchemaBase
 
 export type CountrySchema = z.infer<typeof countrySchema>
 export type CountrySchemaBase = z.infer<typeof countrySchemaBase>
+
+
+export const stateSchemaBase = z.object({
+    name: z.string().trim().min(1, "State name is required."),
+    country_code: z.string().trim().min(2, "Country code is required."),
+    code: z.string().trim().min(1, "State code is required."),
+})
+
+export const stateSchema = stateSchemaBase.transform((data) => ({
+    name: data.name,
+    alpha: data.code,
+    country_code: data.country_code,
+}))
+
+export type StateSchema = z.infer<typeof stateSchema>
+export type StateSchemaBase = z.infer<typeof stateSchemaBase>
+
+export const citySchemaBase = z.object({
+    name: z.string().trim().min(1, "City name is required."),
+    country_code: z.string().trim().min(2, "Country code is required."),
+    state_code: z.string().trim().min(1, "State code is required."),
+})
+
+export type CitySchemaBase = z.infer<typeof citySchemaBase>

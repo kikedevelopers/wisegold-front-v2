@@ -1,23 +1,72 @@
-import { z } from "zod"
+import { z, type RefinementCtx } from "zod"
 import prefixData from "@component/NamePrefixSearch/prefix.json"
 import dayjs from "dayjs"
 import { legalAge } from "@/utils/validation"
-import { countrySchemaBase } from "@/shared/country.schema"
+import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/country.schema"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 
 export const createCustomerContactSchema = () => z.object({
     country_citizenship: countrySchemaBase.nullish(),
     country_residency: countrySchemaBase.nullish(),
-    state: z.any(),
-    city: z.string(),
-    address_1: z.string(),
-    address_2: z.string(),
-    zip_code: z.string(),
+    state_residency: stateSchemaBase.nullish(),
+    city_residency: citySchemaBase.nullish(),
+    address_1: z
+        .string()
+        .trim()
+        .min(1, "Address is required."),
+    address_2: z
+        .string()
+        .trim()
+        .optional()
+        .default(""),
+    zip_code: z
+        .string()
+        .trim()
+        .min(1, "Zip code is required."),
     mobile_phone: z.string(),
     work_phone: z.string(),
     home_phone: z.string(),
 })
+
+type CustomerContactProps = z.input<ReturnType<typeof createCustomerContactSchema>>
+
+export const refineCustomerContactSchema = <T extends Partial<CustomerContactProps>>(data: T, ctx: RefinementCtx) => {
+    const { country_citizenship, country_residency, state_residency, city_residency } = data
+
+    if (countrySchemaBase.safeParse(country_citizenship).success === false) {
+        ctx.addIssue({
+            path: ["country_citizenship"],
+            code: "custom",
+            message: "Select a valid country of citizenship.",
+        })
+    }
+
+    if (countrySchemaBase.safeParse(country_residency).success === false) {
+        ctx.addIssue({
+            path: ["country_residency"],
+            code: "custom",
+            message: "Select a valid country of residency.",
+        })
+    }
+
+    if (stateSchemaBase.safeParse(state_residency).success === false) {
+        ctx.addIssue({
+            path: ["state_residency"],
+            code: "custom",
+            message: "Select a valid state of residency.",
+        })
+    }
+
+    if (citySchemaBase.safeParse(city_residency).success === false) {
+        ctx.addIssue({
+            path: ["city_residency"],
+            code: "custom",
+            message: "Select a valid city of residency.",
+        })
+    }
+
+}
 
 export const createCustomerProfileSchema = () => z.object({
     prefix: z.enum(PrefixEnum, { error: "Select a valid prefix." }),

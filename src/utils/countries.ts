@@ -35,16 +35,18 @@ export const getStates = (country_code?: string) => {
     });
 }
 
-export const getCities = (state_code?: string, country_code?: string) => {
-    const filterCity = [
-        state_code?.trim() !== "",
-        (state_code && state_code?.length > 0),
-        country_code?.trim() !== "",
-        (country_code && country_code?.length > 0),
-    ].every((isSuccess) => (isSuccess === true))
-    const cities = filterCity ? City.getCitiesOfState(state_code!, country_code!) : City.getAllCities()
+export const getCities = (countryCode?: string, stateCode?: string) => {
+    const hasValidParams = Boolean(
+        countryCode?.trim() &&
+        stateCode?.trim()
+    )
+    const cities = hasValidParams
+        ? City.getCitiesOfState(countryCode!, stateCode!)
+        : []
 
-    console.log(filterCity, cities)
-
-    return cities
+    return cities?.map((city) => ({
+        name: city.name,
+        country_code: city.countryCode,
+        state_code: city.stateCode,
+    }))
 }

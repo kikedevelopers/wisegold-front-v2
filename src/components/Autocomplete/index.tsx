@@ -9,7 +9,7 @@ interface VirtualizeConfig {
     itemSize?: number
 }
 
-interface Props extends Pick<AutocompleteProps, "filterOptions" | "renderOption" | "slotProps" | "size" | "value" | "onChange" | "onFocus" | "onBlur" | "id" | "open" | "sx" | "getOptionLabel" | "onInputChange" | "defaultValue" | "disablePortal"> {
+interface Props extends Pick<AutocompleteProps, "filterOptions" | "renderOption" | "slotProps" | "size" | "value" | "onChange" | "onFocus" | "onBlur" | "id" | "open" | "sx" | "getOptionLabel" | "onInputChange" | "defaultValue" | "disablePortal" | "disabled"> {
     placeholder?: string
     options: readonly unknown[],
     label?: string,
