@@ -1,5 +1,6 @@
-import { Box, FormControlLabel, styled, Switch, type SwitchProps, type SxProps } from "@mui/material";
+import { Box, FormControlLabel, FormHelperText, styled, Switch, type SwitchProps, type SxProps } from "@mui/material";
 import { type ComponentProps, type FC } from "react";
+import { Controller, type Control } from "react-hook-form";
 
 const IOSSwitch = styled((props: SwitchProps) => (
     <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
@@ -68,42 +69,86 @@ type Props = IOSSwitchProps & {
     variant?: "default" | "descriptive"
     label?: string
     descriptiveSx?: SxProps
+    isControlled?: boolean
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    control?: Control<any>
+    controllerName?: string
+    error?: boolean
+    helperText?: string
 }
 
 export const IosSwitch: FC<Props> = (props) => {
-    const { variant = "default", label = "", descriptiveSx, fullWidth = false, ...rest } = props
+    const {
+        variant = "default",
+        label = "",
+        descriptiveSx,
+        fullWidth = false,
+        isControlled = false,
+        control,
+        controllerName = "",
+        error,
+        helperText,
+        ...rest
+    } = props
 
-    if (variant === "descriptive") {
-        return (
-            <FormControlLabel
-                control={<IOSSwitch {...rest} />}
-                label={
-                    <>
-                        {label && (
-                            <Box fontSize={'.875rem'} color={'text.secondary'} fontFamily={"Roboto"} maxWidth={350} sx={descriptiveSx} >
-                                {label}
-                            </Box>
-                        )}
-                    </>
-                }
-                sx={{
-                    width: fullWidth ? "100%" : undefined,
-                    border: ({ palette }) => `1px solid ${palette.divider}`,
-                    borderRadius: 1,
-                    p: 2,
-                    gap: 2,
-                    margin: 0,
-                }}
-            />
-        )
-    } else {
-        return (
-            <FormControlLabel
-                sx={{ margin: 0, gap: 1 }}
-                control={<IOSSwitch {...rest} />}
-                label={<Box>{label}</Box>}
-            />
-        )
+    const renderSwitch = (checked?: boolean, fieldOnChange?: (checked: boolean) => void) => {
+        const switchProps = isControlled
+            ? { ...rest, checked: checked ?? false, onChange: (e: React.ChangeEvent<HTMLInputElement>) => fieldOnChange?.(e.target.checked) }
+            : rest
+
+        if (variant === "descriptive") {
+            return (
+                <Box>
+                    <FormControlLabel
+                        control={<IOSSwitch {...switchProps} />}
+                        label={
+                            <>
+                                {label && (
+                                    <Box fontSize={'.875rem'} color={'text.secondary'} fontFamily={"Roboto"} maxWidth={350} sx={descriptiveSx} >
+                                        {label}
+                                    </Box>
+                                )}
+                            </>
+                        }
+                        sx={{
+                            width: fullWidth ? "100%" : undefined,
+                            border: ({ palette }) => `1px solid ${error ? palette.error.main : palette.divider}`,
+                            borderRadius: 1,
+                            p: 2,
+                            gap: 2,
+                            margin: 0,
+                        }}
+                    />
+                    {helperText && (
+                        <FormHelperText error={error}>{helperText}</FormHelperText>
+                    )}
+                </Box>
+            )
+        } else {
+            return (
+                <Box>
+                    <FormControlLabel
+                        sx={{ margin: 0, gap: 1 }}
+                        control={<IOSSwitch {...switchProps} />}
+                        label={<Box>{label}</Box>}
+                    />
+                    {helperText && (
+                        <FormHelperText error={error}>{helperText}</FormHelperText>
+                    )}
+                </Box>
+            )
+        }
     }
 
+    if (isControlled === false) {
+        return renderSwitch()
+    }
+
+    return (
+        <Controller
+            name={controllerName}
+            control={control}
+            render={({ field }) => renderSwitch(field.value, field.onChange)}
+        />
+    )
 }

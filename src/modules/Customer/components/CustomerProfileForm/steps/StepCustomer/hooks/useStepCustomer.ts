@@ -1,9 +1,9 @@
+import { useCustomerProfileFormStore } from "../../../hooks/useCustomerProfileForm.store"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { createCustomerProfileSchema } from "../schemas/customerProfile.schema"
-import { useCustomerProfileFormStore } from "./useCustomerProfileForm.store"
+import { createCustomerProfileSchema } from "../../../schemas/customerProfile.schema"
 import { legalAge } from "@util/validation"
+import type z from "zod"
 
 const createStepCustomerSchema = () => {
     const schema = createCustomerProfileSchema()
@@ -18,11 +18,12 @@ const createStepCustomerSchema = () => {
 
 type StepCustomerSchemaType = z.input<ReturnType<typeof createStepCustomerSchema>>
 
-export const useCustomerProfileForm = () => {
+
+export const useStepCustomer = () => {
     const customerProfile = useCustomerProfileFormStore((state) => state.customer_profile)
+
     const setStepCustomer = useCustomerProfileFormStore((state) => state.setStepCustomer)
     const setStepActive = useCustomerProfileFormStore((state) => state.setStepActive)
-    const stepActive = useCustomerProfileFormStore((state) => state.step_config.step_active)
 
     const stepCustomerSchema = createStepCustomerSchema()
 
@@ -50,13 +51,12 @@ export const useCustomerProfileForm = () => {
             last_name: data.last_name,
             date_birth: data.date_birth ?? legalAge.getInitialDate(),
         })
-        setStepActive(stepActive + 1)
+        setStepActive(1)
     })
 
     return {
         control,
         errors,
         handleStepCustomerSubmit,
-        stepActive,
     }
 }

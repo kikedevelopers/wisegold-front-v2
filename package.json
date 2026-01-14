@@ -20,6 +20,7 @@
     "@tanstack/react-query-devtools": "^5.91.2",
     "axios": "^1.13.2",
     "bson": "^7.0.0",
+    "country-state-city": "^3.2.1",
     "dayjs": "^1.11.19",
     "i18n-iso-countries": "^7.14.0",
     "js-cookie": "^3.0.5",

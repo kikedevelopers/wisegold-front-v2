@@ -2,13 +2,13 @@ import { Grid, Stack } from "@mui/material"
 import Subtitle from "../../components/Subtitle"
 import NamePrefixSearch from "@/components/NamePrefixSearch"
 import TextField from "@/components/TextField"
-import { useCustomerProfileForm } from "../../hooks/useCustomerProfileForm"
 import Form from "@component/Form"
 import DatePicker from "@component/DatePicker"
 import { legalAge } from "@util/validation"
+import { useStepCustomer } from "./hooks/useStepCustomer"
 
 const StepCustomer = () => {
-    const { control, errors, handleStepCustomerSubmit } = useCustomerProfileForm()
+    const { control, errors, handleStepCustomerSubmit } = useStepCustomer()
 
     return (
         <Form id="onboarding-form" onSubmit={handleStepCustomerSubmit}>

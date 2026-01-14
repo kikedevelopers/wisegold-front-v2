@@ -2,9 +2,16 @@ import Form from "@component/Form"
 import { Box, Grid, Stack, TextField, } from "@mui/material"
 import Subtitle from "../../components/Subtitle"
 import CountrySearch from "@component/CountrySearch"
+import StateSearch from "@component/CountrySearch/components/StateSearch"
+import CitySearch from "@component/CountrySearch/components/CitySearch"
 import { IosSwitch } from "@component/Switch"
+import { useStepNationality } from "./hooks/useStepCustomer"
+import { countrySchemaBase, type CountrySchemaBase } from "@/shared/country.schema"
 
 const StepNationality = () => {
+    const { handleSelectCountryofCitizenship, country_citizenship, isResidentDifferentFromCitizen, control, errors } = useStepNationality()
+    const isValidCountryCitizenship = countrySchemaBase.safeParse(country_citizenship).success
+
     return (
         <>
             <Form id="onboarding-form" onSubmit={() => null}>
@@ -17,19 +24,41 @@ const StepNationality = () => {
                         </Grid>
                         <Grid size={12} >
                             <Box maxWidth={380} >
-                                <CountrySearch />
+                                <CountrySearch
+                                    value={country_citizenship}
+                                    onChange={(_, option) => handleSelectCountryofCitizenship(option as CountrySchemaBase)}
+                                    controllerName="country_citizenship"
+                                    error={Boolean(errors.country_citizenship)}
+                                    helperText={errors.country_citizenship?.message}
+                                />
                             </Box>
                         </Grid>
-                        <Grid size={12} >
-                            <IosSwitch
-                                label="Is your current country of residence different from your country of citizenship?"
-                            />
-                        </Grid>
-                        <Grid size={12} >
-                            <Box maxWidth={380} >
-                                <CountrySearch />
-                            </Box>
-                        </Grid>
+                        {isValidCountryCitizenship && (
+                            <Grid size={12} >
+                                <IosSwitch
+                                    value={isResidentDifferentFromCitizen}
+                                    label="Is your current country of residence different from your country of citizenship?"
+                                    isControlled
+                                    control={control}
+                                    controllerName="isResidentDifferentFromCitizen"
+                                    error={Boolean(errors.isResidentDifferentFromCitizen)}
+                                    helperText={errors.isResidentDifferentFromCitizen?.message}
+                                />
+                            </Grid>
+                        )}
+                        {isResidentDifferentFromCitizen && (
+                            <Grid size={12} >
+                                <Box maxWidth={380} >
+                                    <CountrySearch
+                                        isControlled
+                                        control={control}
+                                        controllerName="country_residency"
+                                        error={Boolean(errors.country_residency)}
+                                        helperText={errors.country_residency?.message}
+                                    />
+                                </Box>
+                            </Grid>
+                        )}
                     </Grid>
                     <Grid container spacing={2} >
                         <Grid size={12} >
@@ -39,10 +68,10 @@ const StepNationality = () => {
                             />
                         </Grid>
                         <Grid size={4} >
-                            <CountrySearch />
+                            <StateSearch />
                         </Grid>
                         <Grid size={6} >
-                            <CountrySearch />
+                            {/* <CitySearch /> */}
                         </Grid>
                         <Grid offset={1} />
                         <Grid size={4} >

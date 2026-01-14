@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const countrySchema = z.object({
+export const countrySchemaBase = z.object({
     name: z
         .string()
         .trim()
@@ -18,9 +18,12 @@ export const countrySchema = z.object({
         .optional()
         .default(""),
 })
+
+export const countrySchema = countrySchemaBase
     .transform((data) => ({
         name: data.name,
         alpha: data.alpha_2,
     }))
 
 export type CountrySchema = z.infer<typeof countrySchema>
+export type CountrySchemaBase = z.infer<typeof countrySchemaBase>
