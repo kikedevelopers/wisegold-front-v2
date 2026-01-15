@@ -27,4 +27,4 @@ Cuando el usuario solicite crear un commit:
    git add .
 2. Crear un commit con un mensaje **en inglés** y de forma general, detallado con cada cambio realizado, especifaca cada cambio pero cada punto de forma corta.
 3. Si el usuario proporciona un mensaje específico en inglés, usarlo tal cual, pero siempre incluyendo **todos los cambios**.
-4. Al completar el commit, hacer un push al repositorio remoto.
+4. **NO** hacer push automático al repositorio remoto. El usuario decidirá cuándo hacer push.

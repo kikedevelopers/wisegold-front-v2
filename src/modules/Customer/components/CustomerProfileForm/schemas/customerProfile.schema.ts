@@ -3,6 +3,7 @@ import prefixData from "@component/NamePrefixSearch/prefix.json"
 import dayjs from "dayjs"
 import { legalAge } from "@/utils/validation"
 import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/country.schema"
+import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 
@@ -24,9 +25,9 @@ export const createCustomerContactSchema = () => z.object({
         .string()
         .trim()
         .min(1, "Zip code is required."),
-    mobile_phone: z.string(),
-    work_phone: z.string(),
-    home_phone: z.string(),
+    mobile_phone: phoneNumberSchema.nullish(),
+    work_phone: phoneNumberSchema.nullish(),
+    home_phone: phoneNumberSchema.nullish(),
 })
 
 type CustomerContactProps = z.input<ReturnType<typeof createCustomerContactSchema>>

@@ -11,8 +11,9 @@ const Wrapper: FC<Props> = ({ children }) => {
             <Card variant="outlined" sx={{
                 px: 4,
                 py: 2,
-                height: "100dvh",
-                maxHeight: "calc(100vh - 350px)",
+                // height: "100dvh",
+                maxHeight: "calc(100vh - 310px)",
+                paddingY: 4,
             }} >
                 <CardContent>
                     {children}

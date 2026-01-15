@@ -5,12 +5,19 @@ import Wrapper from "./components/Wrapper"
 import { ArrowRightIcon } from "lucide-react"
 import { useSteps } from "./hooks/useSteps"
 import { useCustomerProfileFormStore } from "./hooks/useCustomerProfileForm.store"
+import { useShallow } from "zustand/shallow"
 
 const CustomerProfileForm = () => {
-    const { step_config } = useCustomerProfileFormStore()
+    const { step_config, customer_profile } = useCustomerProfileFormStore(useShallow((state) => ({
+        step_config: state.step_config,
+        customer_profile: state.customer_profile
+    })))
+    const setBackStep = useCustomerProfileFormStore((state) => state.setBackStep)
     const { data } = useGetAuthenticatedUser()
     const { stepsLabels, steps } = useSteps()
     const stepSelected = steps[step_config.step_active]
+
+    console.log("Customer Profile Form", customer_profile)
 
     return (
         <>
@@ -33,7 +40,12 @@ const CustomerProfileForm = () => {
                     <Wrapper>
                         {stepSelected.component}
                     </Wrapper>
-                    <Stack direction={"row"} justifyContent={"flex-end"} mt={2} >
+                    <Stack direction={"row"} justifyContent={step_config.step_active === 0 ? "flex-end" : "space-between"} mt={2} >
+                        {(step_config.step_active > 0) && (
+                            <Button variant="outlined" endIcon={<ArrowRightIcon size={18} />} onClick={setBackStep}>
+                                Back
+                            </Button>
+                        )}
                         <Button type="submit" form="onboarding-form" variant="contained" endIcon={<ArrowRightIcon size={18} />} >
                             Continue
                         </Button>

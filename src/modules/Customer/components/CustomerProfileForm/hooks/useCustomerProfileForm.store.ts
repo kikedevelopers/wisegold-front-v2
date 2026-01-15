@@ -12,7 +12,9 @@ interface State {
 interface Actions {
     setStepCustomer: (props: Pick<CustomerProfileProps, "prefix" | "first_name" | "middle_name" | "last_name" | "date_birth">) => void
     setStepContact: (props: Omit<CustomerProfileProps["contact"], "mobile_phone" | "work_phone" | "home_phone">) => void
+    setStepPhone: (props: Pick<CustomerProfileProps["contact"], "mobile_phone" | "work_phone" | "home_phone">) => void
     setStepActive: (step: number) => void
+    setBackStep: () => void
 }
 
 export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
@@ -30,9 +32,9 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
             address_1: "",
             address_2: "",
             zip_code: "",
-            mobile_phone: "",
-            work_phone: "",
-            home_phone: "",
+            mobile_phone: null,
+            work_phone: null,
+            home_phone: null,
         }
     },
     step_config: {
@@ -59,6 +61,18 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
             }
         }))
     },
+    setStepPhone: (props) => {
+        set((state) => ({
+            ...state,
+            customer_profile: {
+                ...state.customer_profile,
+                contact: {
+                    ...state.customer_profile.contact,
+                    ...props,
+                }
+            }
+        }))
+    },
     setStepActive: (step: number) => {
         set((state) => ({
             ...state,
@@ -67,5 +81,16 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
                 step_active: step,
             }
         }))
-    }
+    },
+    setBackStep: () => set((state) => {
+        const newStep = (state.step_config.step_active - 1)
+        const step = (newStep === 0) ? 0 : newStep
+        return {
+            ...state,
+            step_config: {
+                ...state.step_config,
+                step_active: step,
+            }
+        }
+    })
 }))

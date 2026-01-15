@@ -1,5 +1,6 @@
 import countries from "i18n-iso-countries";
 import { City, State } from "country-state-city";
+import { getCountryCallingCode, type CountryCode } from 'libphonenumber-js';
 
 export interface CountryItem {
     alpha_3: string
@@ -49,4 +50,27 @@ export const getCities = (countryCode?: string, stateCode?: string) => {
         country_code: city.countryCode,
         state_code: city.stateCode,
     }))
+}
+
+export const getCountryCallingCodes = () => {
+    const countries = getCountries()
+    const countriesCallingCodes = countries.map((country) => {
+        const country_code = country.alpha_2
+
+        try {
+            const calling_code = getCountryCallingCode(country_code as CountryCode)
+            return {
+                name: country.name,
+                alpha: country.alpha_2,
+                flag: country.flag,
+                calling_code: calling_code,
+            }
+        } catch {
+            //
+        }
+    })
+        .filter((item) => Boolean(item) === true)
+        .sort((a, b) => (a?.name || "").localeCompare(b?.name || ""))
+
+    return countriesCallingCodes
 }
