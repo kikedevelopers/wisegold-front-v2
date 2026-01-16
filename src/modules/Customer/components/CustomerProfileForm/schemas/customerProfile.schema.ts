@@ -5,6 +5,7 @@ import { legalAge } from "@/utils/validation"
 import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/country.schema"
 import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
 import employmentStatus from "@component/CustomerEmploymentStatus/customerEmploymentStatus.json"
+import { EMPLOYMENT_STATUS_WITH_COMPANY } from "@/utils/constants"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 const EmploymentStatusEnum = employmentStatus.map((status) => status.value) as [string, ...string[]]
@@ -87,11 +88,54 @@ export const createEmployingCompanyShema = () => z.object({
     address_2: z.string().trim().optional().default(""),
     zip_code: z.string().trim().min(1, "Zip code is required."),
 })
+    .superRefine((data, ctx) => {
+        const { country, state, city } = data
+
+        if (countrySchemaBase.safeParse(country).success === false) {
+            ctx.addIssue({
+                path: ["country"],
+                code: "custom",
+                message: "Select a valid country of residency.",
+            })
+        }
+
+        if (stateSchemaBase.safeParse(state).success === false) {
+            ctx.addIssue({
+                path: ["state"],
+                code: "custom",
+                message: "Select a valid state of residency.",
+            })
+        }
+
+        if (citySchemaBase.safeParse(city).success === false) {
+            ctx.addIssue({
+                path: ["city"],
+                code: "custom",
+                message: "Select a valid city of residency.",
+            })
+        }
+    })
 
 export const createCustomerEmploymentSchema = () => z.object({
     status: z.enum(EmploymentStatusEnum, { error: "Select a valid employment status." }),
     company: createEmployingCompanyShema().nullish(),
 })
+
+type CustomerEmploymentProps = z.input<ReturnType<typeof createCustomerEmploymentSchema>>
+
+export const refineCustomerEmploymentSchema = <T extends Partial<CustomerEmploymentProps>>(data: T, ctx: RefinementCtx) => {
+    const { status = "", company } = data
+    const isEmployed = EMPLOYMENT_STATUS_WITH_COMPANY.includes(status)
+    const isCompanyNull = createEmployingCompanyShema().safeParse(company).success === false
+
+    if (isEmployed && isCompanyNull) {
+        ctx.addIssue({
+            path: ["company"],
+            code: "custom",
+            message: "Company is required.",
+        })
+    }
+}
 
 //* END SECTION CUSTOMER EMPLOYMENT *//
 

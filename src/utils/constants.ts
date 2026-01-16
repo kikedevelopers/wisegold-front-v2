@@ -12,3 +12,5 @@ export const USER_TYPES: Record<string, AuthenticatedUserType> = {
     BROKER: "broker_account",
     AGENT: "representative"
 };
+
+export const EMPLOYMENT_STATUS_WITH_COMPANY = ["employed", "self-employed"]
