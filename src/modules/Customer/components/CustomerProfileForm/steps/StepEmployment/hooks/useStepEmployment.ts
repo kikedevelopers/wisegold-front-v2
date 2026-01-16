@@ -30,6 +30,8 @@ export const useStepEmployment = () => {
         employment_status: state.customer_profile.employment.status,
         employment_company: state.customer_profile.employment.company,
     })))
+    const setStepEmployment = useCustomerProfileFormStore((state) => state.setStepEmployment)
+    const setStepActive = useCustomerProfileFormStore((state) => state.setStepActive)
 
     const {
         control,
@@ -70,7 +72,8 @@ export const useStepEmployment = () => {
     }, [setValue])
 
     const handleStepSubmit = handleSubmit((data) => {
-        console.log(data)
+        setStepEmployment(data as Parameters<typeof setStepEmployment>[0])
+        setStepActive(4)
     })
 
     return {

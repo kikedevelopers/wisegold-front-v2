@@ -53,8 +53,8 @@ const StepEmployment = () => {
                             <Grid size={8} >
                                 <Stack mb={2} >
                                     <Subtitle
-                                        label="Company Information"
-                                        description="Provide details about your employer or business"
+                                        label="Provide your current employment details:"
+                                        description="This includes the name of your employer, the type of business or industry you work in, and the business contact information. This information may be used for verification purposes."
                                     />
                                 </Stack>
                                 <Grid container spacing={2} >
