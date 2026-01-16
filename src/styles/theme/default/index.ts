@@ -6,6 +6,7 @@ import { textFieldCustomizations } from "./custom/textField";
 import { selectCustomizations } from "./custom/select";
 import { datePickerCustomizations } from "./custom/datePicker";
 import { autocompleteCustomizations } from "./custom/autocomplete";
+import { radioCustomizations } from "./custom/radio";
 
 // 1. Extendemos la interfaz de la Paleta
 declare module '@mui/material/styles' {
@@ -49,7 +50,8 @@ const theme = createTheme({
         ...textFieldCustomizations,
         ...selectCustomizations,
         ...datePickerCustomizations,
-        ...autocompleteCustomizations
+        ...autocompleteCustomizations,
+        ...radioCustomizations
     }
 })
 

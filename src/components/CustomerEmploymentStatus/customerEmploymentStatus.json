@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Employed",
+        "value": "employed"
+    },
+    {
+        "name": "Self employed",
+        "value": "self-employed"
+    },
+    {
+        "name": "Retired",
+        "value": "retired"
+    },
+    {
+        "name": "Home maker",
+        "value": "home-maker"
+    },
+    {
+        "name": "Student",
+        "value": "student"
+    },
+    {
+        "name": "Unemployed",
+        "value": "unemployed"
+    }
+]

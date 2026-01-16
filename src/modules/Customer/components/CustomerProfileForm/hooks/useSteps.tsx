@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import StepCustomer from "../steps/StepCustomer"
 import StepNationality from "../steps/StepNationality"
 import StepPhone from "../steps/StepPhone"
+import StepEmployment from "../steps/StepEmployment"
 
 export const useSteps = () => {
 
@@ -20,7 +21,7 @@ export const useSteps = () => {
         },
         {
             label: "Employment",
-            component: <div>Employment</div>
+            component: <StepEmployment />
         },
         {
             label: "Experience",

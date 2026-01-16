@@ -4,8 +4,12 @@ import dayjs from "dayjs"
 import { legalAge } from "@/utils/validation"
 import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/country.schema"
 import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
+import employmentStatus from "@component/CustomerEmploymentStatus/customerEmploymentStatus.json"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
+const EmploymentStatusEnum = employmentStatus.map((status) => status.value) as [string, ...string[]]
+
+//* START SECTION CONTACT CUSTOMER *//
 
 export const createCustomerContactSchema = () => z.object({
     country_citizenship: countrySchemaBase.nullish(),
@@ -69,6 +73,29 @@ export const refineCustomerContactSchema = <T extends Partial<CustomerContactPro
 
 }
 
+//* END SECTION CONTACT CUSTOMER *//
+
+//* START SECTION CUSTOMER EMPLOYMENT *//
+
+export const createEmployingCompanyShema = () => z.object({
+    name: z.string().trim().min(1, "Company name is required."),
+    type: z.enum(["private", "public"], { error: "Select a valid company type." }),
+    country: countrySchemaBase.nullish(),
+    state: stateSchemaBase.nullish(),
+    city: citySchemaBase.nullish(),
+    address_1: z.string().trim().min(1, "Address is required."),
+    address_2: z.string().trim().optional().default(""),
+    zip_code: z.string().trim().min(1, "Zip code is required."),
+})
+
+export const createCustomerEmploymentSchema = () => z.object({
+    status: z.enum(EmploymentStatusEnum, { error: "Select a valid employment status." }),
+    company: createEmployingCompanyShema().nullish(),
+})
+
+//* END SECTION CUSTOMER EMPLOYMENT *//
+
+
 export const createCustomerProfileSchema = () => z.object({
     prefix: z.enum(PrefixEnum, { error: "Select a valid prefix." }),
     first_name: z.string().trim().min(1, "First name is required."),
@@ -79,7 +106,8 @@ export const createCustomerProfileSchema = () => z.object({
         .refine((value) => value.isValid(), "Invalid date format")
         .refine((value) => legalAge.isValid(value.toISOString()), "You must be at least 18 years old")
         .default(legalAge.getInitialDate() as unknown as dayjs.Dayjs),
-    contact: createCustomerContactSchema()
+    contact: createCustomerContactSchema(),
+    employment: createCustomerEmploymentSchema(),
 })
 
 export type CustomerProfileProps = z.infer<ReturnType<typeof createCustomerProfileSchema>>

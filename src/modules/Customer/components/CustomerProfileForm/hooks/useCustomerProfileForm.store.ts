@@ -35,10 +35,14 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
             mobile_phone: null,
             work_phone: null,
             home_phone: null,
+        },
+        employment: {
+            status: "",
+            company: null
         }
     },
     step_config: {
-        step_active: 1
+        step_active: 3
     },
     setStepCustomer: (props) => {
         set((state) => ({
