@@ -3,6 +3,7 @@ import StepCustomer from "../steps/StepCustomer"
 import StepNationality from "../steps/StepNationality"
 import StepPhone from "../steps/StepPhone"
 import StepEmployment from "../steps/StepEmployment"
+import StepExperience from "../steps/StepExperience"
 
 export const useSteps = () => {
 
@@ -25,7 +26,7 @@ export const useSteps = () => {
         },
         {
             label: "Experience",
-            component: <div>Experience</div>
+            component: <StepExperience />
         },
         {
             label: "Affiliants",

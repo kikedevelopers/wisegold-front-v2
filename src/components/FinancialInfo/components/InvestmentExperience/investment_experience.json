@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Precious Metals Bullion",
+        "value": "investment_experience_tier_1"
+    },
+    {
+        "name": "Bonds and Other Securities",
+        "value": "investment_experience_tier_2"
+    },
+    {
+        "name": "Real Estate",
+        "value": "investment_experience_tier_3"
+    },
+    {
+        "name": "Mutual Funds",
+        "value": "investment_experience_tier_4"
+    },
+    {
+        "name": "Commodities",
+        "value": "investment_experience_tier_5"
+    },
+    {
+        "name": "Invexp Stocks",
+        "value": "investment_experience_tier_6"
+    },
+    {
+        "name": "Certificate / Terms Deposits",
+        "value": "investment_experience_tier_7"
+    }
+]

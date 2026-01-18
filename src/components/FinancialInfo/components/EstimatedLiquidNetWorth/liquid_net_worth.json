@@ -1,0 +1,18 @@
+[
+    {
+        "name": "$0 - $100.000",
+        "value": "liquid_net_worth_tier_1"
+    },
+    {
+        "name": "$100.000 - $500.000",
+        "value": "liquid_net_worth_tier_2"
+    },
+    {
+        "name": "$500.000 - $1'000.000",
+        "value": "liquid_net_worth_tier_3"
+    },
+    {
+        "name": "$1'000.000 +",
+        "value": "liquid_net_worth_tier_4"
+    }
+]

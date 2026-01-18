@@ -1,0 +1,1 @@
+export { ContentChip } from "./components/ContentChip"
