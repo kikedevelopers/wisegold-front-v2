@@ -3,16 +3,15 @@ import { FormControl, FormHelperText, Stack, Typography } from "@mui/material"
 import { Controller, type Control } from "react-hook-form"
 import annual_income from "./annual_income.json"
 
-type AnnualIncomeOption = typeof annual_income[number]
-
 interface Props {
-    value?: AnnualIncomeOption | null
-    onChange?: (value: AnnualIncomeOption) => void
+    value?: string
+    onChange?: (value: string) => void
     label?: string
     error?: boolean
     helperText?: string
     isControlled?: boolean
-    control?: Control<never>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    control?: Control<any>
     controllerName?: string
 }
 
@@ -23,8 +22,8 @@ const EstimatedAnnualIncomeCore = ({
     error,
     helperText,
 }: Omit<Props, "isControlled" | "control" | "controllerName">) => {
-    const handleSelect = (item: AnnualIncomeOption) => {
-        onChange?.(item)
+    const handleSelect = (itemValue: string) => {
+        onChange?.(itemValue)
     }
 
     return (
@@ -37,8 +36,8 @@ const EstimatedAnnualIncomeCore = ({
                     <RadioChip
                         key={`${item.value}-${index}`}
                         label={item.name}
-                        selected={value?.value === item.value}
-                        onClick={() => handleSelect(item)}
+                        selected={value === item.value}
+                        onClick={() => handleSelect(item.value)}
                     />
                 ))}
             </Stack>

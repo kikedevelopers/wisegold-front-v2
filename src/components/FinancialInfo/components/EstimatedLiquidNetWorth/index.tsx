@@ -3,16 +3,15 @@ import { FormControl, FormHelperText, Stack, Typography } from "@mui/material"
 import { Controller, type Control } from "react-hook-form"
 import liquid_net_worth from "./liquid_net_worth.json"
 
-type LiquidNetWorthOption = typeof liquid_net_worth[number]
-
 interface Props {
-    value?: LiquidNetWorthOption | null
-    onChange?: (value: LiquidNetWorthOption) => void
+    value?: string
+    onChange?: (value: string) => void
     label?: string
     error?: boolean
     helperText?: string
     isControlled?: boolean
-    control?: Control<never>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    control?: Control<any>
     controllerName?: string
 }
 
@@ -23,8 +22,8 @@ const EstimatedLiquidNetWorthCore = ({
     error,
     helperText,
 }: Omit<Props, "isControlled" | "control" | "controllerName">) => {
-    const handleSelect = (item: LiquidNetWorthOption) => {
-        onChange?.(item)
+    const handleSelect = (itemValue: string) => {
+        onChange?.(itemValue)
     }
 
     return (
@@ -37,8 +36,8 @@ const EstimatedLiquidNetWorthCore = ({
                     <RadioChip
                         key={`${item.value}-${index}`}
                         label={item.name}
-                        selected={value?.value === item.value}
-                        onClick={() => handleSelect(item)}
+                        selected={value === item.value}
+                        onClick={() => handleSelect(item.value)}
                     />
                 ))}
             </Stack>

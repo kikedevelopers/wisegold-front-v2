@@ -14,6 +14,7 @@ interface Actions {
     setStepContact: (props: Omit<CustomerProfileProps["contact"], "mobile_phone" | "work_phone" | "home_phone">) => void
     setStepPhone: (props: Pick<CustomerProfileProps["contact"], "mobile_phone" | "work_phone" | "home_phone">) => void
     setStepEmployment: (props: CustomerProfileProps["employment"]) => void
+    setStepExperience: (props: CustomerProfileProps["experience"]) => void
     setStepActive: (step: number) => void
     setBackStep: () => void
 }
@@ -93,6 +94,18 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
                 ...state.customer_profile,
                 employment: {
                     ...state.customer_profile.employment,
+                    ...props,
+                }
+            }
+        }))
+    },
+    setStepExperience: (props) => {
+        set((state) => ({
+            ...state,
+            customer_profile: {
+                ...state.customer_profile,
+                experience: {
+                    ...state.customer_profile.experience,
                     ...props,
                 }
             }

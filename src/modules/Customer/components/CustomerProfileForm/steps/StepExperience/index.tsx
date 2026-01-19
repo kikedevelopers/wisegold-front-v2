@@ -3,11 +3,10 @@ import { Grid, Stack } from "@mui/material"
 import Subtitle from "../../components/Subtitle"
 import { EstimatedAnnualIncome, EstimatedLiquidNetWorth, EstimatedNetWorth, SourceOfFunds, InvestmentExperience } from "@/components/FinancialInfo"
 import TextField from "@component/TextField"
+import { useStepExperience } from "./hooks/useStepExperience"
 
 const StepExperience = () => {
-    const handleStepSubmit = () => {
-        console.log("StepExperience submit")
-    }
+    const { control, errors, handleStepSubmit } = useStepExperience()
 
     return (
         <>
@@ -22,9 +21,27 @@ const StepExperience = () => {
                                 />
                             </Stack>
                             <Stack spacing={3} >
-                                <EstimatedAnnualIncome />
-                                <EstimatedLiquidNetWorth />
-                                <EstimatedNetWorth />
+                                <EstimatedAnnualIncome
+                                    isControlled
+                                    control={control}
+                                    controllerName="estimated_annual_income"
+                                    error={!!errors.estimated_annual_income}
+                                    helperText={errors.estimated_annual_income?.message}
+                                />
+                                <EstimatedLiquidNetWorth
+                                    isControlled
+                                    control={control}
+                                    controllerName="estimated_liquid_net_worth"
+                                    error={!!errors.estimated_liquid_net_worth}
+                                    helperText={errors.estimated_liquid_net_worth?.message}
+                                />
+                                <EstimatedNetWorth
+                                    isControlled
+                                    control={control}
+                                    controllerName="estimated_net_worth"
+                                    error={!!errors.estimated_net_worth}
+                                    helperText={errors.estimated_net_worth?.message}
+                                />
                             </Stack>
                         </Grid>
                         <Grid size={6} >
@@ -36,9 +53,20 @@ const StepExperience = () => {
                                             description="This referers to the origin of the money involved in this operatios"
                                         />
                                     </Stack>
-                                    <SourceOfFunds />
+                                    <SourceOfFunds
+                                        isControlled
+                                        control={control}
+                                        controllerName="source_of_funds"
+                                        error={!!errors.source_of_funds}
+                                        helperText={errors.source_of_funds?.message}
+                                    />
                                     <TextField
                                         label="Another source of found (optional)"
+                                        isControlled
+                                        control={control}
+                                        controllerName="other_source_of_funds"
+                                        error={!!errors.other_source_of_funds}
+                                        helperText={errors.other_source_of_funds?.message}
                                     />
                                 </Grid>
                                 <Grid size={12} >
@@ -48,7 +76,14 @@ const StepExperience = () => {
                                             description="Indicate the types of financial products you have previously invested in, along with the durations of your experience and your level of knowledge"
                                         />
                                     </Stack>
-                                    <InvestmentExperience label="" />
+                                    <InvestmentExperience
+                                        label=""
+                                        isControlled
+                                        control={control}
+                                        controllerName="investment_experience"
+                                        error={!!errors.investment_experience}
+                                        helperText={errors.investment_experience?.message}
+                                    />
                                 </Grid>
                             </Stack>
                         </Grid>

@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Are you licensed or employed by a registered broker-dealer, securities exchange or member of a securities exchange?",
+        "value": "affiliation_tier_1"
+    },
+    {
+        "name": "Are you or any member of your immediate family, or any of your personal or business associates a senior political figure?",
+        "value": "affiliation_tier_2"
+    },
+    {
+        "name": "Are you a director, 10% or more shareholder, or policy-making officer or a publicly traded company?",
+        "value": "affiliation_tier_3"
+    }
+]

@@ -164,6 +164,16 @@ export const createCustomerExperienceSchema = () => z.object({
 
 //* END SECTION CUSTOMER EXPERIENCE *//
 
+// SECTION CUSTOMER AFFILIATIONS
+
+export const createCustomerAffiliationsSchema = () => z.object({
+    affiliation_tier_1: z.boolean({ error: "Select a valid affiliation response." }),
+    affiliation_tier_2: z.boolean({ error: "Select a valid affiliation response." }),
+    affiliation_tier_3: z.boolean({ error: "Select a valid affiliation response." }),
+})
+
+//* END SECTION CUSTOMER AFFILIATIONS *//
+
 export const createCustomerProfileSchema = () => z.object({
     prefix: z.enum(PrefixEnum, { error: "Select a valid prefix." }),
     first_name: z.string().trim().min(1, "First name is required."),
@@ -176,7 +186,8 @@ export const createCustomerProfileSchema = () => z.object({
         .default(legalAge.getInitialDate() as unknown as dayjs.Dayjs),
     contact: createCustomerContactSchema(),
     employment: createCustomerEmploymentSchema(),
-    experience: createCustomerExperienceSchema()
+    experience: createCustomerExperienceSchema(),
+    affiliations: createCustomerAffiliationsSchema()
 })
 
 export type CustomerProfileProps = z.infer<ReturnType<typeof createCustomerProfileSchema>>

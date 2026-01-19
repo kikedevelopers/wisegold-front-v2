@@ -5,7 +5,8 @@ import { Controller, type Control } from "react-hook-form"
 
 interface Props extends Omit<RadioGroupProps, "name"> {
     isControlled?: boolean
-    control?: Control<never>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    control?: Control<any>
     controllerName?: string
     error?: boolean
     helperText?: string

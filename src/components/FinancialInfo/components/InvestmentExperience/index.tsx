@@ -3,28 +3,31 @@ import { FormControl, FormHelperText, Stack, Typography } from "@mui/material"
 import { Controller, type Control } from "react-hook-form"
 import investment_experience from "./investment_experience.json"
 
-type InvestmentExperienceOption = typeof investment_experience[number]
-
 interface Props {
-    value?: InvestmentExperienceOption | null
-    onChange?: (value: InvestmentExperienceOption) => void
+    value?: string[]
+    onChange?: (value: string[]) => void
     label?: string
     error?: boolean
     helperText?: string
     isControlled?: boolean
-    control?: Control<never>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    control?: Control<any>
     controllerName?: string
 }
 
 const InvestmentExperienceCore = ({
-    value,
+    value = [],
     onChange,
     label = "Investment experience",
     error,
     helperText,
 }: Omit<Props, "isControlled" | "control" | "controllerName">) => {
-    const handleSelect = (item: InvestmentExperienceOption) => {
-        onChange?.(item)
+    const handleSelect = (itemValue: string) => {
+        const isSelected = value.includes(itemValue)
+        const newValue = isSelected
+            ? value.filter((v) => v !== itemValue)
+            : [...value, itemValue]
+        onChange?.(newValue)
     }
 
     return (
@@ -39,8 +42,8 @@ const InvestmentExperienceCore = ({
                     <RadioChip
                         key={`${item.value}-${index}`}
                         label={item.name}
-                        selected={value?.value === item.value}
-                        onClick={() => handleSelect(item)}
+                        selected={value.includes(item.value)}
+                        onClick={() => handleSelect(item.value)}
                     />
                 ))}
             </Stack>
