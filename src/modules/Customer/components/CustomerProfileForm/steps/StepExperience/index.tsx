@@ -1,7 +1,8 @@
 import Form from "@component/Form"
 import { Grid, Stack } from "@mui/material"
 import Subtitle from "../../components/Subtitle"
-import { EstimatedAnnualIncome, EstimatedLiquidNetWorth, EstimatedNetWorth } from "@/components/FinancialInfo"
+import { EstimatedAnnualIncome, EstimatedLiquidNetWorth, EstimatedNetWorth, SourceOfFunds, InvestmentExperience } from "@/components/FinancialInfo"
+import TextField from "@component/TextField"
 
 const StepExperience = () => {
     const handleStepSubmit = () => {
@@ -27,15 +28,29 @@ const StepExperience = () => {
                             </Stack>
                         </Grid>
                         <Grid size={6} >
-                            <Stack mb={2} >
-                                <Subtitle
-                                    label="Tell us about your investment background:"
-                                    description="This information helps us understand your familiarity with different types of investments and tailor our services to your needs."
-                                />
+                            <Stack spacing={3} >
+                                <Grid size={12} >
+                                    <Stack mb={2} >
+                                        <Subtitle
+                                            label="Specify your source Founds"
+                                            description="This referers to the origin of the money involved in this operatios"
+                                        />
+                                    </Stack>
+                                    <SourceOfFunds />
+                                    <TextField
+                                        label="Another source of found (optional)"
+                                    />
+                                </Grid>
+                                <Grid size={12} >
+                                    <Stack mb={2} >
+                                        <Subtitle
+                                            label="Choose the options that best reflect your investment experience"
+                                            description="Indicate the types of financial products you have previously invested in, along with the durations of your experience and your level of knowledge"
+                                        />
+                                    </Stack>
+                                    <InvestmentExperience label="" />
+                                </Grid>
                             </Stack>
-                            <Grid container spacing={2} >
-                                {/* TODO: Add experience form fields */}
-                            </Grid>
                         </Grid>
                     </Grid>
                 </Stack>

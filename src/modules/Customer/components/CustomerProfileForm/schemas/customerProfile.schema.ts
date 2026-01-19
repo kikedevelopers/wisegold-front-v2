@@ -6,9 +6,22 @@ import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/cou
 import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
 import employmentStatus from "@component/CustomerEmploymentStatus/customerEmploymentStatus.json"
 import { EMPLOYMENT_STATUS_WITH_COMPANY } from "@/utils/constants"
+import investmentExperience from "@/components/FinancialInfo/components/InvestmentExperience/investment_experience.json"
+import sourceOfFunds from "@/components/FinancialInfo/components/SourceOfFunds/source_of_funds.json"
+import annualIncome from "@/components/FinancialInfo/components/EstimatedAnnualIncome/annual_income.json"
+import liquidNetWorth from "@/components/FinancialInfo/components/EstimatedLiquidNetWorth/liquid_net_worth.json"
+import netWorth from "@/components/FinancialInfo/components/EstimatedNetWorth/net_worth.json"
+
+
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 const EmploymentStatusEnum = employmentStatus.map((status) => status.value) as [string, ...string[]]
+const InvestmentExperienceEnum = investmentExperience.map((experience) => experience.value) as [string, ...string[]]
+const SourceOfFundsEnum = sourceOfFunds.map((fund) => fund.value) as [string, ...string[]]
+const AnnualIncomeEnum = annualIncome.map((income) => income.value) as [string, ...string[]]
+const LiquidNetWorthEnum = liquidNetWorth.map((worth) => worth.value) as [string, ...string[]]
+const NetWorthEnum = netWorth.map((worth) => worth.value) as [string, ...string[]]
+
 
 //* START SECTION CONTACT CUSTOMER *//
 
@@ -138,6 +151,18 @@ export const refineCustomerEmploymentSchema = <T extends Partial<CustomerEmploym
 
 //* END SECTION CUSTOMER EMPLOYMENT *//
 
+// SECTION CUSTOMER EXPERIENCE
+
+export const createCustomerExperienceSchema = () => z.object({
+    estimated_annual_income: z.enum(AnnualIncomeEnum, { error: "Select a valid annual income." }),
+    estimated_liquid_net_worth: z.enum(LiquidNetWorthEnum, { error: "Select a valid liquid net worth." }),
+    estimated_net_worth: z.enum(NetWorthEnum, { error: "Select a valid net worth." }),
+    source_of_funds: z.enum(SourceOfFundsEnum, { error: "Select a valid source of funds." }),
+    other_source_of_funds: z.string().optional().default(""),
+    investment_experience: z.array(z.enum(InvestmentExperienceEnum, { error: "Select a valid investment experience." })).min(1, "Select at least one investment experience."),
+})
+
+//* END SECTION CUSTOMER EXPERIENCE *//
 
 export const createCustomerProfileSchema = () => z.object({
     prefix: z.enum(PrefixEnum, { error: "Select a valid prefix." }),
@@ -151,6 +176,7 @@ export const createCustomerProfileSchema = () => z.object({
         .default(legalAge.getInitialDate() as unknown as dayjs.Dayjs),
     contact: createCustomerContactSchema(),
     employment: createCustomerEmploymentSchema(),
+    experience: createCustomerExperienceSchema()
 })
 
 export type CustomerProfileProps = z.infer<ReturnType<typeof createCustomerProfileSchema>>

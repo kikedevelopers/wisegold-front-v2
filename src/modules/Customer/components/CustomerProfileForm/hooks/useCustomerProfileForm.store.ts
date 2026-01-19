@@ -40,10 +40,18 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
         employment: {
             status: "",
             company: null
+        },
+        experience: {
+            estimated_annual_income: "",
+            estimated_liquid_net_worth: "",
+            estimated_net_worth: "",
+            source_of_funds: "",
+            other_source_of_funds: "",
+            investment_experience: [],
         }
     },
     step_config: {
-        step_active: 3
+        step_active: 4
     },
     setStepCustomer: (props) => {
         set((state) => ({

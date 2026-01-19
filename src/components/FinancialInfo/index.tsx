@@ -1,3 +1,5 @@
 export { default as EstimatedAnnualIncome } from "./components/EstimatedAnnualIncome"
 export { default as EstimatedLiquidNetWorth } from "./components/EstimatedLiquidNetWorth"
 export { default as EstimatedNetWorth } from "./components/EstimatedNetWorth"
+export { default as SourceOfFunds } from "./components/SourceOfFunds"
+export { default as InvestmentExperience } from "./components/InvestmentExperience"
