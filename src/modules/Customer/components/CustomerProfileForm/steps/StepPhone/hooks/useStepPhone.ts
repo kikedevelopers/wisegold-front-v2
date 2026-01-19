@@ -1,18 +1,17 @@
-import type z from "zod"
-import { createCustomerContactSchema } from "../../../schemas/customerProfile.schema"
+import { z } from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useCustomerProfileFormStore } from "../../../hooks/useCustomerProfileForm.store"
 import { useShallow } from "zustand/shallow"
 import { useEffect } from "react"
 import { getCountryCallingCodes } from "@/utils/countries"
+import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
 
 const createStepPhoneSchema = () => {
-    const schema = createCustomerContactSchema()
-    return schema.pick({
-        mobile_phone: true,
-        work_phone: true,
-        home_phone: true,
+    return z.object({
+        home_phone: phoneNumberSchema,
+        mobile_phone: phoneNumberSchema,
+        work_phone: phoneNumberSchema.nullish(),
     })
 }
 
@@ -38,9 +37,9 @@ export const useStepPhone = () => {
     } = useForm<StepPhoneSchemaType>({
         resolver: zodResolver(stepPhoneSchema),
         defaultValues: {
-            home_phone: (home_phone || null),
-            mobile_phone: (mobile_phone || null),
-            work_phone: (work_phone || null),
+            home_phone: (home_phone || undefined),
+            mobile_phone: (mobile_phone || undefined),
+            work_phone: (work_phone || undefined),
         },
         mode: "onSubmit"
     })
@@ -51,7 +50,7 @@ export const useStepPhone = () => {
     })
 
     useEffect(() => {
-        if (country_residency) {
+        if (country_residency && !mobile_phone && !work_phone && !home_phone) {
             const countryCallingCode = getCountryCallingCodes().find((item) => item?.alpha === country_residency.alpha_2)
             const payload = {
                 phone: "",
@@ -62,7 +61,8 @@ export const useStepPhone = () => {
             setValue("work_phone", payload)
             setValue("home_phone", payload)
         }
-    }, [country_residency, setValue])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
 
     return {
         control,

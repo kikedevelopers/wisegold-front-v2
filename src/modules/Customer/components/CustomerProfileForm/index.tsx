@@ -8,16 +8,13 @@ import { useCustomerProfileFormStore } from "./hooks/useCustomerProfileForm.stor
 import { useShallow } from "zustand/shallow"
 
 const CustomerProfileForm = () => {
-    const { step_config, customer_profile } = useCustomerProfileFormStore(useShallow((state) => ({
+    const { step_config } = useCustomerProfileFormStore(useShallow((state) => ({
         step_config: state.step_config,
-        customer_profile: state.customer_profile
     })))
     const setBackStep = useCustomerProfileFormStore((state) => state.setBackStep)
     const { data } = useGetAuthenticatedUser()
     const { stepsLabels, steps } = useSteps()
     const stepSelected = steps[step_config.step_active]
-
-    console.log("Customer Profile Form", customer_profile)
 
     return (
         <>
