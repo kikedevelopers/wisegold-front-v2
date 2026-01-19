@@ -15,6 +15,7 @@ interface Actions {
     setStepPhone: (props: Pick<CustomerProfileProps["contact"], "mobile_phone" | "work_phone" | "home_phone">) => void
     setStepEmployment: (props: CustomerProfileProps["employment"]) => void
     setStepExperience: (props: CustomerProfileProps["experience"]) => void
+    setStepAffiliations: (props: CustomerProfileProps["affiliations"]) => void
     setStepActive: (step: number) => void
     setBackStep: () => void
 }
@@ -49,10 +50,15 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
             source_of_funds: "",
             other_source_of_funds: "",
             investment_experience: [],
+        },
+        affiliations: {
+            affiliation_tier_1: undefined as unknown as boolean,
+            affiliation_tier_2: undefined as unknown as boolean,
+            affiliation_tier_3: undefined as unknown as boolean,
         }
     },
     step_config: {
-        step_active: 4
+        step_active: 0
     },
     setStepCustomer: (props) => {
         set((state) => ({
@@ -106,6 +112,18 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
                 ...state.customer_profile,
                 experience: {
                     ...state.customer_profile.experience,
+                    ...props,
+                }
+            }
+        }))
+    },
+    setStepAffiliations: (props) => {
+        set((state) => ({
+            ...state,
+            customer_profile: {
+                ...state.customer_profile,
+                affiliations: {
+                    ...state.customer_profile.affiliations,
                     ...props,
                 }
             }

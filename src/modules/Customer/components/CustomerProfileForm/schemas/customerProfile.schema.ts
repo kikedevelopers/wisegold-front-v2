@@ -12,8 +12,6 @@ import annualIncome from "@/components/FinancialInfo/components/EstimatedAnnualI
 import liquidNetWorth from "@/components/FinancialInfo/components/EstimatedLiquidNetWorth/liquid_net_worth.json"
 import netWorth from "@/components/FinancialInfo/components/EstimatedNetWorth/net_worth.json"
 
-
-
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 const EmploymentStatusEnum = employmentStatus.map((status) => status.value) as [string, ...string[]]
 const InvestmentExperienceEnum = investmentExperience.map((experience) => experience.value) as [string, ...string[]]
@@ -191,3 +189,84 @@ export const createCustomerProfileSchema = () => z.object({
 })
 
 export type CustomerProfileProps = z.infer<ReturnType<typeof createCustomerProfileSchema>>
+
+export const transformCustomerData = (data: CustomerProfileProps) => {
+    return {
+        step_1: {
+            prefix: data.prefix,
+            first_name: data.first_name,
+            middle_name: data.middle_name,
+            last_name: data.last_name,
+            date_birth: data.date_birth.toISOString(),
+            country_citizenship: {
+                name: data.contact.country_citizenship?.name || "",
+                alpha: data.contact.country_citizenship?.alpha_2 || "",
+            },
+            country_residency: {
+                name: data.contact.country_residency?.name || "",
+                alpha: data.contact.country_residency?.alpha_2 || "",
+            },
+            country: (data.contact.country_residency?.name || ""),
+            state: {
+                name: (data.contact.state_residency?.name || ""),
+                country_code: (data.contact.state_residency?.country_code || ""),
+                code: (data.contact.state_residency?.code || ""),
+            },
+            city: {
+                name: (data.contact.city_residency?.name || ""),
+                country_code: (data.contact.city_residency?.country_code || ""),
+                state_code: (data.contact.city_residency?.state_code || ""),
+            },
+            address1: data.contact.address_1 || "",
+            address2: data.contact.address_2 || "",
+            zipcode: data.contact.zip_code || "",
+            mobile_phone: {
+                phone: data.contact.mobile_phone?.phone || "",
+                alpha: data.contact.mobile_phone?.alpha || ""
+            },
+            work_phone: {
+                phone: data.contact.work_phone?.phone || "",
+                alpha: data.contact.work_phone?.alpha || ""
+            },
+            home_phone: {
+                phone: data.contact.home_phone?.phone || "",
+                alpha: data.contact.home_phone?.alpha || ""
+            }
+        },
+        step_2: {
+            employment_status: data.employment.status,
+            ...(['employed', 'self-employed'].includes(data.employment.status) ? {
+                employment_business_name: (data.employment.company?.name || ""),
+                employment_business_type: (data.employment.company?.type || ""),
+                employment_country: {
+                    name: (data.employment.company?.country?.name || ""),
+                    alpha: (data.employment.company?.country?.alpha_2 || ""),
+                },
+                employment_state: {
+                    name: (data.employment.company?.state?.name || ""),
+                    country_code: (data.employment.company?.state?.country_code || ""),
+                    code: (data.employment.company?.state?.code || ""),
+                },
+                employment_city: {
+                    name: (data.employment.company?.city?.name || ""),
+                    country_code: (data.employment.company?.city?.country_code || ""),
+                    state_code: (data.employment.company?.city?.state_code || ""),
+                },
+                employment_address1: (data.employment.company?.address_1 || ""),
+                employment_address2: (data.employment.company?.address_2 || ""),
+                employment_zipcode: (data.employment.company?.zip_code || ""),
+            } : {}),
+            financial_information1: data.experience.estimated_annual_income,
+            financial_information2: data.experience.estimated_annual_income,
+            financial_information3: data.experience.estimated_annual_income,
+        },
+        step_3: {
+            sources_funds: data.experience.source_of_funds,
+            sources_funds_other: data.experience.other_source_of_funds,
+            investment_experience: data.experience.investment_experience,
+            broker_dealer: data.affiliations.affiliation_tier_1,
+            political_figure: data.affiliations.affiliation_tier_2,
+            public_company_officer: data.affiliations.affiliation_tier_3
+        }
+    }
+}

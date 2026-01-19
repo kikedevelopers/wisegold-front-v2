@@ -4,6 +4,7 @@ import StepNationality from "../steps/StepNationality"
 import StepPhone from "../steps/StepPhone"
 import StepEmployment from "../steps/StepEmployment"
 import StepExperience from "../steps/StepExperience"
+import StepAffiliants from "../steps/StepAffiliants"
 
 export const useSteps = () => {
 
@@ -30,7 +31,7 @@ export const useSteps = () => {
         },
         {
             label: "Affiliants",
-            component: <div>Affiliants</div>
+            component: <StepAffiliants />
         },
         {
             label: "Upload ID",
