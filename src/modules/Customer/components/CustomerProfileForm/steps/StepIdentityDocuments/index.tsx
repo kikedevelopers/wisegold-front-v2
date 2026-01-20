@@ -14,6 +14,7 @@ const StepIdentityDocuments = () => {
         errors,
         handleStepSubmit,
         handleFileChange,
+        handleFileRemove,
         hasImages,
         hasPdf,
         attachmentError,
@@ -82,12 +83,14 @@ const StepIdentityDocuments = () => {
                                         label="Front Side"
                                         qrUrl="https://example.com/upload/front"
                                         onChange={(result) => handleFileChange(result, "front_side")}
+                                        onRemove={() => handleFileRemove("front_side")}
                                         error={!!attachmentError}
                                     />
                                     <DocumentUploader
                                         label="Back Side"
                                         qrUrl="https://example.com/upload/back"
                                         onChange={(result) => handleFileChange(result, "back_side")}
+                                        onRemove={() => handleFileRemove("back_side")}
                                         error={!!attachmentError}
                                     />
                                 </>
@@ -95,6 +98,7 @@ const StepIdentityDocuments = () => {
                             {!hasImages && (
                                 <PdfUploader
                                     onChange={(result) => handleFileChange(result, "pdf")}
+                                    onRemove={() => handleFileRemove("pdf")}
                                     error={!!attachmentError}
                                 />
                             )}

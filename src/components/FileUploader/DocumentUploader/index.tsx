@@ -15,6 +15,7 @@ interface DocumentUploaderProps {
     maxSizeKB?: number
     maxFiles?: number
     onChange?: (result: FileUploadResult) => void
+    onRemove?: () => void
     onError?: (error: string) => void
     error?: boolean
     helperText?: string
@@ -31,6 +32,7 @@ const DocumentUploader: FC<DocumentUploaderProps> = ({
     maxSizeKB = DEFAULT_MAX_SIZE_KB,
     maxFiles = 1,
     onChange,
+    onRemove,
     onError,
     error = false,
     helperText,
@@ -128,6 +130,7 @@ const DocumentUploader: FC<DocumentUploaderProps> = ({
                             onClick={(e) => {
                                 e.stopPropagation()
                                 removeFile(0)
+                                onRemove?.()
                             }}
                             sx={{
                                 position: "absolute",

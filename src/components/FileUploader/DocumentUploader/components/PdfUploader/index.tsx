@@ -13,6 +13,7 @@ interface PdfUploaderProps {
     accept?: string[]
     maxSizeKB?: number
     onChange?: (result: FileUploadResult) => void
+    onRemove?: () => void
     onError?: (error: string) => void
     error?: boolean
     helperText?: string
@@ -26,6 +27,7 @@ const PdfUploader: FC<PdfUploaderProps> = ({
     accept = DEFAULT_PDF_ACCEPT,
     maxSizeKB = DEFAULT_PDF_MAX_SIZE_KB,
     onChange,
+    onRemove,
     onError,
     error = false,
     helperText,
@@ -126,6 +128,7 @@ const PdfUploader: FC<PdfUploaderProps> = ({
                             onClick={(e) => {
                                 e.stopPropagation()
                                 removeFile(0)
+                                onRemove?.()
                             }}
                             sx={{
                                 position: "absolute",
