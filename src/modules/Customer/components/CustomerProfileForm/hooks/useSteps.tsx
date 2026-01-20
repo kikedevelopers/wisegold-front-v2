@@ -5,6 +5,7 @@ import StepPhone from "../steps/StepPhone"
 import StepEmployment from "../steps/StepEmployment"
 import StepExperience from "../steps/StepExperience"
 import StepAffiliants from "../steps/StepAffiliants"
+import StepIdentityDocuments from "../steps/StepIdentityDocuments"
 
 export const useSteps = () => {
 
@@ -35,7 +36,7 @@ export const useSteps = () => {
         },
         {
             label: "Upload ID",
-            component: <div>Upload ID</div>
+            component: <StepIdentityDocuments />
         },
     ].map((step, index) => ({
         ...step,

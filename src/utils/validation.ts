@@ -26,3 +26,8 @@ export const legalAge = (() => {
         }
     }
 })();
+
+export const isToday = (date: string) => {
+    const today = dayjs().format('YYYY-MM-DD')
+    return dayjs(date).format('YYYY-MM-DD') === today;
+}

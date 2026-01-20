@@ -58,7 +58,7 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
         }
     },
     step_config: {
-        step_active: 0
+        step_active: 6
     },
     setStepCustomer: (props) => {
         set((state) => ({

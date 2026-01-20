@@ -1,0 +1,52 @@
+[
+    {
+        "prefix": "ID",
+        "name": "National ID Card",
+        "value": "national_id"
+    },
+    {
+        "prefix": "PP",
+        "name": "Passport",
+        "value": "passport"
+    },
+    {
+        "prefix": "DL",
+        "name": "Driver's License",
+        "value": "drivers_license"
+    },
+    {
+        "prefix": "SSN",
+        "name": "Social Security Number",
+        "value": "ssn"
+    },
+    {
+        "prefix": "BC",
+        "name": "Birth Certificate",
+        "value": "birth_certificate"
+    },
+    {
+        "prefix": "RC",
+        "name": "Residence Card",
+        "value": "residence_card"
+    },
+    {
+        "prefix": "MC",
+        "name": "Military Card",
+        "value": "military_card"
+    },
+    {
+        "prefix": "CC",
+        "name": "Citizenship Certificate",
+        "value": "citizenship_certificate"
+    },
+    {
+        "prefix": "FC",
+        "name": "Foreign ID Card",
+        "value": "foreign_id"
+    },
+    {
+        "prefix": "WP",
+        "name": "Work Permit",
+        "value": "work_permit"
+    }
+]

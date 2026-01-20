@@ -39,11 +39,11 @@ const CustomerProfileForm = () => {
                     </Wrapper>
                     <Stack direction={"row"} justifyContent={step_config.step_active === 0 ? "flex-end" : "space-between"} mt={2} >
                         {(step_config.step_active > 0) && (
-                            <Button variant="outlined" endIcon={<ArrowRightIcon size={18} />} onClick={setBackStep}>
+                            <Button variant="outlined" endIcon={<ArrowRightIcon size={18} />} onClick={setBackStep} data-testid="back-button">
                                 Back
                             </Button>
                         )}
-                        <Button type="submit" form="onboarding-form" variant="contained" endIcon={<ArrowRightIcon size={18} />} >
+                        <Button type="submit" form="onboarding-form" variant="contained" endIcon={<ArrowRightIcon size={18} />} data-testid="continue-button">
                             Continue
                         </Button>
                     </Stack>
