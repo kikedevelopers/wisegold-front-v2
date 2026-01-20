@@ -1,7 +1,7 @@
 import { z, type RefinementCtx } from "zod"
 import prefixData from "@component/NamePrefixSearch/prefix.json"
 import dayjs from "dayjs"
-import { isToday, legalAge } from "@/utils/validation"
+import { legalAge } from "@/utils/validation"
 import { citySchemaBase, countrySchemaBase, stateSchemaBase } from "@/shared/country.schema"
 import { phoneNumberSchema } from "@/shared/phoneNumber.shema"
 import employmentStatus from "@component/CustomerEmploymentStatus/customerEmploymentStatus.json"
@@ -11,7 +11,6 @@ import sourceOfFunds from "@/components/FinancialInfo/components/SourceOfFunds/s
 import annualIncome from "@/components/FinancialInfo/components/EstimatedAnnualIncome/annual_income.json"
 import liquidNetWorth from "@/components/FinancialInfo/components/EstimatedLiquidNetWorth/liquid_net_worth.json"
 import netWorth from "@/components/FinancialInfo/components/EstimatedNetWorth/net_worth.json"
-import identityDocuments from "@component/IdentityDocumentSearch/identity_documents.json"
 
 const PrefixEnum = prefixData.map((prefix) => prefix.value) as [string, ...string[]]
 const EmploymentStatusEnum = employmentStatus.map((status) => status.value) as [string, ...string[]]
@@ -20,7 +19,6 @@ const SourceOfFundsEnum = sourceOfFunds.map((fund) => fund.value) as [string, ..
 const AnnualIncomeEnum = annualIncome.map((income) => income.value) as [string, ...string[]]
 const LiquidNetWorthEnum = liquidNetWorth.map((worth) => worth.value) as [string, ...string[]]
 const NetWorthEnum = netWorth.map((worth) => worth.value) as [string, ...string[]]
-const DocumentTypeEnum = identityDocuments.map((doc) => doc.value) as [string, ...string[]]
 
 
 //* START SECTION CONTACT CUSTOMER *//
@@ -273,13 +271,22 @@ export const transformCustomerData = (data: CustomerProfileProps) => {
     }
 }
 
-export const createIdentityDocumentSchema = z.object({
-    primary_id: z.number().min(1, { message: "Primary ID number is required" }),
-    doc_type: z.enum(DocumentTypeEnum, { message: "Select a valid document type" }),
-    doc_number: z.number().min(1, { message: "Document number is required" }),
-    expires_at: z.instanceof(dayjs as unknown as typeof dayjs.Dayjs)
+const alphanumericNoSpaces = z.string()
+    .trim()
+    .min(1, { message: "This field is required" })
+    .regex(/^\S+$/, { message: "No spaces allowed" })
+
+export const createIdentityDocumentSchema = () => z.object({
+    primary_id: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Primary ID is required" }),
+    secondary_id_type: z.object({
+        prefix: z.string(),
+        name: z.string(),
+        value: z.string(),
+    }).nullable().refine((val) => val !== null, { message: "Select a valid document type" }),
+    secondary_id_number: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Secondary ID Number is required" }),
+    secondary_id_expiration: z.instanceof(dayjs as unknown as typeof dayjs.Dayjs)
         .refine((value) => value.isValid(), "Invalid date format")
-        .refine((value) => !isToday(value.format('YYYY-MM-DD')), "Expiration date cannot be today")
+        .refine((value) => value.isAfter(dayjs()), "Expiration date must be in the future"),
 })
 
-export type CreateIdentityDocumentSchema = z.infer<typeof createIdentityDocumentSchema>
+export type IdentityDocumentSchemaType = z.infer<ReturnType<typeof createIdentityDocumentSchema>>

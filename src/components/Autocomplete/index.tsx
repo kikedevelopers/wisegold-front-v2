@@ -52,6 +52,7 @@ const Autocomplete: FC<Props> = (props) => {
 
     return (
         <AutocompleteMUI
+            fullWidth
             disableListWrap={enableVirtualization}
             value={value}
             onChange={onChange}
