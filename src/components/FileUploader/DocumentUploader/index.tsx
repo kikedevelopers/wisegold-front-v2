@@ -68,7 +68,7 @@ const DocumentUploader: FC<DocumentUploaderProps> = ({
                 </Typography>
             )}
             <Box
-                onClick={disabled ? undefined : handleClick}
+                onClick={disabled || hasFile ? undefined : handleClick}
                 sx={(theme) => ({
                     width: "100%",
                     minWidth: 380,
@@ -76,7 +76,7 @@ const DocumentUploader: FC<DocumentUploaderProps> = ({
                     border: "2px dashed",
                     borderColor: displayError ? "error.main" : "divider",
                     borderRadius: 2,
-                    cursor: disabled ? "not-allowed" : "pointer",
+                    cursor: disabled ? "not-allowed" : hasFile ? "default" : "pointer",
                     overflow: "hidden",
                     position: "relative",
                     display: "flex",
@@ -84,7 +84,7 @@ const DocumentUploader: FC<DocumentUploaderProps> = ({
                     justifyContent: "center",
                     backgroundColor: disabled ? "action.disabledBackground" : "background.paper",
                     transition: "border-color 0.2s, background-color 0.2s",
-                    "&:hover": disabled
+                    "&:hover": disabled || hasFile
                         ? {}
                         : {
                             borderColor: displayError ? "error.main" : theme.palette.brand?.["blue-700"] || theme.palette.primary.main,

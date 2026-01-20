@@ -276,17 +276,149 @@ const alphanumericNoSpaces = z.string()
     .min(1, { message: "This field is required" })
     .regex(/^\S+$/, { message: "No spaces allowed" })
 
+export const attachmentTypes = ["front_side", "back_side", "pdf"] as const
+export type AttachmentType = typeof attachmentTypes[number]
+
+export const attachmentSourceSchema = z.object({
+    source: z.string(),
+    name: z.string(),
+    type: z.string(),
+    size: z.number(),
+    text_size: z.string(),
+    preview: z.string(),
+    attach: z.enum(attachmentTypes),
+})
+
+export type AttachmentSource = z.infer<typeof attachmentSourceSchema>
+
 export const createIdentityDocumentSchema = () => z.object({
-    primary_id: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Primary ID is required" }),
-    secondary_id_type: z.object({
+    primary_doc_number: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Primary ID is required" }),
+    doc_type: z.object({
         prefix: z.string(),
         name: z.string(),
         value: z.string(),
     }).nullable().refine((val) => val !== null, { message: "Select a valid document type" }),
-    secondary_id_number: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Secondary ID Number is required" }),
-    secondary_id_expiration: z.instanceof(dayjs as unknown as typeof dayjs.Dayjs)
+    doc_number: alphanumericNoSpaces.refine((val) => val.length > 0, { message: "Secondary ID Number is required" }),
+    expired_at: z.instanceof(dayjs as unknown as typeof dayjs.Dayjs)
         .refine((value) => value.isValid(), "Invalid date format")
         .refine((value) => value.isAfter(dayjs()), "Expiration date must be in the future"),
+    attachments: z.array(attachmentSourceSchema).default([]),
+}).refine((data) => {
+    const hasImages = data.attachments.some(a => a.attach === "front_side") &&
+        data.attachments.some(a => a.attach === "back_side")
+    const hasPdf = data.attachments.some(a => a.attach === "pdf")
+    return hasImages || hasPdf
+}, {
+    message: "You must upload both front and back images, or a PDF document",
+    path: ["attachments"],
 })
 
 export type IdentityDocumentSchemaType = z.infer<ReturnType<typeof createIdentityDocumentSchema>>
+
+const extractBase64Content = (base64String: string): string => {
+    const commaIndex = base64String.indexOf(",")
+    return commaIndex !== -1 ? base64String.substring(commaIndex + 1) : base64String
+}
+
+const extractMimeFromBase64 = (base64String: string): string => {
+    const match = base64String.match(/^data:([^;]+);base64,/)
+    return match ? match[1] : ""
+}
+
+const extractFileNameWithoutExtension = (fileName: string): string => {
+    const lastDotIndex = fileName.lastIndexOf(".")
+    return lastDotIndex !== -1 ? fileName.substring(0, lastDotIndex) : fileName
+}
+
+const extractFileExtension = (fileName: string): string => {
+    const lastDotIndex = fileName.lastIndexOf(".")
+    return lastDotIndex !== -1 ? fileName.substring(lastDotIndex + 1) : ""
+}
+
+const mapAttachToFace = (attach: AttachmentType): string => {
+    switch (attach) {
+        case "front_side":
+            return "obverse"
+        case "back_side":
+            return "reverse"
+        case "pdf":
+            return "all"
+        default:
+            return "all"
+    }
+}
+
+interface TransformedAttachment {
+    file_name: string
+    file_extension: string
+    mime_type: string
+    type: string
+    face: string
+    file_base64: string
+}
+
+interface TransformedIdentityDocument {
+    step_1: {
+        primary_id: string
+        type_document_id: {
+            prefix: string
+            name: string
+            value: string
+        } | null
+        document_id_number: string
+        document_id_expiration: string
+    }
+    step_2?: TransformedAttachment
+    step_3?: TransformedAttachment
+}
+
+export const transformIdentityDocumentData = (data: IdentityDocumentSchemaType): TransformedIdentityDocument => {
+    const result: TransformedIdentityDocument = {
+        step_1: {
+            primary_id: data.primary_doc_number,
+            type_document_id: data.doc_type,
+            document_id_number: data.doc_number,
+            document_id_expiration: data.expired_at.toISOString(),
+        },
+    }
+
+    const pdfAttachment = data.attachments.find(a => a.attach === "pdf")
+
+    if (pdfAttachment) {
+        result.step_2 = {
+            file_name: extractFileNameWithoutExtension(pdfAttachment.name),
+            file_extension: extractFileExtension(pdfAttachment.name),
+            mime_type: extractMimeFromBase64(pdfAttachment.source),
+            type: "id",
+            face: mapAttachToFace(pdfAttachment.attach),
+            file_base64: extractBase64Content(pdfAttachment.source),
+        }
+    } else {
+        const frontAttachment = data.attachments.find(a => a.attach === "front_side")
+        const backAttachment = data.attachments.find(a => a.attach === "back_side")
+
+        if (frontAttachment) {
+            result.step_2 = {
+                file_name: extractFileNameWithoutExtension(frontAttachment.name),
+                file_extension: extractFileExtension(frontAttachment.name),
+                mime_type: extractMimeFromBase64(frontAttachment.source),
+                type: "id",
+                face: mapAttachToFace(frontAttachment.attach),
+                file_base64: extractBase64Content(frontAttachment.source),
+            }
+        }
+
+        if (backAttachment) {
+            result.step_3 = {
+                file_name: extractFileNameWithoutExtension(backAttachment.name),
+                file_extension: extractFileExtension(backAttachment.name),
+                mime_type: extractMimeFromBase64(backAttachment.source),
+                type: "id",
+                face: mapAttachToFace(backAttachment.attach),
+                file_base64: extractBase64Content(backAttachment.source),
+            }
+        }
+    }
+
+    return result
+}
