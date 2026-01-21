@@ -12,6 +12,7 @@ import { isValidJWTFormat } from "@/utils/validation"
 import AppLayout from "@module/AppLayout"
 import { loaderGetAuthenticatedUser } from "../loaders/getAuthenticatedUser"
 import PagesError from "@component/PagesError"
+import Home from "@module/Home"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -33,7 +34,11 @@ export const useAppRoutes = () => {
                 {
                     path: "/",
                     index: true,
-                    element: <div>Dashboard</div>
+                    element: <Home />
+                },
+                {
+                    path: "/customers",
+                    element: <>Customers</>
                 }
             ]
         }

@@ -15,7 +15,7 @@ const AppBar = styled(MuiAppBar, {
     shouldForwardProp: (prop) => prop !== 'open',
 })<AppBarProps>(({ theme, open }) => ({
     height: 64,
-    backgroundColor: theme.palette.brand.whithe[900],
+    backgroundColor: theme.palette.brand.white[900],
     borderBottom: `2px solid ${theme.palette.divider}`,
     zIndex: theme.zIndex.drawer + 1,
     transition: theme.transitions.create(['width', 'margin'], {

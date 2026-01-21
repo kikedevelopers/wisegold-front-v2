@@ -14,8 +14,11 @@ declare module '@mui/material/styles' {
         brand: {
             "blue-700": string;
             "blue-500": string;
-            whithe: {
+            white: {
                 "900": string;
+            }
+            black: {
+                "700": string;
             }
         };
     }
@@ -23,8 +26,11 @@ declare module '@mui/material/styles' {
         brand?: {
             "blue-700": string;
             "blue-500": string;
-            whithe?: {
+            white?: {
                 "900": string;
+            }
+            black?: {
+                "700": string;
             }
         };
     }
@@ -35,8 +41,11 @@ const theme = createTheme({
         brand: {
             "blue-700": "#1A1D4C",
             "blue-500": "#73A4ED",
-            whithe: {
+            white: {
                 "900": "#FDFDFF"
+            },
+            black: {
+                "700": "#1A1B1B"
             }
         },
         error: {

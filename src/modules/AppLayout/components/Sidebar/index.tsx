@@ -1,5 +1,8 @@
-import { Divider, IconButton, List, Drawer as MuiDrawer, styled, Toolbar } from '@mui/material';
+import { List, Drawer as MuiDrawer, styled, Toolbar } from '@mui/material';
 import { DRAWER_WIDTH } from '../../../../utils/constants';
+import MenuItem from './components/MenuItem';
+import { useSidebarNavigation } from './hooks/useSidebarNavigation';
+import { useNavigate } from 'react-router';
 
 const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' })(
     ({ theme, open }) => ({
@@ -20,7 +23,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
                 }),
                 width: theme.spacing(7),
                 [theme.breakpoints.up('sm')]: {
-                    width: theme.spacing(9),
+                    width: theme.spacing(11),
                 },
             }),
         },
@@ -28,24 +31,22 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 
 const Sidebar = () => {
+    const navigate = useNavigate()
+    const { navigationList } = useSidebarNavigation()
     return (
         <>
             <Drawer variant="permanent" open={false}>
-                <Toolbar
-                    sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-end',
-                        px: [1],
-                    }}
-                >
-                    <IconButton onClick={() => null}>
-                        {">"}
-                    </IconButton>
-                </Toolbar>
-                <Divider />
-                <List component="nav">
-                    <Divider sx={{ my: 1 }} />
+                <Toolbar />
+                <List component="nav" disablePadding sx={{ padding: 1, display: "flex", justifyContent: "center", flexDirection: "column", gap: .5 }} >
+                    {navigationList.map((item, index) => (
+                        <MenuItem
+                            key={`sidebar-item-${index}`}
+                            label={item.name}
+                            icon={item.icon}
+                            isSelected={item.is_selected}
+                            onClickNavigate={() => navigate(item.path)}
+                        />
+                    ))}
                 </List>
             </Drawer>
         </>

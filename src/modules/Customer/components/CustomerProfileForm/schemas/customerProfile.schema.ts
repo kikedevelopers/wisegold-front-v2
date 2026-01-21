@@ -271,6 +271,8 @@ export const transformCustomerData = (data: CustomerProfileProps) => {
     }
 }
 
+// Identity Document Schema
+
 const alphanumericNoSpaces = z.string()
     .trim()
     .min(1, { message: "This field is required" })
@@ -344,7 +346,7 @@ const mapAttachToFace = (attach: AttachmentType): string => {
         case "pdf":
             return "all"
         default:
-            return "all"
+            return "none"
     }
 }
 
@@ -360,11 +362,7 @@ interface TransformedAttachment {
 interface TransformedIdentityDocument {
     step_1: {
         primary_id: string
-        type_document_id: {
-            prefix: string
-            name: string
-            value: string
-        } | null
+        type_document_id: string
         document_id_number: string
         document_id_expiration: string
     }
@@ -376,7 +374,7 @@ export const transformIdentityDocumentData = (data: IdentityDocumentSchemaType):
     const result: TransformedIdentityDocument = {
         step_1: {
             primary_id: data.primary_doc_number,
-            type_document_id: data.doc_type,
+            type_document_id: data.doc_type.value,
             document_id_number: data.doc_number,
             document_id_expiration: data.expired_at.toISOString(),
         },
