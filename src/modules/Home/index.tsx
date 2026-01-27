@@ -16,7 +16,7 @@ const Home = () => {
 
     return (
         <>
-            Error
+            User type not found
         </>
     )
 }

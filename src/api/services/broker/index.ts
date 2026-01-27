@@ -1,0 +1,28 @@
+import api from "@/api"
+import type { ListApplicationAccountPendingResponse, GetGeneralStatusAccountsApiResponse, AccountHoldings } from "@/api/types/broker"
+
+export const listApplicationAccountPendingByBroker = async () => {
+    const { data } = await api.get<ListApplicationAccountPendingResponse>("/broker/list_application_account_pending_by_broker")
+    return data.data
+}
+
+export const getGeneralStatusAccounts = async (): Promise<AccountHoldings> => {
+    const { data } = await api.get<GetGeneralStatusAccountsApiResponse>("/account/general_status_accounts_by_broker_session")
+    const apiData = data?.data
+
+    return {
+        balance: {
+            AU: apiData?.balance?.AU ?? 0,
+            AG: apiData?.balance?.AG ?? 0,
+            PT: apiData?.balance?.PT ?? 0,
+            PD: apiData?.balance?.PD ?? 0,
+            USD: apiData?.balance?.USD ?? 0,
+        },
+        metrics: {
+            marketValueAccount: apiData?.all_metrics?.market_value_account ?? 0,
+            outstandingFinancingBalance: apiData?.all_metrics?.outstanding_financing_balance ?? 0,
+            netEquityAtMarket: apiData?.all_metrics?.net_equity_at_market ?? 0,
+            excessEquityValue: apiData?.all_metrics?.excess_equity_value ?? 0,
+        },
+    }
+}

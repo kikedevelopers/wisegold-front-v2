@@ -17,6 +17,17 @@ export const buttonCustomizations: Components<Theme> = {
                 fontWeight: 600,
                 borderRadius: theme.spacing(1.5),
             }),
+            colorPrimary: ({ theme }) => ({
+                color: theme.palette.brand["blue-700"],
+            }),
+            outlinedPrimary: ({ theme }) => ({
+                color: theme.palette.brand["blue-700"],
+            }),
+            outlined: ({ theme }) => ({
+                borderWidth: 1,
+                borderStyle: "solid",
+                borderColor: theme.palette.brand["blue-700"],
+            }),
         },
         variants: [
             {

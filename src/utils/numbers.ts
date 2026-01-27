@@ -1,0 +1,52 @@
+export const roundToDecimals = (value: unknown, decimals: number = 4): number => {
+    if (value === null || value === undefined) return -1
+    
+    const num = Number(value)
+    
+    if (!Number.isFinite(num)) return -1
+    
+    const factor = Math.pow(10, decimals)
+    return Math.round(num * factor) / factor
+}
+
+export const formatCurrency = (value: unknown, currency: string = "USD"): string => {
+    const num = roundToDecimals(value, 4)
+    
+    if (num === -1) return "$0.00"
+    
+    const hasDecimals = num % 1 !== 0
+    
+    if (!hasDecimals) {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+        }).format(num)
+    }
+    
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+    }).format(num)
+}
+
+export const formatQuantity = (value: unknown, productKey: string): string => {
+    if (productKey === "USD") {
+        return formatCurrency(value)
+    }
+    
+    const num = roundToDecimals(value, 4)
+    
+    if (num === -1) return "0"
+    
+    const hasDecimals = num % 1 !== 0
+    
+    if (!hasDecimals) {
+        return num.toString()
+    }
+    
+    return num.toFixed(4).replace(/\.?0+$/, "")
+}
