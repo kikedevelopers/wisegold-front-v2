@@ -1,9 +1,16 @@
 import api from "@/api"
-import type { ListApplicationAccountPendingResponse, GetGeneralStatusAccountsApiResponse, AccountHoldings } from "@/api/types/broker"
+import type { ListApplicationAccountPendingResponse, GetGeneralStatusAccountsApiResponse, AccountHoldings, Client } from "@/api/types/broker"
+import { listClientsResponseSchema, transformClientData } from "./schemas/listClientsSchema"
 
 export const listApplicationAccountPendingByBroker = async () => {
     const { data } = await api.get<ListApplicationAccountPendingResponse>("/broker/list_application_account_pending_by_broker")
     return data.data
+}
+
+export const listClients = async (): Promise<Client[]> => {
+    const { data } = await api.get("/broker/list_client")
+    const parsed = listClientsResponseSchema.parse(data)
+    return transformClientData(parsed.data)
 }
 
 export const getGeneralStatusAccounts = async (): Promise<AccountHoldings> => {

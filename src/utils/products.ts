@@ -11,28 +11,28 @@ export interface Product {
 const PRODUCTS: Record<ProductKey, Product> = {
     AU: {
         key: "AU",
-        label: "Gold",
+        label: "Gold (AU)",
         name: "Gold",
         symbol: "AU",
         color: "#FFD700",
     },
     AG: {
         key: "AG",
-        label: "Silver",
+        label: "Silver (AG)",
         name: "Silver",
         symbol: "AG",
         color: "#C0C0C0",
     },
     PT: {
         key: "PT",
-        label: "Platinum",
+        label: "Platinum (PT)",
         name: "Platinum",
         symbol: "PT",
         color: "#E5E4E2",
     },
     PD: {
         key: "PD",
-        label: "Palladium",
+        label: "Palladium (PD)",
         name: "Palladium",
         symbol: "PD",
         color: "#CED0DD",

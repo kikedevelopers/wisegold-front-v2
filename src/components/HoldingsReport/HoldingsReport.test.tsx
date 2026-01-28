@@ -33,7 +33,7 @@ describe('HoldingsReport', () => {
             render(<HoldingsReport />)
             expect(screen.getByText('Product')).toBeInTheDocument()
             expect(screen.getByText('Quantity')).toBeInTheDocument()
-            expect(screen.getByText('Price')).toBeInTheDocument()
+            expect(screen.getByText(/Price \(Closing\)/)).toBeInTheDocument()
             expect(screen.getByText('Market Value')).toBeInTheDocument()
         })
 

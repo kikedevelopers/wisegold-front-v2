@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+trigger: glob
+globs: **/*
 ---
 
 # 🧭 Reglas para Windsurf – Desarrollador Frontend Senior (ReactJS + MUI + Day.js)
