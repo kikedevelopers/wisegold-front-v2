@@ -1,7 +1,8 @@
 import { default as CustomerHome } from "@/modules/Customer/Home"
 import { default as BrokerHome } from "@/modules/Broker/Home"
+import { default as AdminHome } from "@/modules/Admin/Home"
 import { useGetAuthenticatedUser } from "@/hooks/useGetAuthenticatedUser"
-import { isBrokerUser, isCustomerUser } from "@/utils/typeGuards"
+import { isAdminUser, isBrokerUser, isCustomerUser } from "@/utils/typeGuards"
 
 const Home = () => {
     const { data } = useGetAuthenticatedUser()
@@ -12,6 +13,10 @@ const Home = () => {
 
     if (isBrokerUser(data)) {
         return <BrokerHome />
+    }
+
+    if (isAdminUser(data)) {
+        return <AdminHome />
     }
 
     return (
