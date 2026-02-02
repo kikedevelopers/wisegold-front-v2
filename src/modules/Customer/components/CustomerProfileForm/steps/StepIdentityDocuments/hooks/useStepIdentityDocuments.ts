@@ -3,13 +3,21 @@ import { createIdentityDocumentSchema, transformIdentityDocumentData, type Attac
 import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import dayjs from "dayjs"
-import { useCallback, useMemo } from "react"
+import { useCallback, useEffect, useMemo } from "react"
 import type { FileUploadResult } from "@component/FileUploader/types"
+import { useRegisterIdentityDocument } from "../../../hooks/useRegisterIdentityDocument"
+import { useCustomerProfileFormStore } from "../../../hooks/useCustomerProfileForm.store"
 
 type StepIdentityDocumentsSchemaType = z.input<ReturnType<typeof createIdentityDocumentSchema>>
 
 export const useStepIdentityDocuments = () => {
     const stepIdentityDocumentsSchema = createIdentityDocumentSchema()
+    const setIsLoading = useCustomerProfileFormStore((state) => state.setIsLoading)
+    const registerMutation = useRegisterIdentityDocument()
+
+    useEffect(() => {
+        setIsLoading(registerMutation.isPending)
+    }, [registerMutation.isPending, setIsLoading])
 
     const {
         control,
@@ -68,7 +76,7 @@ export const useStepIdentityDocuments = () => {
 
     const handleStepSubmit = handleSubmit((data) => {
         const transformedData = transformIdentityDocumentData(data as IdentityDocumentSchemaType)
-        console.log("Identity Documents Data (Transformed):", transformedData)
+        registerMutation.mutate(transformedData)
     })
 
     const attachmentError = errors.attachments?.message || errors.attachments?.root?.message

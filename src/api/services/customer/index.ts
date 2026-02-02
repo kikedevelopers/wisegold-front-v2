@@ -7,7 +7,11 @@ import type {
     RegisterCustomerProfileStepTwoPayload,
     RegisterCustomerProfileStepTwoResponse,
     RegisterCustomerProfileStepThreePayload,
-    RegisterCustomerProfileStepThreeResponse
+    RegisterCustomerProfileStepThreeResponse,
+    AddRequestIdentityPayload,
+    AddRequestIdentityResponse,
+    AddDocumentIdentificationPayload,
+    AddDocumentIdentificationResponse
 } from "@/api/types/customer"
 
 export const registerAsCustomer = async (payload: RegisterAsCustomerPayload) => {
@@ -27,5 +31,15 @@ export const registerCustomerProfileStepTwo = async (payload: RegisterCustomerPr
 
 export const registerCustomerProfileStepThree = async (payload: RegisterCustomerProfileStepThreePayload) => {
     const { data } = await api.post<RegisterCustomerProfileStepThreeResponse>("/client/register/step_three", payload)
+    return data
+}
+
+export const addRequestIdentity = async (payload: AddRequestIdentityPayload) => {
+    const { data } = await api.post<AddRequestIdentityResponse>("/client/add_request_identity", payload)
+    return data
+}
+
+export const addDocumentIdentification = async (payload: AddDocumentIdentificationPayload) => {
+    const { data } = await api.post<AddDocumentIdentificationResponse>("/client/add_document_identification", payload)
     return data
 }
