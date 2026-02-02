@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useCustomerProfileFormStore } from "../../../hooks/useCustomerProfileForm.store"
 import { useShallow } from "zustand/shallow"
-import { useCallback, useEffect } from "react"
+import { useRegisterCustomerProfile } from "../../../hooks/useRegisterCustomerProfile"
+import { useEffect } from "react"
 
 const createStepAffiliationsSchema = () => {
     const schema = createCustomerAffiliationsSchema()
@@ -12,6 +13,8 @@ const createStepAffiliationsSchema = () => {
 }
 
 type StepAffiliationsSchemaType = z.input<ReturnType<typeof createStepAffiliationsSchema>>
+
+const NEXT_STEP_INDEX = 6
 
 export const useStepAffiliants = () => {
     const stepAffiliationsSchema = createStepAffiliationsSchema()
@@ -22,6 +25,13 @@ export const useStepAffiliants = () => {
     })))
     const setStepAffiliations = useCustomerProfileFormStore((state) => state.setStepAffiliations)
     const setStepActive = useCustomerProfileFormStore((state) => state.setStepActive)
+    const setIsLoading = useCustomerProfileFormStore((state) => state.setIsLoading)
+
+    const registerMutation = useRegisterCustomerProfile()
+
+    useEffect(() => {
+        setIsLoading(registerMutation.isPending)
+    }, [registerMutation.isPending, setIsLoading])
 
     const {
         control,
@@ -42,16 +52,25 @@ export const useStepAffiliants = () => {
 
     const handleStepSubmit = handleSubmit((data) => {
         setStepAffiliations(data as Parameters<typeof setStepAffiliations>[0])
-    })
 
-    useEffect(() => {
-        const schema = createCustomerProfileSchema()
-        const { success, data } = schema.safeParse(customer_profile)
-        if (success === true) {
-            const steps_data = transformCustomerData(data)
-            console.log(steps_data)
+        const updatedProfile = {
+            ...customer_profile,
+            affiliations: data as Parameters<typeof setStepAffiliations>[0]
         }
-    }, [customer_profile])
+
+        const schema = createCustomerProfileSchema()
+        const parseResult = schema.safeParse(updatedProfile)
+
+        if (parseResult.success) {
+            const stepsData = transformCustomerData(parseResult.data)
+
+            registerMutation.mutate(stepsData, {
+                onSuccess: () => {
+                    setStepActive(NEXT_STEP_INDEX)
+                }
+            })
+        }
+    })
 
     return {
         control,

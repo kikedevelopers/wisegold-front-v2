@@ -5,7 +5,8 @@ import { legalAge } from "@util/validation";
 interface State {
     customer_profile: CustomerProfileProps,
     step_config: {
-        step_active: number
+        step_active: number,
+        is_loading: boolean
     }
 }
 
@@ -18,6 +19,7 @@ interface Actions {
     setStepAffiliations: (props: CustomerProfileProps["affiliations"]) => void
     setStepActive: (step: number) => void
     setBackStep: () => void
+    setIsLoading: (isLoading: boolean) => void
 }
 
 export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
@@ -58,7 +60,8 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
         }
     },
     step_config: {
-        step_active: 6
+        step_active: 6,
+        is_loading: false
     },
     setStepCustomer: (props) => {
         set((state) => ({
@@ -148,5 +151,12 @@ export const useCustomerProfileFormStore = create<State & Actions>((set) => ({
                 step_active: step,
             }
         }
-    })
+    }),
+    setIsLoading: (isLoading: boolean) => set((state) => ({
+        ...state,
+        step_config: {
+            ...state.step_config,
+            is_loading: isLoading,
+        }
+    }))
 }))

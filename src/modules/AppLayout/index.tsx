@@ -19,8 +19,6 @@ const AppLayout = () => {
     return false
   }, [data])
 
-  console.log(isClientWithProfileComplete)
-
   return (
     <Box sx={{ display: 'flex' }}>
       <Navbar />
