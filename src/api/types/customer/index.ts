@@ -1,3 +1,5 @@
 export * from "./RegisterAsCustomer"
 export * from "./RegisterCustomerProfile"
 export * from "./RegisterIdentityDocument"
+export * from "./StatementsAgreements"
+export * from "./ClientData"

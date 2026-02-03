@@ -11,7 +11,9 @@ import type {
     AddRequestIdentityPayload,
     AddRequestIdentityResponse,
     AddDocumentIdentificationPayload,
-    AddDocumentIdentificationResponse
+    AddDocumentIdentificationResponse,
+    GetStatementsAgreementsResponse,
+    GetClientDataResponse
 } from "@/api/types/customer"
 
 export const registerAsCustomer = async (payload: RegisterAsCustomerPayload) => {
@@ -41,5 +43,15 @@ export const addRequestIdentity = async (payload: AddRequestIdentityPayload) => 
 
 export const addDocumentIdentification = async (payload: AddDocumentIdentificationPayload) => {
     const { data } = await api.post<AddDocumentIdentificationResponse>("/client/add_document_identification", payload)
+    return data
+}
+
+export const getStatementsAgreements = async () => {
+    const { data } = await api.get<GetStatementsAgreementsResponse>("/broker/get_statements_agreements_by_user")
+    return data
+}
+
+export const getClientData = async () => {
+    const { data } = await api.get<GetClientDataResponse>("/client/get_client_data_by_email")
     return data
 }

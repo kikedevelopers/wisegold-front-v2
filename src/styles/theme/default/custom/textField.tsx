@@ -19,5 +19,23 @@ export const textFieldCustomizations: Components<Theme> = {
                 }
             }),
         },
+        variants: [
+            {
+                props: { variant: "standard" },
+                style: ({ theme }) => ({
+                    "& .MuiInput-underline": {
+                        "&:before": {
+                            borderBottomColor: theme.palette.brand["blue-700"],
+                        },
+                        "&:after": {
+                            borderBottomColor: theme.palette.brand["blue-700"],
+                        },
+                        "&:hover:not(.Mui-disabled):before": {
+                            borderBottomColor: "transparent",
+                        },
+                    },
+                }),
+            },
+        ],
     },
 };

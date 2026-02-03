@@ -14,7 +14,6 @@ const CustomerProfileForm = () => {
     const isLoading = step_config.is_loading
     const setBackStep = useCustomerProfileFormStore((state) => state.setBackStep)
     const { data } = useGetAuthenticatedUser()
-    console.log(data)
     const { stepsLabels, steps } = useSteps()
     const stepSelected = steps[step_config.step_active]
 
@@ -39,7 +38,7 @@ const CustomerProfileForm = () => {
                     <Wrapper>
                         {stepSelected.component}
                     </Wrapper>
-                    <Stack direction={"row"} justifyContent={step_config.step_active === 0 ? "flex-end" : "space-between"} mt={2} >
+                    <Stack direction={"row"} justifyContent={"flex-end"} mt={2} gap={1} >
                         {(step_config.step_active > 0) && (
                             <Button variant="outlined" startIcon={<ArrowLeftIcon size={18} />} onClick={setBackStep} data-testid="back-button" loading={isLoading} >
                                 Back

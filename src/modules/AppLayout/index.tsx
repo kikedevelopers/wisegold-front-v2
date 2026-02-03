@@ -9,6 +9,8 @@ import CustomerProfileForm from '../Customer/components/CustomerProfileForm';
 
 const AppLayout = () => {
   const { data } = useGetAuthenticatedUser()
+  console.log(data)
+
 
   const isClientWithProfileComplete = useMemo(() => {
     if (isCustomerUser(data)) {

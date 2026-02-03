@@ -25,7 +25,7 @@ export const backofficeUserSchema = baseUserApiSchema
 export const clientUserSchema = baseUserApiSchema
     .extend({
         user_type: z.literal(USER_TYPES.CLIENT),
-        identity_process: z.enum(["pending", "admin_review_pending", "admin_rejected", "admin_declined"]),
+        identity_process: z.enum(["pending", "admin_review_pending", "admin_rejected", "admin_declined", "auto_approved"]),
         is_registered: z.boolean()
     })
     .transform((data) => {
@@ -35,7 +35,8 @@ export const clientUserSchema = baseUserApiSchema
             admin_review_pending: "ADMIN_REVIEW",
             admin_rejected: "ADMIN_REJECTED",
             admin_declined: "ADMIN_DECLINED",
-            admin_active: "COMPLETED"
+            admin_active: "COMPLETED",
+            auto_approved: "COMPLETED",
         }
 
         return {
@@ -73,8 +74,9 @@ const adminApiSchema = baseUserApiSchema.extend({
 
 const clientApiSchema = baseUserApiSchema.extend({
     user_type: z.literal(USER_TYPES.CLIENT),
-    identity_process: z.enum(["pending", "admin_review_pending", "admin_rejected", "admin_declined", "admin_active"]).optional().default("pending"),
-    is_registered: z.boolean().optional().default(false)
+    identity_process: z.enum(["pending", "admin_review_pending", "admin_rejected", "admin_declined", "admin_active", "auto_approved"]).optional().default("pending"),
+    is_registered: z.boolean().optional().default(false),
+    accounts: z.array(z.any()).optional().default([])
 })
 
 const brokerApiSchema = baseUserApiSchema.extend({
@@ -98,7 +100,8 @@ export const authenticatedUserSchema = z.discriminatedUnion("user_type", [
             admin_review_pending: "ADMIN_REVIEW",
             admin_rejected: "ADMIN_REJECTED",
             admin_declined: "ADMIN_DECLINED",
-            admin_active: "COMPLETED"
+            admin_active: "COMPLETED",
+            auto_approved: "COMPLETED",
         }
 
         return {
@@ -106,7 +109,8 @@ export const authenticatedUserSchema = z.discriminatedUnion("user_type", [
             email: clientData.email,
             user_type: clientData.user_type,
             profile_details: clientData.is_registered ? "COMPLETED" : "PENDING",
-            identity_verification: identity_process_status[clientData.identity_process] ?? "PENDING"
+            identity_verification: identity_process_status[clientData.identity_process] ?? "PENDING",
+            accounts: (clientData.accounts ?? [])
         }
     }
 
