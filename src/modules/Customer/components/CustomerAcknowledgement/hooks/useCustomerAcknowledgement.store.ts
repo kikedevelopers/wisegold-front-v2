@@ -17,7 +17,7 @@ export interface SignatureData {
 
 interface CustomerAcknowledgementState {
     selected_account_type: AccountTypeValue | null
-    current_step: "select_type" | "acknowledgement" | "additional_info" | "completed"
+    current_step: "select_type" | "acknowledgement" | "account_application" | "additional_info" | "completed"
 
     joint_members_emails: string[]
 

@@ -6,7 +6,7 @@ import type { AccountTypeValue } from "@/utils/account_types"
 
 export const useCustomerHome = () => {
     const { data: user } = useGetAuthenticatedUser()
-    
+
     const {
         selected_account_type,
         current_step,
@@ -27,9 +27,13 @@ export const useCustomerHome = () => {
             ip_address: data.ip_address,
             timestamp: new Date().toISOString(),
         })
-        
+
+        setCurrentStep("account_application")
+    }
+
+    const handleAccountApplicationSign = () => {
         const needsAdditionalInfo = selected_account_type === "joint" || selected_account_type === "corporate"
-        
+
         if (needsAdditionalInfo) {
             setCurrentStep("additional_info")
         } else {
@@ -43,5 +47,6 @@ export const useCustomerHome = () => {
         selectedAccountType: selected_account_type,
         handleAccountTypeSelect,
         handleAcknowledgementSign,
+        handleAccountApplicationSign,
     }
 }

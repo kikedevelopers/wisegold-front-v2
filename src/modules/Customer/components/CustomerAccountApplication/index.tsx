@@ -1,0 +1,81 @@
+import { Box, CircularProgress, Container, Grid, Stack } from "@mui/material"
+import { useClientData } from "@module/Customer/hooks/useClientData"
+import type { AccountTypeValue } from "@/utils/account_types"
+import DocumentHeader from "./components/DocumentHeader"
+import UserInfoCard from "./components/UserInfoCard"
+import PersonalInfoTable from "./components/PersonalInfoTable"
+import FinancialInfoTable from "./components/FinancialInfoTable"
+import InvestmentExperienceSection from "./components/InvestmentExperienceSection"
+import SourceOfFundsSection from "./components/SourceOfFundsSection"
+import ContactInfoTable from "./components/ContactInfoTable"
+import EmploymentInfoTable from "./components/EmploymentInfoTable"
+import AffiliationsTable from "./components/AffiliationsTable"
+
+interface CustomerAccountApplicationProps {
+    accountType: AccountTypeValue
+    accountNumber?: string
+}
+
+const CustomerAccountApplication = ({
+    accountType,
+    accountNumber,
+}: CustomerAccountApplicationProps) => {
+    const { data: clientData, isLoading } = useClientData()
+
+    console.log(clientData)
+
+    if (isLoading) {
+        return (
+            <Container maxWidth="md" sx={{ py: 4, textAlign: "center" }}>
+                <CircularProgress />
+            </Container>
+        )
+    }
+
+    if (!clientData) {
+        return (
+            <Container maxWidth="md" sx={{ py: 4, textAlign: "center" }}>
+                Unable to load client data
+            </Container>
+        )
+    }
+
+    return (
+        <Container maxWidth="lg" sx={{ py: 4 }}>
+            <Box sx={{ bgcolor: "background.paper" }}>
+                <Stack spacing={4}>
+                    <DocumentHeader />
+
+                    <Grid container spacing={3}>
+                        <Grid size={6}>
+                            <Stack spacing={4}>
+                                <UserInfoCard
+                                    fullName={clientData.full_name}
+                                    accountType={accountType}
+                                    accountNumber={accountNumber}
+                                />
+                                <PersonalInfoTable clientData={clientData} />
+                                <FinancialInfoTable clientData={clientData} />
+                                <InvestmentExperienceSection clientData={clientData} />
+                                <SourceOfFundsSection clientData={clientData} />
+                            </Stack>
+                        </Grid>
+
+                        <Grid size={6}>
+                            <Stack spacing={4}>
+                                <ContactInfoTable clientData={clientData} />
+                                <EmploymentInfoTable clientData={clientData} />
+                            </Stack>
+                        </Grid>
+
+                        <Grid size={12}>
+                            <AffiliationsTable clientData={clientData} />
+                        </Grid>
+                    </Grid>
+                </Stack>
+            </Box>
+        </Container>
+    )
+}
+
+export default CustomerAccountApplication

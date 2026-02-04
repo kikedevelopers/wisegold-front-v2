@@ -1,5 +1,6 @@
 import AccountTypeSelector from "../components/AccountTypeSelector"
 import CustomerAcknowledgement from "../components/CustomerAcknowledgement"
+import CustomerAccountApplication from "../components/CustomerAccountApplication"
 import { useCustomerHome } from "./hooks/useCustomerHome"
 
 const Home = () => {
@@ -9,6 +10,7 @@ const Home = () => {
         selectedAccountType,
         handleAccountTypeSelect,
         handleAcknowledgementSign,
+        // handleAccountApplicationSign will be used when signature is implemented
     } = useCustomerHome()
 
     if (hasAccounts) {
@@ -28,6 +30,14 @@ const Home = () => {
             <CustomerAcknowledgement
                 accountType={selectedAccountType}
                 onSign={handleAcknowledgementSign}
+            />
+        )
+    }
+
+    if (currentStep === "account_application" && selectedAccountType) {
+        return (
+            <CustomerAccountApplication
+                accountType={selectedAccountType}
             />
         )
     }
