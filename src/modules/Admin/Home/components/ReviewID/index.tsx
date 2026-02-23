@@ -11,69 +11,111 @@ import {
     Stack,
     Button,
     styled,
+    Skeleton,
+    Box,
 } from "@mui/material"
 import { Eye } from "lucide-react"
-
-interface ReviewIDItem {
-    id: string
-    accountType: string
-    client: string
-    typeId: string
-    date: string
-}
-
-const MOCK_DATA: ReviewIDItem[] = [
-    {
-        id: "1",
-        accountType: "Individual",
-        client: "John Smith",
-        typeId: "Passport",
-        date: "2026-01-15",
-    },
-    {
-        id: "2",
-        accountType: "Joint",
-        client: "Mary Johnson",
-        typeId: "Driver License",
-        date: "2026-01-14",
-    },
-    {
-        id: "3",
-        accountType: "Corporate",
-        client: "ABC Corporation",
-        typeId: "Business License",
-        date: "2026-01-13",
-    },
-    {
-        id: "4",
-        accountType: "Individual",
-        client: "Robert Williams",
-        typeId: "National ID",
-        date: "2026-01-12",
-    },
-    {
-        id: "5",
-        accountType: "Trust",
-        client: "Williams Family Trust",
-        typeId: "Trust Document",
-        date: "2026-01-11",
-    },
-]
+import { useReviewID } from "./hooks"
+import dayjs from "dayjs"
 
 const TableWrapper = styled(TableContainer)(({ theme }) => ({
-    "& .MuiTableRow-root": {
-        "& td": {
-            padding: theme.spacing(1.5),
+    border: `1px solid ${theme.palette.divider}`,
+    borderRadius: theme.shape.borderRadius,
+    overflow: "hidden",
+    "& .MuiTableHead-root": {
+        backgroundColor: theme.palette.background.default,
+        "& .MuiTableCell-root": {
+            fontWeight: 600,
+            fontSize: "0.875rem",
+            color: theme.palette.text.primary,
+            borderBottom: `1px solid ${theme.palette.divider}`,
+            padding: theme.spacing(1.5, 2),
         },
     },
-    "& .row-item": {
-        "&:hover": {
-            backgroundColor: theme.palette.action.hover,
+    "& .MuiTableBody-root": {
+        "& .MuiTableRow-root": {
+            "&:hover": {
+                backgroundColor: theme.palette.action.hover,
+            },
+            "& .MuiTableCell-root": {
+                borderBottom: `1px solid ${theme.palette.divider}`,
+                padding: theme.spacing(2),
+                fontSize: "0.875rem",
+            },
+            "&:last-child .MuiTableCell-root": {
+                borderBottom: "none",
+            },
         },
     },
 }))
 
+const AccountTypeLabel = styled(Typography)(({ theme }) => ({
+    fontSize: "0.75rem",
+    color: theme.palette.text.secondary,
+    textTransform: "capitalize",
+    marginBottom: theme.spacing(0.5),
+}))
+
+const AccountNumber = styled(Typography)(({ theme }) => ({
+    fontWeight: 600,
+    fontSize: "0.875rem",
+    color: theme.palette.text.primary,
+}))
+
+const ReviewButton = styled(Button)(({ theme }) => ({
+    borderRadius: theme.spacing(3),
+    textTransform: "none",
+    fontWeight: 500,
+    padding: theme.spacing(0.75, 2),
+    borderColor: theme.palette.divider,
+    color: theme.palette.text.primary,
+    backgroundColor: theme.palette.background.paper,
+    "&:hover": {
+        backgroundColor: theme.palette.action.hover,
+        borderColor: theme.palette.divider,
+    },
+}))
+
 const ReviewID = () => {
+    const { validations, isLoading, error, handleReviewClick } = useReviewID()
+
+    const formatDate = (dateString: string) => {
+        return dayjs(dateString).format("YYYY-MM-DD HH:mm:ss")
+    }
+
+    const formatDocumentType = (type: string) => {
+        return type
+            .split("_")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")
+    }
+
+    if (isLoading) {
+        return (
+            <Card variant="outlined">
+                <CardContent>
+                    <Stack spacing={1} mb={3}>
+                        <Skeleton variant="text" width={200} height={32} />
+                        <Skeleton variant="text" width={400} height={20} />
+                    </Stack>
+                    <Skeleton variant="rectangular" height={300} />
+                </CardContent>
+            </Card>
+        )
+    }
+
+    if (error) {
+        return (
+            <Card variant="outlined">
+                <CardContent>
+                    <Typography color="error">
+                        Error loading identity validations. Please try again.
+                    </Typography>
+                </CardContent>
+            </Card>
+        )
+    }
+
     return (
         <Card variant="outlined">
             <CardContent>
@@ -94,27 +136,42 @@ const ReviewID = () => {
                                 <TableCell>Client</TableCell>
                                 <TableCell>Type ID</TableCell>
                                 <TableCell>Date</TableCell>
-                                <TableCell />
+                                <TableCell align="right" />
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {MOCK_DATA.map((item) => (
-                                <TableRow key={item.id} className="row-item">
-                                    <TableCell>{item.accountType}</TableCell>
-                                    <TableCell>{item.client}</TableCell>
-                                    <TableCell>{item.typeId}</TableCell>
-                                    <TableCell>{item.date}</TableCell>
+                            {validations?.map((item) => (
+                                <TableRow key={item.id}>
+                                    <TableCell>
+                                        <AccountTypeLabel>Individual</AccountTypeLabel>
+                                        <AccountNumber>{item.documentIdNumber}</AccountNumber>
+                                    </TableCell>
+                                    <TableCell>{item.clientName}</TableCell>
+                                    <TableCell>{formatDocumentType(item.documentType)}</TableCell>
+                                    <TableCell>{formatDate(item.createdAt)}</TableCell>
                                     <TableCell align="right">
-                                        <Button
+                                        <ReviewButton
                                             variant="outlined"
                                             size="small"
                                             endIcon={<Eye size={16} />}
+                                            onClick={() => handleReviewClick(item.id)}
                                         >
                                             Review
-                                        </Button>
+                                        </ReviewButton>
                                     </TableCell>
                                 </TableRow>
                             ))}
+                            {validations?.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan={5} align="center">
+                                        <Box py={4}>
+                                            <Typography color="text.secondary">
+                                                No pending identity validations found.
+                                            </Typography>
+                                        </Box>
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
                 </TableWrapper>
