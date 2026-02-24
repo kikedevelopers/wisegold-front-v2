@@ -1,17 +1,18 @@
-import {
-    Dialog,
-    DialogContent,
-    DialogTitle,
-    Typography,
-    Box,
-    Stack,
-    Button,
-    styled,
-    IconButton,
-    Skeleton,
-} from "@mui/material"
+import { DialogContent, Stack, Button, Skeleton } from "@mui/material"
 import { X, Check, FileX, XCircle } from "lucide-react"
 import type { IdentityValidationByIdTransformed } from "@/api/services/admin/schemas/identityValidationByIdSchema"
+import { useReviewModalActions } from "./hooks/useReviewModalActions"
+import { StyledDialog, StyledDialogTitle, CloseButton } from "./components/DialogWrapper"
+import { HeaderCard, HeaderColumn } from "./components/HeaderCard"
+import { HeaderLabel, HeaderValue, InfoLabel, InfoValue } from "./components/Typography"
+import { InfoSection, InfoRow } from "./components/InfoSection"
+import {
+    ActionsContainer,
+    ApproveButton,
+    DeclineButton,
+    RejectButton,
+} from "./components/ActionButtons"
+import { ErrorContainer, ErrorText } from "./components/ErrorState"
 
 interface ReviewModalProps {
     open: boolean
@@ -19,165 +20,8 @@ interface ReviewModalProps {
     data: IdentityValidationByIdTransformed | null
     isLoading: boolean
     error: Error | null
+    requestId: string | null
 }
-
-const StyledDialog = styled(Dialog)(({ theme }) => ({
-    "& .MuiDialog-paper": {
-        borderRadius: theme.spacing(3),
-        maxWidth: 680,
-        width: "100%",
-    },
-}))
-
-const StyledDialogTitle = styled(DialogTitle)(({ theme }) => ({
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: theme.spacing(2.5, 3),
-    paddingBottom: theme.spacing(1.5),
-    fontSize: "1.125rem",
-    fontWeight: 600,
-    color: theme.palette.text.primary,
-}))
-
-const CloseButton = styled(IconButton)(({ theme }) => ({
-    color: theme.palette.text.secondary,
-    padding: theme.spacing(0.5),
-    "&:hover": {
-        backgroundColor: theme.palette.action.hover,
-    },
-}))
-
-const HeaderCard = styled(Box)(({ theme }) => ({
-    display: "flex",
-    backgroundColor: "#f8f6fc",
-    borderRadius: theme.spacing(2),
-    border: `1px solid ${theme.palette.divider}`,
-    padding: theme.spacing(2.5, 3),
-    marginBottom: theme.spacing(2.5),
-}))
-
-const HeaderColumn = styled(Box)({
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-    gap: "2px",
-})
-
-const HeaderLabel = styled(Typography)(({ theme }) => ({
-    fontSize: "0.75rem",
-    color: theme.palette.text.secondary,
-    textTransform: "none",
-    fontWeight: 400,
-}))
-
-const HeaderValue = styled(Typography)(({ theme }) => ({
-    fontSize: "0.9375rem",
-    fontWeight: 600,
-    color: theme.palette.text.primary,
-}))
-
-const InfoSection = styled(Box)(({ theme }) => ({
-    border: `1px solid ${theme.palette.divider}`,
-    borderRadius: theme.spacing(2),
-    overflow: "hidden",
-    marginBottom: theme.spacing(3),
-}))
-
-const InfoRow = styled(Box)(({ theme }) => ({
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: theme.spacing(1.75, 3),
-    borderBottom: `1px solid ${theme.palette.divider}`,
-    "&:last-child": {
-        borderBottom: "none",
-    },
-}))
-
-const InfoLabel = styled(Typography)(({ theme }) => ({
-    fontSize: "0.875rem",
-    color: theme.palette.text.secondary,
-    fontWeight: 400,
-}))
-
-const InfoValue = styled(Typography)(({ theme }) => ({
-    fontSize: "0.875rem",
-    fontWeight: 500,
-    color: theme.palette.text.primary,
-}))
-
-const ActionsContainer = styled(Box)(({ theme }) => ({
-    display: "flex",
-    gap: theme.spacing(1.5),
-    paddingTop: theme.spacing(1),
-}))
-
-const ApproveButton = styled(Button)(({ theme }) => ({
-    flex: 1,
-    borderRadius: theme.spacing(1.5),
-    textTransform: "none",
-    fontWeight: 500,
-    fontSize: "0.875rem",
-    padding: theme.spacing(1.25, 2),
-    backgroundColor: "#f0fdf4",
-    color: "#16a34a",
-    border: "1px solid #86efac",
-    gap: theme.spacing(0.75),
-    "&:hover": {
-        backgroundColor: "#dcfce7",
-        borderColor: "#4ade80",
-    },
-}))
-
-const DeclineButton = styled(Button)(({ theme }) => ({
-    flex: 1,
-    borderRadius: theme.spacing(1.5),
-    textTransform: "none",
-    fontWeight: 500,
-    fontSize: "0.875rem",
-    padding: theme.spacing(1.25, 2),
-    backgroundColor: "#fff7ed",
-    color: "#ea580c",
-    border: "1px solid #fdba74",
-    gap: theme.spacing(0.75),
-    "&:hover": {
-        backgroundColor: "#ffedd5",
-        borderColor: "#fb923c",
-    },
-}))
-
-const RejectButton = styled(Button)(({ theme }) => ({
-    flex: 1,
-    borderRadius: theme.spacing(1.5),
-    textTransform: "none",
-    fontWeight: 500,
-    fontSize: "0.875rem",
-    padding: theme.spacing(1.25, 2),
-    backgroundColor: "#fef2f2",
-    color: "#dc2626",
-    border: "1px solid #fca5a5",
-    gap: theme.spacing(0.75),
-    "&:hover": {
-        backgroundColor: "#fee2e2",
-        borderColor: "#f87171",
-    },
-}))
-
-const ErrorContainer = styled(Box)(({ theme }) => ({
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: theme.spacing(6),
-    gap: theme.spacing(2),
-}))
-
-const ErrorText = styled(Typography)(({ theme }) => ({
-    color: theme.palette.error.main,
-    textAlign: "center",
-    fontSize: "0.9375rem",
-}))
 
 export const ReviewModal = ({
     open,
@@ -185,21 +29,12 @@ export const ReviewModal = ({
     data,
     isLoading,
     error,
+    requestId,
 }: ReviewModalProps) => {
-    const handleApprove = () => {
-        // TODO: Implementar lógica de aprobación
-        console.log("Approve documents")
-    }
-
-    const handleDecline = () => {
-        // TODO: Implementar lógica de declinación
-        console.log("Decline documents")
-    }
-
-    const handleReject = () => {
-        // TODO: Implementar lógica de rechazo
-        console.log("Reject documents")
-    }
+    const { handleApprove, handleDecline, handleReject, isSubmitting } = useReviewModalActions({
+        requestId,
+        onClose,
+    })
 
     return (
         <StyledDialog open={open} onClose={onClose} maxWidth="md" fullWidth>
@@ -273,6 +108,7 @@ export const ReviewModal = ({
                                 variant="outlined"
                                 onClick={handleApprove}
                                 startIcon={<Check size={18} />}
+                                disabled={isSubmitting}
                             >
                                 Approve Documents
                             </ApproveButton>
@@ -280,6 +116,7 @@ export const ReviewModal = ({
                                 variant="outlined"
                                 onClick={handleDecline}
                                 startIcon={<FileX size={18} />}
+                                disabled={isSubmitting}
                             >
                                 Decline Documents
                             </DeclineButton>
@@ -287,6 +124,7 @@ export const ReviewModal = ({
                                 variant="outlined"
                                 onClick={handleReject}
                                 startIcon={<XCircle size={18} />}
+                                disabled={isSubmitting}
                             >
                                 Reject Documents
                             </RejectButton>

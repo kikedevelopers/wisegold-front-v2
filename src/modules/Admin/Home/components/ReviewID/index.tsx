@@ -17,7 +17,7 @@ import {
 import { Eye } from "lucide-react"
 import { useReviewID } from "./hooks"
 import dayjs from "dayjs"
-import { ReviewModal } from "./components/ReviewModal"
+import { ReviewModal } from "./components/ReviewModal/index"
 
 const CardWrapper = styled(Card)(({ theme }) => ({
     borderRadius: theme.spacing(2),
@@ -92,6 +92,7 @@ const ReviewID = () => {
         isLoading,
         error,
         isModalOpen,
+        selectedValidationId,
         selectedValidation,
         isLoadingDetails,
         detailsError,
@@ -204,6 +205,7 @@ const ReviewID = () => {
                     data={selectedValidation ?? null}
                     isLoading={isLoadingDetails}
                     error={detailsError}
+                    requestId={selectedValidationId}
                 />
             </CardContent>
         </CardWrapper>
