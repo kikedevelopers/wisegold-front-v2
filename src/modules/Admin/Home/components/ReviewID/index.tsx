@@ -17,6 +17,7 @@ import {
 import { Eye } from "lucide-react"
 import { useReviewID } from "./hooks"
 import dayjs from "dayjs"
+import { ReviewModal } from "./components/ReviewModal"
 
 const CardWrapper = styled(Card)(({ theme }) => ({
     borderRadius: theme.spacing(2),
@@ -86,7 +87,17 @@ const ReviewButton = styled(Button)(({ theme }) => ({
 }))
 
 const ReviewID = () => {
-    const { validations, isLoading, error, handleReviewClick } = useReviewID()
+    const {
+        validations,
+        isLoading,
+        error,
+        isModalOpen,
+        selectedValidation,
+        isLoadingDetails,
+        detailsError,
+        handleReviewClick,
+        handleCloseModal,
+    } = useReviewID()
 
     const formatDate = (dateString: string) => {
         return dayjs(dateString).format("YYYY-MM-DD HH:mm:ss")
@@ -186,6 +197,14 @@ const ReviewID = () => {
                         </TableBody>
                     </Table>
                 </TableWrapper>
+
+                <ReviewModal
+                    open={isModalOpen}
+                    onClose={handleCloseModal}
+                    data={selectedValidation ?? null}
+                    isLoading={isLoadingDetails}
+                    error={detailsError}
+                />
             </CardContent>
         </CardWrapper>
     )
