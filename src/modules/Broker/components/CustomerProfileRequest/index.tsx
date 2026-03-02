@@ -1,101 +1,101 @@
-import { type FC } from "react"
-import {
-    Card,
-    CardContent,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Typography,
-    Button,
-    Stack,
-    CircularProgress,
-    Box,
-} from "@mui/material"
+import { Card, CardContent, Typography, Stack, Button, styled } from "@mui/material"
 import { Eye } from "lucide-react"
-import { useCustomerProfileRequests } from "./hooks/useCustomerProfileRequests"
-import dayjs from "dayjs"
+import { DataTable } from "@/components/DataTable"
+import type { DataTableColumn } from "@/components/DataTable"
+import type { ApplicationAccountPending } from "@/api/types/broker/ListApplicationAccountPending"
+import { useCustomerProfileLogic } from "./hooks/useCustomerProfileLogic"
 
-const CustomerProfileRequest: FC = () => {
-    const { data: requests, isLoading } = useCustomerProfileRequests()
+const CardWrapper = styled(Card)(({ theme }) => ({
+    borderRadius: theme.spacing(2),
+    border: `1px solid ${theme.palette.divider}`,
+    boxShadow: "none",
+    overflow: "hidden",
+}))
 
-    const formatDate = (dateString: string) => {
-        return dayjs(dateString).format("MMM DD, YYYY")
-    }
+const ReviewButton = styled(Button)(({ theme }) => ({
+    borderRadius: 24,
+    textTransform: "none",
+    fontWeight: 500,
+    fontSize: "0.875rem",
+    padding: theme.spacing(0.5, 2.5),
+    borderColor: theme.palette.grey[300],
+    color: theme.palette.text.primary,
+    backgroundColor: theme.palette.grey[50],
+    gap: theme.spacing(0.75),
+    "&:hover": {
+        backgroundColor: theme.palette.grey[100],
+        borderColor: theme.palette.grey[400],
+    },
+}))
 
-    const formatAccountType = (type: string) => {
-        return type.charAt(0).toUpperCase() + type.slice(1)
-    }
+const CustomerProfileRequest = () => {
+    const {
+        requests,
+        isLoading,
+        error,
+        formatDate,
+        formatAccountType,
+        formatStatus,
+        handleReviewClick,
+    } = useCustomerProfileLogic()
 
-    const formatStatus = (status: string) => {
-        return status
-            .split("_")
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ")
-    }
+    const columns: DataTableColumn<ApplicationAccountPending>[] = [
+        {
+            key: "accountType",
+            label: "Account Type",
+            render: (row) => formatAccountType(row.type),
+        },
+        {
+            key: "status",
+            label: "Status",
+            render: (row) => formatStatus(row.status),
+        },
+        {
+            key: "createdAt",
+            label: "Date",
+            render: (row) => formatDate(row.created_at),
+        },
+        {
+            key: "actions",
+            label: "",
+            align: "right",
+            render: (row) => (
+                <ReviewButton
+                    variant="outlined"
+                    size="small"
+                    endIcon={<Eye size={16} />}
+                    onClick={() => handleReviewClick(row.account_id)}
+                >
+                    Review
+                </ReviewButton>
+            ),
+        },
+    ]
 
     return (
-        <Card variant="outlined" >
+        <CardWrapper variant="outlined">
             <CardContent>
                 <Stack spacing={1} mb={3}>
                     <Typography variant="h6" fontWeight={600}>
                         Customer Profile Request
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                        Detailed report showing the composition of your metal and cash holdings, with updated valuation and balance sheet.
+                        Detailed report showing the composition of your metal and cash holdings,
+                        with updated valuation and balance sheet.
                     </Typography>
                 </Stack>
 
-                {isLoading ? (
-                    <Box display="flex" justifyContent="center" py={4}>
-                        <CircularProgress />
-                    </Box>
-                ) : (
-                    <TableContainer>
-                        <Table>
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell>Account Type</TableCell>
-                                    <TableCell>Status</TableCell>
-                                    <TableCell>Date</TableCell>
-                                    <TableCell />
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                {requests?.map((request) => (
-                                    <TableRow key={request.account_id}>
-                                        <TableCell>{formatAccountType(request.type)}</TableCell>
-                                        <TableCell>{formatStatus(request.status)}</TableCell>
-                                        <TableCell>{formatDate(request.created_at)}</TableCell>
-                                        <TableCell align="right">
-                                            <Button
-                                                color="primary"
-                                                variant="outlined"
-                                                size="small"
-                                                endIcon={<Eye size={16} />}
-                                            >
-                                                Review
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                                {(!requests || requests.length === 0) && (
-                                    <TableRow>
-                                        <TableCell colSpan={4} align="center">
-                                            <Typography variant="body2" color="text.secondary" py={2}>
-                                                No pending requests found
-                                            </Typography>
-                                        </TableCell>
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-                )}
+                <DataTable
+                    columns={columns}
+                    data={requests}
+                    isLoading={isLoading}
+                    error={error}
+                    emptyMessage="No pending customer profile requests found."
+                    getRowKey={(row) => row.account_id}
+                    minWidth={700}
+                />
             </CardContent>
-        </Card>
+        </CardWrapper>
     )
 }
 
