@@ -2,6 +2,7 @@ import { useTabsNavigation } from "@/hooks/useTabsNavigation"
 import { useMemo } from "react"
 import Portfolio from "../components/Portfolio"
 import ReviewID from "../components/ReviewID"
+import AccountApplications from "../components/AccountApplications"
 
 export const useHomeNavigation = () => {
     const tabs = useMemo(() => {
@@ -19,7 +20,7 @@ export const useHomeNavigation = () => {
             {
                 label: "Account Application Request",
                 value: "AAR",
-                component: <>Account Application Request</>,
+                component: <AccountApplications />,
             },
         ]
     }, [])

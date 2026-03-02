@@ -15,6 +15,22 @@ import {
     type SubmitIdentityValidationRequest,
     type SubmitIdentityValidationResponse,
 } from "./schemas/submitIdentityValidationSchema"
+import {
+    listAccountApplicationsResponseSchema,
+    transformAccountApplicationsData,
+    type AccountApplicationTransformed,
+} from "./schemas/listAccountApplicationsSchema"
+import {
+    accountStatusByIdResponseSchema,
+    transformAccountStatusData,
+    type AccountStatusTransformed,
+} from "./schemas/accountStatusByIdSchema"
+import {
+    apertureFileRequestSchema,
+    apertureFileResponseSchema,
+    transformApertureFileData,
+    type ApertureFileRequest,
+} from "./schemas/apertureFileSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -36,4 +52,23 @@ export const submitIdentityValidation = async (
     const validatedPayload = submitIdentityValidationRequestSchema.parse(payload)
     const { data } = await api.post("/admin/request/submit_identity_validation", validatedPayload)
     return submitIdentityValidationResponseSchema.parse(data)
+}
+
+export const listAccountApplications = async (): Promise<AccountApplicationTransformed[]> => {
+    const { data } = await api.get("/admin/list_application_account_pending_admin")
+    const parsed = listAccountApplicationsResponseSchema.parse(data)
+    return transformAccountApplicationsData(parsed.data)
+}
+
+export const getAccountStatusById = async (id: string): Promise<AccountStatusTransformed> => {
+    const { data } = await api.get(`/admin/get_general_admin_status_account_user_by_id/${id}`)
+    const parsed = accountStatusByIdResponseSchema.parse(data)
+    return transformAccountStatusData(parsed.data)
+}
+
+export const getApertureFile = async (payload: ApertureFileRequest): Promise<string> => {
+    const validatedPayload = apertureFileRequestSchema.parse(payload)
+    const { data } = await api.post("/admin/get_aperture_file", validatedPayload)
+    const parsed = apertureFileResponseSchema.parse(data)
+    return transformApertureFileData(parsed)
 }

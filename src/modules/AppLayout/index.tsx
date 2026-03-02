@@ -40,6 +40,7 @@ const AppLayout = () => {
           overflow: 'auto',
           px: 4,
           py: 2,
+          overflowX: "hidden"
         }}
       >
         <Toolbar />
