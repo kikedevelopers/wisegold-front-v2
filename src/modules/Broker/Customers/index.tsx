@@ -1,19 +1,85 @@
 import { TabContext, TabPanel, TabList } from "@mui/lab"
-import { Box, Container, Tab } from "@mui/material"
+import { Box, Container, Tab, Badge, styled } from "@mui/material"
 import { useCustomersNavigation } from "./hooks/useCustomersNavigation"
+
+const TabBadge = styled(Badge)(({ theme }) => ({
+    "& .MuiBadge-badge": {
+        right: -14,
+        top: 2,
+        backgroundColor: theme.palette.error.main,
+        color: theme.palette.error.contrastText,
+        fontSize: "0.65rem",
+        fontWeight: 600,
+        minWidth: 18,
+        height: 18,
+        padding: "0 5px",
+    },
+}))
+
+const TabLabel = styled("span")({
+    position: "relative",
+    paddingRight: 16,
+    display: "inline-flex",
+    alignItems: "center",
+})
 
 const Customers = () => {
     const { tabs, tabSelected, changeTabPosition } = useCustomersNavigation()
 
+    const getTabLabel = (label: string, count: number) => {
+        if (count > 0) {
+            return (
+                <TabLabel>
+                    <TabBadge badgeContent={count} max={99}>
+                        <span>{label}</span>
+                    </TabBadge>
+                </TabLabel>
+            )
+        }
+        return label
+    }
+
     return (
-        <Container maxWidth="lg">
+        <Container maxWidth="xl">
             <TabContext value={tabSelected?.value || ""}>
-                <Box position="relative" borderBottom="1px solid" borderColor="divider">
-                    <TabList onChange={(_, value) => changeTabPosition(value)}>
+                <Box
+                    sx={{
+                        width: "100%",
+                        position: "relative",
+                        overflowX: "unset",
+                    }}
+                >
+                    <TabList
+                        onChange={(_, value) => changeTabPosition(value)}
+                        sx={{
+                            minHeight: 48,
+                            "& .MuiTabs-flexContainer": {
+                                gap: 2,
+                            },
+                            "& .MuiTab-root": {
+                                minWidth: 120,
+                                padding: "12px 24px",
+                                textTransform: "none",
+                                fontSize: "0.875rem",
+                                fontWeight: 500,
+                            },
+                        }}
+                    >
                         {tabs.map((tab, index) => (
-                            <Tab key={`${tab.value}-${index}`} label={tab.label} value={tab.value} />
+                            <Tab
+                                key={`${tab.value}-${index}`}
+                                label={getTabLabel(tab.label, 0)}
+                                value={tab.value}
+                            />
                         ))}
                     </TabList>
+                    <Box sx={{
+                        borderBottom: (theme) => `1px solid ${theme.palette.grey[300]}`,
+                        position: "absolute",
+                        bottom: 3,
+                        right: "-9vw",
+                        width: "100vw",
+                    }} />
                 </Box>
                 {tabs.map((tab, index) => (
                     <TabPanel key={`${tab.value}-${index}`} value={tab.value}>

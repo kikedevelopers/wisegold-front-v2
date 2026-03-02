@@ -1,10 +1,25 @@
 import { type FC, useMemo } from "react"
-import { Box, Button, ButtonGroup, CircularProgress } from "@mui/material"
+import { Box, Button, ButtonGroup, CircularProgress, styled } from "@mui/material"
 import { Eye } from "lucide-react"
 import { type GridColDef } from "@mui/x-data-grid"
 import DataGrid from "@/components/DataGrid"
 import { useCustomers } from "../../hooks/useCustomers"
 import type { Client, ClientPhone } from "@/api/types/broker"
+
+const StyledButtonGroup = styled(ButtonGroup)(({ theme }) => ({
+    "& .MuiButton-root": {
+        textTransform: "none",
+        fontSize: "0.8125rem",
+        fontWeight: 500,
+        borderColor: theme.palette.grey[300],
+        color: theme.palette.text.primary,
+        padding: "4px 12px",
+        "&:hover": {
+            backgroundColor: theme.palette.grey[50],
+            borderColor: theme.palette.grey[400],
+        },
+    },
+}))
 
 const formatPhone = (phone: ClientPhone | null): string => {
     if (!phone) return "N/A"
@@ -45,10 +60,10 @@ const CustomerList: FC = () => {
                 disableColumnMenu: true,
                 align: "right",
                 renderCell: () => (
-                    <ButtonGroup variant="outlined" size="small">
+                    <StyledButtonGroup variant="outlined" size="small">
                         <Button>See Dashboard</Button>
                         <Button endIcon={<Eye size={16} />}>Review</Button>
-                    </ButtonGroup>
+                    </StyledButtonGroup>
                 ),
             },
         ],
@@ -69,7 +84,13 @@ const CustomerList: FC = () => {
                 columns={columns}
                 rows={customers ?? []}
                 getRowId={(row) => row.id}
-                pageSize={20}
+                pageSize={100}
+                pageSizeOptions={[10, 25, 50, 100]}
+                sx={{
+                    border: "1px solid",
+                    borderColor: "divider",
+                    borderRadius: 2,
+                }}
             />
         </Box>
     )
