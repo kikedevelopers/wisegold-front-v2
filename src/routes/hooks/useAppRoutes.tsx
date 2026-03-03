@@ -14,6 +14,7 @@ import { loaderGetAuthenticatedUser } from "../loaders/getAuthenticatedUser"
 import PagesError from "@component/PagesError"
 import Home from "@module/Home"
 import Customers from "@module/Broker/Customers"
+import AccountProfile from "@module/Broker/components/CustomerProfileRequest/components/AccountProfile"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -40,6 +41,10 @@ export const useAppRoutes = () => {
                 {
                     path: "/customers",
                     element: <Customers />
+                },
+                {
+                    path: "/customers/:accountId",
+                    element: <AccountProfile />
                 }
             ]
         }

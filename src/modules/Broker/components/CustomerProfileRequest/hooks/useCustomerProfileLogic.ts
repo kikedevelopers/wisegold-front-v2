@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react"
+import { useNavigate } from "react-router"
 import dayjs from "dayjs"
 import type { ApplicationAccountPending } from "@/api/types/broker/ListApplicationAccountPending"
 import { useCustomerProfileRequests } from "./useCustomerProfileRequests"
@@ -17,6 +18,7 @@ export interface UseCustomerProfileLogicReturn {
 }
 
 export const useCustomerProfileLogic = (): UseCustomerProfileLogicReturn => {
+    const navigate = useNavigate()
     const { data: requests, isLoading, error } = useCustomerProfileRequests()
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null)
@@ -37,9 +39,8 @@ export const useCustomerProfileLogic = (): UseCustomerProfileLogicReturn => {
     }, [])
 
     const handleReviewClick = useCallback((accountId: string) => {
-        setSelectedRequestId(accountId)
-        setIsModalOpen(true)
-    }, [])
+        navigate(`/customers/${accountId}`)
+    }, [navigate])
 
     const handleCloseModal = useCallback(() => {
         setIsModalOpen(false)

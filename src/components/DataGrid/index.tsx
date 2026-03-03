@@ -80,7 +80,7 @@ const DataGrid: FC<DataGridProps> = ({
     pageSizeOptions = [10, 20, 50],
     pageSize = 20,
     hideFooter = false,
-    rowHeight = 65,
+    rowHeight = 75,
     disableRowSelectionOnClick = true,
     ...rest
 }) => {
