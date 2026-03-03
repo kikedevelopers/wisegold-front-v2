@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router"
 import { useEffect } from "react"
-import { useAccountProfileStore } from "./store/useAccountProfile.store"
+import { useAccountProfileStore } from "../store/useAccountProfile.store"
 
 interface AccountProfileData {
     accountOwner: string
