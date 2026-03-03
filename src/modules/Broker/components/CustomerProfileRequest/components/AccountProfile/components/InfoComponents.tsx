@@ -37,7 +37,6 @@ export const HeaderField = ({ label, value }: HeaderFieldProps) => (
                 color: "text.secondary",
                 fontSize: "0.6875rem",
                 fontWeight: 400,
-                textTransform: "uppercase",
                 letterSpacing: "0.025em",
                 mb: 0.5,
             }}
