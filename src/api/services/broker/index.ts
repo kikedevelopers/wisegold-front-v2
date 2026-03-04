@@ -1,6 +1,7 @@
 import api from "@/api"
 import type { ListApplicationAccountPendingResponse, GetGeneralStatusAccountsApiResponse, AccountHoldings, Client } from "@/api/types/broker"
 import { listClientsResponseSchema, transformClientData } from "./schemas/listClientsSchema"
+import { accountByIdResponseSchema, transformAccountByIdData, type AccountByIdTransformed } from "./schemas/accountByIdSchema"
 
 export const listApplicationAccountPendingByBroker = async () => {
     const { data } = await api.get<ListApplicationAccountPendingResponse>("/broker/list_application_account_pending_by_broker")
@@ -32,4 +33,10 @@ export const getGeneralStatusAccounts = async (): Promise<AccountHoldings> => {
             excessEquityValue: apiData?.all_metrics?.excess_equity_value ?? 0,
         },
     }
+}
+
+export const getAccountById = async (id: string): Promise<AccountByIdTransformed> => {
+    const { data } = await api.get(`/account/get_general_broker_status_account_by_id/${id}`)
+    const parsed = accountByIdResponseSchema.parse(data)
+    return transformAccountByIdData(parsed.data)
 }

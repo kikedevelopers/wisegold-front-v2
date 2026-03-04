@@ -1,10 +1,9 @@
 import { Box, Typography, Paper, styled } from "@mui/material"
 
 export const SectionTitle = styled(Typography)(({ theme }) => ({
-    fontSize: "0.75rem",
+    fontSize: "0.85rem",
     fontWeight: 500,
     color: theme.palette.text.secondary,
-    textTransform: "uppercase",
     letterSpacing: "0.025em",
     marginBottom: theme.spacing(1.5),
 }))
