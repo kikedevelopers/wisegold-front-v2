@@ -2,10 +2,15 @@ import api from "@/api"
 import type { ListApplicationAccountPendingResponse, GetGeneralStatusAccountsApiResponse, AccountHoldings, Client } from "@/api/types/broker"
 import { listClientsResponseSchema, transformClientData } from "./schemas/listClientsSchema"
 import { accountByIdResponseSchema, transformAccountByIdData, type AccountByIdTransformed } from "./schemas/accountByIdSchema"
+import { brokerClientDetailsResponseSchema, transformBrokerClientDetailsData, type BrokerClientDetailsTransformed } from "./schemas/brokerClientDetailsSchema"
 
 export const listApplicationAccountPendingByBroker = async () => {
-    const { data } = await api.get<ListApplicationAccountPendingResponse>("/broker/list_application_account_pending_by_broker")
-    return data.data
+    try {
+        const { data } = await api.get<ListApplicationAccountPendingResponse>("/broker/list_application_account_pending_by_broker")
+        return data.data
+    } catch {
+        return []
+    }
 }
 
 export const listClients = async (): Promise<Client[]> => {
@@ -39,4 +44,10 @@ export const getAccountById = async (id: string): Promise<AccountByIdTransformed
     const { data } = await api.get(`/account/get_general_broker_status_account_by_id/${id}`)
     const parsed = accountByIdResponseSchema.parse(data)
     return transformAccountByIdData(parsed.data)
+}
+
+export const getBrokerClientDetails = async (id: string): Promise<BrokerClientDetailsTransformed> => {
+    const { data } = await api.get(`/broker/get_broker_client_details/${id}`)
+    const parsed = brokerClientDetailsResponseSchema.parse(data)
+    return transformBrokerClientDetailsData(parsed.data)
 }

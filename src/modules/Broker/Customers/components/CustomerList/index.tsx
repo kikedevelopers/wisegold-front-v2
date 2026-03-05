@@ -1,10 +1,11 @@
-import { type FC, useMemo } from "react"
+import { type FC, useMemo, useState } from "react"
 import { Box, Button, ButtonGroup, CircularProgress, styled } from "@mui/material"
 import { Eye } from "lucide-react"
 import { type GridColDef } from "@mui/x-data-grid"
 import DataGrid from "@/components/DataGrid"
 import { useCustomers } from "../../hooks/useCustomers"
 import type { Client, ClientPhone } from "@/api/types/broker"
+import { CustomerDetailsModal } from "../CustomerDetailsModal"
 
 const StyledButtonGroup = styled(ButtonGroup)(({ theme }) => ({
     "& .MuiButton-root": {
@@ -28,6 +29,18 @@ const formatPhone = (phone: ClientPhone | null): string => {
 
 const CustomerList: FC = () => {
     const { data: customers, isLoading } = useCustomers()
+    const [selectedClientId, setSelectedClientId] = useState<string | null>(null)
+    const [isModalOpen, setIsModalOpen] = useState(false)
+
+    const handleReviewClick = (clientId: string) => {
+        setSelectedClientId(clientId)
+        setIsModalOpen(true)
+    }
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false)
+        setSelectedClientId(null)
+    }
 
     const columns: GridColDef<Client>[] = useMemo(
         () => [
@@ -59,10 +72,12 @@ const CustomerList: FC = () => {
                 filterable: false,
                 disableColumnMenu: true,
                 align: "right",
-                renderCell: () => (
+                renderCell: (params) => (
                     <StyledButtonGroup variant="outlined" size="small">
                         <Button>See Dashboard</Button>
-                        <Button endIcon={<Eye size={16} />}>Review</Button>
+                        <Button endIcon={<Eye size={16} />} onClick={() => handleReviewClick(params.row.id)}>
+                            Review
+                        </Button>
                     </StyledButtonGroup>
                 ),
             },
@@ -91,6 +106,11 @@ const CustomerList: FC = () => {
                     borderColor: "divider",
                     borderRadius: 2,
                 }}
+            />
+            <CustomerDetailsModal
+                open={isModalOpen}
+                onClose={handleCloseModal}
+                clientId={selectedClientId}
             />
         </Box>
     )
