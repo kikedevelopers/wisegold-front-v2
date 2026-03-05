@@ -1,101 +1,207 @@
 import { z } from "zod"
 
 const countrySchema = z.object({
-    alpha: z.string(),
-    name: z.string(),
+    alpha: z.string().optional().default(""),
+    name: z.string().optional().default(""),
 })
 
 const stateSchema = z.object({
-    code: z.string(),
-    country_code: z.string(),
-    name: z.string(),
+    code: z.string().optional().default(""),
+    country_code: z.string().optional().default(""),
+    name: z.string().optional().default(""),
 })
 
 const citySchema = z.object({
-    country_code: z.string(),
-    name: z.string(),
-    state_code: z.string(),
+    country_code: z.string().optional().default(""),
+    name: z.string().optional().default(""),
+    state_code: z.string().optional().default(""),
 })
 
 const phoneSchema = z.object({
-    alpha: z.string(),
-    phone: z.string(),
+    alpha: z.string().optional().default(""),
+    phone: z.string().optional().default(""),
 })
 
 const contactInformationSchema = z.object({
-    address1: z.string(),
-    address2: z.string().optional().or(z.literal("")),
-    city: citySchema,
-    country: z.string(),
-    country_citizenship: countrySchema,
-    country_residency: countrySchema,
-    date_birth: z.string(),
-    first_name: z.string(),
-    home_phone: phoneSchema,
-    last_name: z.string(),
-    middle_name: z.string().nullable().or(z.literal("")),
-    mobile_phone: phoneSchema,
-    prefix: z.string(),
-    state: stateSchema,
-    work_phone: phoneSchema,
-    zipcode: z.string(),
+    address1: z.string().optional().default(""),
+    address2: z.string().optional().or(z.literal("")).optional().default(""),
+    city: citySchema.optional().default({ country_code: "", name: "", state_code: "" }),
+    country: z.string().nullable().optional().default(""),
+    country_citizenship: countrySchema.optional().default({ alpha: "", name: "" }),
+    country_residency: countrySchema.optional().default({ alpha: "", name: "" }),
+    date_birth: z.string().optional().default(""),
+    first_name: z.string().optional().default(""),
+    home_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
+    last_name: z.string().optional().default(""),
+    middle_name: z.string().nullable().or(z.literal("")).optional().default(""),
+    mobile_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
+    prefix: z.string().optional().default(""),
+    state: stateSchema.optional().default({ code: "", country_code: "", name: "" }),
+    work_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
+    zipcode: z.string().optional().default(""),
 })
 
 const affiliationsSchema = z.object({
-    broker_dealer: z.boolean(),
-    political_figure: z.boolean(),
-    public_company_officer: z.boolean(),
+    broker_dealer: z.boolean().optional().default(false),
+    political_figure: z.boolean().optional().default(false),
+    public_company_officer: z.boolean().optional().default(false),
 })
 
 const dataIdentitySchema = z.object({
-    document_id_expiration: z.string(),
-    document_id_number: z.string(),
-    primary_id: z.string(),
-    type_document_id: z.string(),
+    document_id_expiration: z.string().optional().default(""),
+    document_id_number: z.string().optional().default(""),
+    primary_id: z.string().optional().default(""),
+    type_document_id: z.string().optional().default(""),
 })
 
 const documentIdentitySchema = z.object({
-    data_identity: dataIdentitySchema,
-    file_references: z.array(z.unknown()),
+    data_identity: dataIdentitySchema.optional().default({
+        document_id_expiration: "",
+        document_id_number: "",
+        primary_id: "",
+        type_document_id: "",
+    }),
+    file_references: z.array(z.unknown()).optional().default([]),
 })
 
 const emailSchema = z.object({
-    created_at: z.string(),
-    email: z.string(),
-    is_active: z.boolean(),
-    order: z.number(),
-    updated_at: z.string(),
+    created_at: z.string().optional().default(""),
+    email: z.string().optional().default(""),
+    is_active: z.boolean().optional().default(false),
+    order: z.number().optional().default(0),
+    updated_at: z.string().optional().default(""),
 })
 
 const employmentSchema = z.object({
-    employment_status: z.string(),
-    financial_information1: z.string(),
-    financial_information2: z.string(),
-    financial_information3: z.string(),
+    employment_status: z.string().optional().default(""),
+    employment_address1: z.string().optional().default(""),
+    employment_address2: z.string().optional().default(""),
+    employment_city: z.string().optional().default(""),
+    employment_country: z.string().nullable().optional().default(""),
+    employment_state: z.string().nullable().optional().default(""),
+    employment_zipcode: z.string().optional().default(""),
+    employment_business_name: z.string().optional().default(""),
+    employment_business_type: z.string().optional().default(""),
+    financial_information1: z.string().optional().default(""),
+    financial_information2: z.string().optional().default(""),
+    financial_information3: z.string().optional().default(""),
 })
 
 const investmentProfileSchema = z.object({
-    investment_experience: z.array(z.string()),
-    sources_funds: z.string(),
-    sources_funds_other: z.string().optional().or(z.literal("")),
+    investment_experience: z.array(z.string()).optional().default([]),
+    sources_funds: z.string().optional().default(""),
+    sources_funds_other: z.string().optional().or(z.literal("")).optional().default(""),
 })
 
 const clientDataSchema = z.object({
-    accounts: z.array(z.unknown()),
-    affiliations: affiliationsSchema,
-    contact_information: contactInformationSchema,
-    document_identity: documentIdentitySchema,
-    emails: z.array(emailSchema),
-    employment: employmentSchema,
-    investment_profile: investmentProfileSchema,
-    username: z.string(),
+    accounts: z.array(z.unknown()).optional().default([]),
+    affiliations: affiliationsSchema.optional().default({ broker_dealer: false, political_figure: false, public_company_officer: false }),
+    contact_information: contactInformationSchema.optional().default({
+        address1: "",
+        address2: "",
+        city: { country_code: "", name: "", state_code: "" },
+        country: "",
+        country_citizenship: { alpha: "", name: "" },
+        country_residency: { alpha: "", name: "" },
+        date_birth: "",
+        first_name: "",
+        home_phone: { alpha: "", phone: "" },
+        last_name: "",
+        middle_name: "",
+        mobile_phone: { alpha: "", phone: "" },
+        prefix: "",
+        state: { code: "", country_code: "", name: "" },
+        work_phone: { alpha: "", phone: "" },
+        zipcode: "",
+    }),
+    document_identity: documentIdentitySchema.optional().default({
+        data_identity: {
+            document_id_expiration: "",
+            document_id_number: "",
+            primary_id: "",
+            type_document_id: "",
+        },
+        file_references: [],
+    }),
+    emails: z.array(emailSchema).optional().default([]),
+    employment: employmentSchema.optional().default({
+        employment_status: "",
+        employment_address1: "",
+        employment_address2: "",
+        employment_city: "",
+        employment_country: "",
+        employment_state: "",
+        employment_zipcode: "",
+        employment_business_name: "",
+        employment_business_type: "",
+        financial_information1: "",
+        financial_information2: "",
+        financial_information3: "",
+    }),
+    investment_profile: investmentProfileSchema.optional().default({
+        investment_experience: [],
+        sources_funds: "",
+        sources_funds_other: "",
+    }),
+    username: z.string().optional().default(""),
 })
 
 export const brokerClientDetailsResponseSchema = z.object({
-    data: clientDataSchema,
-    errors: z.array(z.unknown()),
-    message: z.string(),
-    status_code: z.number(),
+    data: clientDataSchema.optional().default({
+        accounts: [],
+        affiliations: { broker_dealer: false, political_figure: false, public_company_officer: false },
+        contact_information: {
+            address1: "",
+            address2: "",
+            city: { country_code: "", name: "", state_code: "" },
+            country: "",
+            country_citizenship: { alpha: "", name: "" },
+            country_residency: { alpha: "", name: "" },
+            date_birth: "",
+            first_name: "",
+            home_phone: { alpha: "", phone: "" },
+            last_name: "",
+            middle_name: "",
+            mobile_phone: { alpha: "", phone: "" },
+            prefix: "",
+            state: { code: "", country_code: "", name: "" },
+            work_phone: { alpha: "", phone: "" },
+            zipcode: "",
+        },
+        document_identity: {
+            data_identity: {
+                document_id_expiration: "",
+                document_id_number: "",
+                primary_id: "",
+                type_document_id: "",
+            },
+            file_references: [],
+        },
+        emails: [],
+        employment: {
+            employment_status: "",
+            employment_address1: "",
+            employment_address2: "",
+            employment_city: "",
+            employment_country: "",
+            employment_state: "",
+            employment_zipcode: "",
+            employment_business_name: "",
+            employment_business_type: "",
+            financial_information1: "",
+            financial_information2: "",
+            financial_information3: "",
+        },
+        investment_profile: {
+            investment_experience: [],
+            sources_funds: "",
+            sources_funds_other: "",
+        },
+        username: "",
+    }),
+    errors: z.array(z.unknown()).optional().default([]),
+    message: z.string().optional().default(""),
+    status_code: z.number().optional().default(200),
 })
 
 export type BrokerClientDetailsResponse = z.infer<typeof brokerClientDetailsResponseSchema>
@@ -133,11 +239,13 @@ export interface BrokerClientDetailsTransformed {
     sourcesFundsOther: string
 }
 
-const formatPhoneNumber = (phone: z.infer<typeof phoneSchema>): string => {
-    return `(+${phone.alpha}) ${phone.phone}`
+const formatPhoneNumber = (phone: { alpha?: string; phone?: string }): string => {
+    if (!phone?.alpha && !phone?.phone) return "-"
+    return `(+${phone.alpha || ""}) ${phone.phone || ""}`
 }
 
 const formatSecondaryIdType = (type: string): string => {
+    if (!type) return "-"
     const typeMap: Record<string, string> = {
         residence_card: "Residence Card",
         passport: "Passport",
@@ -147,42 +255,124 @@ const formatSecondaryIdType = (type: string): string => {
     return typeMap[type] || type.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
 }
 
+const formatDate = (dateString: string): string => {
+    if (!dateString) return "-"
+    return dateString.split("T")[0]
+}
+
+const formatSnakeCase = (value: string): string => {
+    if (!value) return "-"
+    return value.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
+}
+
 export const transformBrokerClientDetailsData = (
-    data: BrokerClientDetailsResponse["data"]
+    data?: BrokerClientDetailsResponse["data"]
 ): BrokerClientDetailsTransformed => {
-    const contact = data.contact_information
-    const identity = data.document_identity.data_identity
+    const safeData = data || {
+        accounts: [],
+        affiliations: { broker_dealer: false, political_figure: false, public_company_officer: false },
+        contact_information: {
+            address1: "",
+            address2: "",
+            city: { country_code: "", name: "", state_code: "" },
+            country: "",
+            country_citizenship: { alpha: "", name: "" },
+            country_residency: { alpha: "", name: "" },
+            date_birth: "",
+            first_name: "",
+            home_phone: { alpha: "", phone: "" },
+            last_name: "",
+            middle_name: "",
+            mobile_phone: { alpha: "", phone: "" },
+            prefix: "",
+            state: { code: "", country_code: "", name: "" },
+            work_phone: { alpha: "", phone: "" },
+            zipcode: "",
+        },
+        document_identity: {
+            data_identity: {
+                document_id_expiration: "",
+                document_id_number: "",
+                primary_id: "",
+                type_document_id: "",
+            },
+            file_references: [],
+        },
+        emails: [],
+        employment: {
+            employment_status: "",
+            employment_address1: "",
+            employment_address2: "",
+            employment_city: "",
+            employment_country: "",
+            employment_state: "",
+            employment_zipcode: "",
+            employment_business_name: "",
+            employment_business_type: "",
+            financial_information1: "",
+            financial_information2: "",
+            financial_information3: "",
+        },
+        investment_profile: {
+            investment_experience: [],
+            sources_funds: "",
+            sources_funds_other: "",
+        },
+        username: "",
+    }
+
+    const contact = safeData.contact_information
+    const identity = safeData.document_identity?.data_identity || {
+        document_id_expiration: "",
+        document_id_number: "",
+        primary_id: "",
+        type_document_id: "",
+    }
+
+    const fullName = [
+        contact?.prefix,
+        contact?.first_name,
+        contact?.middle_name,
+        contact?.last_name,
+    ]
+        .filter(Boolean)
+        .join(" ")
+        .trim() || "-"
+
+    const physicalAddress = contact?.address1
+        ? `${contact.address1}${contact.address2 ? `, ${contact.address2}` : ""}`
+        : "-"
 
     return {
-        username: data.username,
-        email: data.emails[0]?.email || "",
-        fullName: `${contact.prefix} ${contact.first_name} ${contact.middle_name || ""} ${contact.last_name}`.trim(),
-        prefix: contact.prefix,
-        firstName: contact.first_name,
-        middleName: contact.middle_name,
-        lastName: contact.last_name,
-        dateOfBirth: contact.date_birth.split("T")[0],
-        mobilePhone: formatPhoneNumber(contact.mobile_phone),
-        workPhone: formatPhoneNumber(contact.work_phone),
-        homePhone: formatPhoneNumber(contact.home_phone),
-        countryOfCitizenship: contact.country_citizenship.name,
-        countryOfResidency: contact.country_residency.name,
-        state: contact.state.name,
-        city: contact.city.name,
-        physicalAddress: `${contact.address1}${contact.address2 ? `, ${contact.address2}` : ""}`,
-        zipCode: contact.zipcode,
-        sin: identity.primary_id,
-        secondaryIdType: formatSecondaryIdType(identity.type_document_id),
-        secondaryIdNumber: identity.document_id_number,
-        secondaryIdExpiration: identity.document_id_expiration.split("T")[0],
+        username: safeData.username || "-",
+        email: safeData.emails?.[0]?.email || "-",
+        fullName,
+        prefix: contact?.prefix || "-",
+        firstName: contact?.first_name || "-",
+        middleName: contact?.middle_name || null,
+        lastName: contact?.last_name || "-",
+        dateOfBirth: formatDate(contact?.date_birth || ""),
+        mobilePhone: formatPhoneNumber(contact?.mobile_phone || { alpha: "", phone: "" }),
+        workPhone: formatPhoneNumber(contact?.work_phone || { alpha: "", phone: "" }),
+        homePhone: formatPhoneNumber(contact?.home_phone || { alpha: "", phone: "" }),
+        countryOfCitizenship: contact?.country_citizenship?.name || "-",
+        countryOfResidency: contact?.country_residency?.name || "-",
+        state: contact?.state?.name || "-",
+        city: contact?.city?.name || "-",
+        physicalAddress,
+        zipCode: contact?.zipcode || "-",
+        sin: identity?.primary_id || "-",
+        secondaryIdType: formatSecondaryIdType(identity?.type_document_id || ""),
+        secondaryIdNumber: identity?.document_id_number || "-",
+        secondaryIdExpiration: formatDate(identity?.document_id_expiration || ""),
         affiliations: {
-            brokerDealer: data.affiliations.broker_dealer,
-            politicalFigure: data.affiliations.political_figure,
-            publicCompanyOfficer: data.affiliations.public_company_officer,
+            brokerDealer: safeData.affiliations?.broker_dealer || false,
+            politicalFigure: safeData.affiliations?.political_figure || false,
+            publicCompanyOfficer: safeData.affiliations?.public_company_officer || false,
         },
-        employmentStatus: data.employment.employment_status.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()),
-        investmentExperience: data.investment_profile.investment_experience,
-        sourcesFunds: data.investment_profile.sources_funds.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase()),
-        sourcesFundsOther: data.investment_profile.sources_funds_other || "",
+        employmentStatus: formatSnakeCase(safeData.employment?.employment_status || ""),
+        investmentExperience: safeData.investment_profile?.investment_experience || [],
+        sourcesFunds: formatSnakeCase(safeData.investment_profile?.sources_funds || ""),
+        sourcesFundsOther: safeData.investment_profile?.sources_funds_other || "",
     }
 }

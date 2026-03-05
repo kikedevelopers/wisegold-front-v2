@@ -80,8 +80,7 @@ export const CustomerDetailsModal = ({ open, onClose, clientId }: CustomerDetail
 
     return (
         <StyledDialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-            <StyledDialogTitle>
-                Customer Information
+            <StyledDialogTitle sx={{ justifyContent: "flex-end" }}>
                 <IconButton onClick={onClose} aria-label="close" size="small">
                     <X size={20} />
                 </IconButton>
@@ -117,7 +116,7 @@ export const CustomerDetailsModal = ({ open, onClose, clientId }: CustomerDetail
                                 </HeaderColumn>
                                 <HeaderColumn>
                                     <HeaderLabel>Account Number</HeaderLabel>
-                                    <HeaderValue>{clientId || "—"}</HeaderValue>
+                                    <HeaderValue>-</HeaderValue>
                                 </HeaderColumn>
                             </HeaderCard>
 
