@@ -68,7 +68,8 @@ describe('StepPhone Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 2
+                step_active: 2,
+                is_loading: false
             }
         })
     })

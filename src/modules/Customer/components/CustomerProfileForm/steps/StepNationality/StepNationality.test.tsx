@@ -72,7 +72,8 @@ describe('StepNationality Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 1
+                step_active: 1,
+                is_loading: false
             }
         })
     })

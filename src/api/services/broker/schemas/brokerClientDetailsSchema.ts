@@ -1,22 +1,5 @@
 import { z } from "zod"
 
-const countrySchema = z.object({
-    alpha: z.string().optional().default(""),
-    name: z.string().optional().default(""),
-})
-
-const stateSchema = z.object({
-    code: z.string().optional().default(""),
-    country_code: z.string().optional().default(""),
-    name: z.string().optional().default(""),
-})
-
-const citySchema = z.object({
-    country_code: z.string().optional().default(""),
-    name: z.string().optional().default(""),
-    state_code: z.string().optional().default(""),
-})
-
 const phoneSchema = z.object({
     alpha: z.string().optional().default(""),
     phone: z.string().optional().default(""),
@@ -25,10 +8,10 @@ const phoneSchema = z.object({
 const contactInformationSchema = z.object({
     address1: z.string().optional().default(""),
     address2: z.string().optional().or(z.literal("")).optional().default(""),
-    city: citySchema.optional().default({ country_code: "", name: "", state_code: "" }),
+    city: z.string().optional().default(""),
     country: z.string().nullable().optional().default(""),
-    country_citizenship: countrySchema.optional().default({ alpha: "", name: "" }),
-    country_residency: countrySchema.optional().default({ alpha: "", name: "" }),
+    country_citizenship: z.string().optional().default(""),
+    country_residency: z.string().optional().default(""),
     date_birth: z.string().optional().default(""),
     first_name: z.string().optional().default(""),
     home_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
@@ -36,7 +19,7 @@ const contactInformationSchema = z.object({
     middle_name: z.string().nullable().or(z.literal("")).optional().default(""),
     mobile_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
     prefix: z.string().optional().default(""),
-    state: stateSchema.optional().default({ code: "", country_code: "", name: "" }),
+    state: z.string().optional().default(""),
     work_phone: phoneSchema.optional().default({ alpha: "", phone: "" }),
     zipcode: z.string().optional().default(""),
 })
@@ -88,7 +71,7 @@ const employmentSchema = z.object({
 })
 
 const investmentProfileSchema = z.object({
-    investment_experience: z.array(z.string()).optional().default([]),
+    investment_experience: z.string().optional().default(""),
     sources_funds: z.string().optional().default(""),
     sources_funds_other: z.string().optional().or(z.literal("")).optional().default(""),
 })
@@ -99,10 +82,10 @@ const clientDataSchema = z.object({
     contact_information: contactInformationSchema.optional().default({
         address1: "",
         address2: "",
-        city: { country_code: "", name: "", state_code: "" },
+        city: "",
         country: "",
-        country_citizenship: { alpha: "", name: "" },
-        country_residency: { alpha: "", name: "" },
+        country_citizenship: "",
+        country_residency: "",
         date_birth: "",
         first_name: "",
         home_phone: { alpha: "", phone: "" },
@@ -110,7 +93,7 @@ const clientDataSchema = z.object({
         middle_name: "",
         mobile_phone: { alpha: "", phone: "" },
         prefix: "",
-        state: { code: "", country_code: "", name: "" },
+        state: "",
         work_phone: { alpha: "", phone: "" },
         zipcode: "",
     }),
@@ -139,7 +122,7 @@ const clientDataSchema = z.object({
         financial_information3: "",
     }),
     investment_profile: investmentProfileSchema.optional().default({
-        investment_experience: [],
+        investment_experience: "",
         sources_funds: "",
         sources_funds_other: "",
     }),
@@ -153,10 +136,10 @@ export const brokerClientDetailsResponseSchema = z.object({
         contact_information: {
             address1: "",
             address2: "",
-            city: { country_code: "", name: "", state_code: "" },
+            city: "",
             country: "",
-            country_citizenship: { alpha: "", name: "" },
-            country_residency: { alpha: "", name: "" },
+            country_citizenship: "",
+            country_residency: "",
             date_birth: "",
             first_name: "",
             home_phone: { alpha: "", phone: "" },
@@ -164,7 +147,7 @@ export const brokerClientDetailsResponseSchema = z.object({
             middle_name: "",
             mobile_phone: { alpha: "", phone: "" },
             prefix: "",
-            state: { code: "", country_code: "", name: "" },
+            state: "",
             work_phone: { alpha: "", phone: "" },
             zipcode: "",
         },
@@ -193,7 +176,7 @@ export const brokerClientDetailsResponseSchema = z.object({
             financial_information3: "",
         },
         investment_profile: {
-            investment_experience: [],
+            investment_experience: "",
             sources_funds: "",
             sources_funds_other: "",
         },
@@ -234,7 +217,18 @@ export interface BrokerClientDetailsTransformed {
         publicCompanyOfficer: boolean
     }
     employmentStatus: string
-    investmentExperience: string[]
+    employmentBusinessName: string
+    employmentBusinessType: string
+    employmentAddress1: string
+    employmentAddress2: string
+    employmentCity: string
+    employmentState: string
+    employmentCountry: string
+    employmentZipcode: string
+    financialInformation1: string
+    financialInformation2: string
+    financialInformation3: string
+    investmentExperience: string
     sourcesFunds: string
     sourcesFundsOther: string
 }
@@ -274,10 +268,10 @@ export const transformBrokerClientDetailsData = (
         contact_information: {
             address1: "",
             address2: "",
-            city: { country_code: "", name: "", state_code: "" },
+            city: "",
             country: "",
-            country_citizenship: { alpha: "", name: "" },
-            country_residency: { alpha: "", name: "" },
+            country_citizenship: "",
+            country_residency: "",
             date_birth: "",
             first_name: "",
             home_phone: { alpha: "", phone: "" },
@@ -285,7 +279,7 @@ export const transformBrokerClientDetailsData = (
             middle_name: "",
             mobile_phone: { alpha: "", phone: "" },
             prefix: "",
-            state: { code: "", country_code: "", name: "" },
+            state: "",
             work_phone: { alpha: "", phone: "" },
             zipcode: "",
         },
@@ -314,7 +308,7 @@ export const transformBrokerClientDetailsData = (
             financial_information3: "",
         },
         investment_profile: {
-            investment_experience: [],
+            investment_experience: "",
             sources_funds: "",
             sources_funds_other: "",
         },
@@ -355,10 +349,10 @@ export const transformBrokerClientDetailsData = (
         mobilePhone: formatPhoneNumber(contact?.mobile_phone || { alpha: "", phone: "" }),
         workPhone: formatPhoneNumber(contact?.work_phone || { alpha: "", phone: "" }),
         homePhone: formatPhoneNumber(contact?.home_phone || { alpha: "", phone: "" }),
-        countryOfCitizenship: contact?.country_citizenship?.name || "-",
-        countryOfResidency: contact?.country_residency?.name || "-",
-        state: contact?.state?.name || "-",
-        city: contact?.city?.name || "-",
+        countryOfCitizenship: contact?.country_citizenship || "-",
+        countryOfResidency: contact?.country_residency || "-",
+        state: contact?.state || "-",
+        city: contact?.city || "-",
         physicalAddress,
         zipCode: contact?.zipcode || "-",
         sin: identity?.primary_id || "-",
@@ -371,7 +365,18 @@ export const transformBrokerClientDetailsData = (
             publicCompanyOfficer: safeData.affiliations?.public_company_officer || false,
         },
         employmentStatus: formatSnakeCase(safeData.employment?.employment_status || ""),
-        investmentExperience: safeData.investment_profile?.investment_experience || [],
+        employmentBusinessName: safeData.employment?.employment_business_name || "-",
+        employmentBusinessType: safeData.employment?.employment_business_type || "-",
+        employmentAddress1: safeData.employment?.employment_address1 || "-",
+        employmentAddress2: safeData.employment?.employment_address2 || "-",
+        employmentCity: safeData.employment?.employment_city || "-",
+        employmentState: safeData.employment?.employment_state || "-",
+        employmentCountry: safeData.employment?.employment_country || "-",
+        employmentZipcode: safeData.employment?.employment_zipcode || "-",
+        financialInformation1: safeData.employment?.financial_information1 || "-",
+        financialInformation2: safeData.employment?.financial_information2 || "-",
+        financialInformation3: safeData.employment?.financial_information3 || "-",
+        investmentExperience: safeData.investment_profile?.investment_experience || "-",
         sourcesFunds: formatSnakeCase(safeData.investment_profile?.sources_funds || ""),
         sourcesFundsOther: safeData.investment_profile?.sources_funds_other || "",
     }

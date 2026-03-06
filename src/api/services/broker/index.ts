@@ -47,9 +47,13 @@ export const getAccountById = async (id: string): Promise<AccountByIdTransformed
 }
 
 export const getBrokerClientDetails = async (id: string): Promise<BrokerClientDetailsTransformed> => {
-    const { data } = await api.get(`/broker/get_broker_client_details/${id}`)
-    console.log(data)
-    const parsed = brokerClientDetailsResponseSchema.parse(data)
+    try {
+        const { data } = await api.get(`/broker/get_broker_client_details/${id}`)
+        console.log(data)
+        const parsed = brokerClientDetailsResponseSchema.parse(data)
 
-    return transformBrokerClientDetailsData(parsed.data)
+        return transformBrokerClientDetailsData(parsed.data)
+    } catch (error) {
+        console.log(error)
+    }
 }

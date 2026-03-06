@@ -80,7 +80,8 @@ describe('StepEmployment Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 3
+                step_active: 3,
+                is_loading: false
             }
         })
     })

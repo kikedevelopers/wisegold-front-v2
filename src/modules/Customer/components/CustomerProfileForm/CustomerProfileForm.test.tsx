@@ -53,7 +53,8 @@ describe('CustomerProfileForm Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 0
+                step_active: 0,
+                is_loading: false
             }
         })
     })
@@ -78,7 +79,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 1
+                    step_active: 1,
+                    is_loading: false
                 }
             }))
 
@@ -92,7 +94,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 2
+                    step_active: 2,
+                    is_loading: false
                 }
             }))
 
@@ -120,7 +123,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 1
+                    step_active: 1,
+                    is_loading: false
                 }
             }))
 
@@ -133,7 +137,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 2
+                    step_active: 2,
+                    is_loading: false
                 }
             }))
 
@@ -146,7 +151,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 3
+                    step_active: 3,
+                    is_loading: false
                 }
             }))
 
@@ -159,7 +165,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 4
+                    step_active: 4,
+                    is_loading: false
                 }
             }))
 
@@ -181,7 +188,8 @@ describe('CustomerProfileForm Integration Tests', () => {
             useCustomerProfileFormStore.setState((state) => ({
                 ...state,
                 step_config: {
-                    step_active: 1
+                    step_active: 1,
+                    is_loading: false
                 }
             }))
 

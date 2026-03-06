@@ -80,7 +80,8 @@ describe('StepExperience Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 4
+                step_active: 4,
+                is_loading: false
             }
         })
     })

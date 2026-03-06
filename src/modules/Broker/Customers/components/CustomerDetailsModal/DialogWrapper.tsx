@@ -3,7 +3,6 @@ import { Dialog, DialogTitle, IconButton, styled } from "@mui/material"
 export const StyledDialog = styled(Dialog)(({ theme }) => ({
     "& .MuiDialog-paper": {
         borderRadius: theme.spacing(3),
-        maxWidth: 900,
         width: "100%",
     },
 }))

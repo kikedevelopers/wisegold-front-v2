@@ -2,6 +2,7 @@ import { Box, DialogContent, IconButton, Stack, styled, Typography, Skeleton } f
 import { X } from "lucide-react"
 import { StyledDialog, StyledDialogTitle } from "./DialogWrapper"
 import { useBrokerClientDetails } from "./hooks/useBrokerClientDetails"
+import { FinancialInformationSection, EmploymentInformationSection } from "./components"
 
 interface CustomerDetailsModalProps {
     open: boolean
@@ -79,7 +80,7 @@ export const CustomerDetailsModal = ({ open, onClose, clientId }: CustomerDetail
     const { data: clientData, isLoading, error } = useBrokerClientDetails(clientId)
 
     return (
-        <StyledDialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+        <StyledDialog open={open} onClose={onClose} maxWidth="lg" fullWidth>
             <StyledDialogTitle sx={{ justifyContent: "flex-end" }}>
                 <IconButton onClick={onClose} aria-label="close" size="small">
                     <X size={20} />
@@ -99,99 +100,129 @@ export const CustomerDetailsModal = ({ open, onClose, clientId }: CustomerDetail
                         <Typography color="error">Error loading client details</Typography>
                     </Box>
                 ) : clientData ? (
-                    <Stack direction="row" spacing={3}>
-                        {/* User Information Column */}
-                        <Box flex={1}>
-                            <SectionTitle>User Information</SectionTitle>
+                    <Stack spacing={3}>
+                        {/* First Row - User and Personal Information */}
+                        <Stack direction="row" spacing={3}>
+                            {/* User Information Column */}
+                            <Box flex={1}>
+                                <SectionTitle>User Information</SectionTitle>
 
-                            {/* Header Card with Account Info */}
-                            <HeaderCard>
-                                <HeaderColumn>
-                                    <HeaderLabel>Account Owner</HeaderLabel>
-                                    <HeaderValue>{clientData.fullName}</HeaderValue>
-                                </HeaderColumn>
-                                <HeaderColumn>
-                                    <HeaderLabel>Type of Account</HeaderLabel>
-                                    <HeaderValue>Individual Account</HeaderValue>
-                                </HeaderColumn>
-                                <HeaderColumn>
-                                    <HeaderLabel>Account Number</HeaderLabel>
-                                    <HeaderValue>-</HeaderValue>
-                                </HeaderColumn>
-                            </HeaderCard>
+                                {/* Header Card with Account Info */}
+                                <HeaderCard>
+                                    <HeaderColumn>
+                                        <HeaderLabel>Account Owner</HeaderLabel>
+                                        <HeaderValue>{clientData.fullName}</HeaderValue>
+                                    </HeaderColumn>
+                                    <HeaderColumn>
+                                        <HeaderLabel>Type of Account</HeaderLabel>
+                                        <HeaderValue>Individual Account</HeaderValue>
+                                    </HeaderColumn>
+                                    <HeaderColumn>
+                                        <HeaderLabel>Account Number</HeaderLabel>
+                                        <HeaderValue>-</HeaderValue>
+                                    </HeaderColumn>
+                                </HeaderCard>
 
-                            {/* Info Section */}
-                            <InfoSection>
-                                <InfoRow>
-                                    <InfoLabel>Date of Birth</InfoLabel>
-                                    <InfoValue>{clientData.dateOfBirth}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>SIN/SSN/ITIN/TAX/ID/CC</InfoLabel>
-                                    <InfoValue>{clientData.sin}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Secondary ID Type</InfoLabel>
-                                    <InfoValue>{clientData.secondaryIdType}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Secondary ID Number</InfoLabel>
-                                    <InfoValue>{clientData.secondaryIdNumber}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Secondary ID Expiration</InfoLabel>
-                                    <InfoValue>{clientData.secondaryIdExpiration}</InfoValue>
-                                </InfoRow>
-                            </InfoSection>
-                        </Box>
+                                {/* Info Section */}
+                                <InfoSection>
+                                    <InfoRow>
+                                        <InfoLabel>Date of Birth</InfoLabel>
+                                        <InfoValue>{clientData.dateOfBirth}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>SIN/SSN/ITIN/TAX/ID/CC</InfoLabel>
+                                        <InfoValue>{clientData.sin}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Secondary ID Type</InfoLabel>
+                                        <InfoValue>{clientData.secondaryIdType}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Secondary ID Number</InfoLabel>
+                                        <InfoValue>{clientData.secondaryIdNumber}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Secondary ID Expiration</InfoLabel>
+                                        <InfoValue>{clientData.secondaryIdExpiration}</InfoValue>
+                                    </InfoRow>
+                                </InfoSection>
+                            </Box>
 
-                        {/* Personal Information Column */}
-                        <Box flex={1}>
-                            <SectionTitle>Personal Information</SectionTitle>
+                            {/* Personal Information Column */}
+                            <Box flex={1}>
+                                <SectionTitle>Personal Information</SectionTitle>
 
-                            <InfoSection>
-                                <InfoRow>
-                                    <InfoLabel>Email</InfoLabel>
-                                    <InfoValue>{clientData.email}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Mobile Phone</InfoLabel>
-                                    <InfoValue>{clientData.mobilePhone}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Work Phone</InfoLabel>
-                                    <InfoValue>{clientData.workPhone}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Home Phone</InfoLabel>
-                                    <InfoValue>{clientData.homePhone}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Country of Citizenship</InfoLabel>
-                                    <InfoValue>{clientData.countryOfCitizenship}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Country of Residency</InfoLabel>
-                                    <InfoValue>{clientData.countryOfResidency}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>State / Province</InfoLabel>
-                                    <InfoValue>{clientData.state}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>City</InfoLabel>
-                                    <InfoValue>{clientData.city}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Physical Address</InfoLabel>
-                                    <InfoValue>{clientData.physicalAddress}</InfoValue>
-                                </InfoRow>
-                                <InfoRow>
-                                    <InfoLabel>Zip Code</InfoLabel>
-                                    <InfoValue>{clientData.zipCode}</InfoValue>
-                                </InfoRow>
-                            </InfoSection>
-                        </Box>
+                                <InfoSection>
+                                    <InfoRow>
+                                        <InfoLabel>Email</InfoLabel>
+                                        <InfoValue>{clientData.email}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Mobile Phone</InfoLabel>
+                                        <InfoValue>{clientData.mobilePhone}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Work Phone</InfoLabel>
+                                        <InfoValue>{clientData.workPhone}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Home Phone</InfoLabel>
+                                        <InfoValue>{clientData.homePhone}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Country of Citizenship</InfoLabel>
+                                        <InfoValue>{clientData.countryOfCitizenship}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Country of Residency</InfoLabel>
+                                        <InfoValue>{clientData.countryOfResidency}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>State / Province</InfoLabel>
+                                        <InfoValue>{clientData.state}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>City</InfoLabel>
+                                        <InfoValue>{clientData.city}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Physical Address</InfoLabel>
+                                        <InfoValue>{clientData.physicalAddress}</InfoValue>
+                                    </InfoRow>
+                                    <InfoRow>
+                                        <InfoLabel>Zip Code</InfoLabel>
+                                        <InfoValue>{clientData.zipCode}</InfoValue>
+                                    </InfoRow>
+                                </InfoSection>
+                            </Box>
+                        </Stack>
+
+                        {/* Second Row - Financial and Employment Information */}
+                        <Stack direction="row" spacing={3}>
+                            <Box flex={1}>
+                                <FinancialInformationSection
+                                    financialInformation1={clientData.financialInformation1}
+                                    financialInformation2={clientData.financialInformation2}
+                                    financialInformation3={clientData.financialInformation3}
+                                    investmentExperience={clientData.investmentExperience}
+                                    sourcesFunds={clientData.sourcesFunds}
+                                    sourcesFundsOther={clientData.sourcesFundsOther}
+                                />
+                            </Box>
+                            <Box flex={1}>
+                                <EmploymentInformationSection
+                                    employmentStatus={clientData.employmentStatus}
+                                    employmentBusinessName={clientData.employmentBusinessName}
+                                    employmentBusinessType={clientData.employmentBusinessType}
+                                    employmentCountry={clientData.employmentCountry}
+                                    employmentState={clientData.employmentState}
+                                    employmentCity={clientData.employmentCity}
+                                    employmentAddress1={clientData.employmentAddress1}
+                                    employmentAddress2={clientData.employmentAddress2}
+                                    employmentZipcode={clientData.employmentZipcode}
+                                />
+                            </Box>
+                        </Stack>
                     </Stack>
                 ) : null}
             </DialogContent>

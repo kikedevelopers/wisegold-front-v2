@@ -14,10 +14,8 @@ export const countrySchemaBase = z.object({
         .trim()
         .min(2, "Country alpha-3 is required."),
     flag: z
-        .string()
-        .optional()
-        .default(""),
-})
+        .string(),
+}).required()
 
 export const countrySchema = countrySchemaBase
     .transform((data) => ({

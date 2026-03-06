@@ -53,7 +53,8 @@ describe('StepCustomer Integration Tests', () => {
                 }
             },
             step_config: {
-                step_active: 0
+                step_active: 0,
+                is_loading: false
             }
         })
     })
