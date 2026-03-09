@@ -1,4 +1,9 @@
 import { Box, Typography, Paper, styled } from "@mui/material"
+import { Controller, type Control } from "react-hook-form"
+import TextField from "@component/TextField"
+import DatePicker from "@component/DatePicker"
+import dayjs from "dayjs"
+import type { AccountProfileEditFormData } from "../hooks/useAccountProfileEdit"
 
 export const SectionTitle = styled(Typography)(({ theme }) => ({
     fontSize: "0.85rem",
@@ -93,5 +98,59 @@ export const InfoRow = ({ label, value }: InfoRowProps) => (
         >
             {value}
         </Typography>
+    </Box>
+)
+
+interface EditRowProps {
+    label: string
+    name: keyof AccountProfileEditFormData
+    control: Control<AccountProfileEditFormData>
+    type?: "text" | "date"
+    error?: string
+}
+
+export const EditRow = ({ label, name, control, type = "text", error }: EditRowProps) => (
+    <Box
+        sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            px: 2,
+            py: 1,
+            borderBottom: "1px solid",
+            borderColor: "divider",
+            "&:last-child": { borderBottom: "none" },
+        }}
+    >
+        <Typography sx={{ color: "text.secondary", fontSize: "0.8125rem", fontWeight: 400, minWidth: 160 }}>
+            {label}
+        </Typography>
+        <Box sx={{ flex: 1, maxWidth: 260 }}>
+            {type === "date" ? (
+                <Controller
+                    name={name}
+                    control={control}
+                    render={({ field }) => (
+                        <DatePicker
+                            label=""
+                            value={field.value ? dayjs(field.value) : null}
+                            onChange={(date) => field.onChange(date ? date.toISOString() : "")}
+                            error={!!error}
+                            helperText={error}
+                            slotProps={{ textField: { size: "small", fullWidth: true } }}
+                        />
+                    )}
+                />
+            ) : (
+                <TextField
+                    isControlled
+                    control={control}
+                    controllerName={name}
+                    size="small"
+                    error={!!error}
+                    helperText={error}
+                />
+            )}
+        </Box>
     </Box>
 )

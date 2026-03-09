@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from "react"
+import { useCallback, useEffect, useMemo } from "react"
 import { useParams, useNavigate } from "react-router"
 import { useAccountProfileStore } from "../store/useAccountProfile.store"
 import { useAccountById } from "./useAccountById"
@@ -26,48 +26,41 @@ interface AccountProfileData {
     city: string
     physicalAddress: string
     zipCode: string
-    monthEndStatements: {
-        customerOnlineAccess: boolean
-        retailDealerPrintout: boolean
-    }
-    accountDocuments: {
-        completedDocsAttached: boolean
-        submittingElectronically: boolean
-    }
-    feesCharges: {
-        feePurchase: string
-        feeSales: string
-    }
+    monthEndStatements: { customerOnlineAccess: boolean; retailDealerPrintout: boolean }
+    accountDocuments: { completedDocsAttached: boolean; submittingElectronically: boolean }
+    feesCharges: { feePurchase: string; feeSales: string }
     specialInstructions: string
 }
 
 export const useAccountProfileLogic = () => {
     const { accountId } = useParams<{ accountId: string }>()
     const navigate = useNavigate()
-    const { setAccountId, closeProfile } = useAccountProfileStore()
+    const {
+        setAccountId,
+        closeProfile,
+        toggleEditMode,
+        monthEndStatements,
+        accountDocuments,
+        feesCharges,
+        specialInstructions,
+        setMonthEndStatements,
+        setAccountDocuments,
+        setFeesCharges,
+        setSpecialInstructions,
+    } = useAccountProfileStore()
+
     const { data: apiData, isLoading, error } = useAccountById(accountId)
     const apertureFileMutation = useMutation({
         mutationFn: (payload: ApertureFileRequest) => getApertureFile(payload),
     })
     const { downloadFile } = useDownloadBase64File()
 
-    const [monthEndStatements, setMonthEndStatements] = useState({
-        customerOnlineAccess: false,
-        retailDealerPrintout: false,
-    })
-    const [accountDocuments, setAccountDocuments] = useState({
-        completedDocsAttached: false,
-        submittingElectronically: false,
-    })
-    const [feesCharges, setFeesCharges] = useState({
-        feePurchase: "",
-        feeSales: "",
-    })
-    const [specialInstructions, setSpecialInstructions] = useState("")
+    useEffect(() => {
+        if (accountId) setAccountId(accountId)
+    }, [accountId, setAccountId])
 
     const accountData: AccountProfileData | null = useMemo(() => {
         if (!apiData) return null
-
         return {
             accountOwner: apiData.owner.fullName,
             accountType: apiData.accountType,
@@ -94,100 +87,88 @@ export const useAccountProfileLogic = () => {
         }
     }, [apiData, monthEndStatements, accountDocuments, feesCharges, specialInstructions])
 
-    useEffect(() => {
-        if (accountId) {
-            setAccountId(accountId)
-        }
-    }, [accountId, setAccountId])
-
     const handleClose = useCallback(() => {
         closeProfile()
         navigate("/customers")
     }, [closeProfile, navigate])
 
-    const handleEditProfile = useCallback(() => {
-        console.log("Edit profile clicked for account:", accountId)
-    }, [accountId])
+    const handleEditProfile = useCallback(() => toggleEditMode(), [toggleEditMode])
 
-    const handleCustomerOnlineAccessChange = useCallback((checked: boolean) => {
-        setMonthEndStatements((prev) => ({ ...prev, customerOnlineAccess: checked }))
-    }, [])
-
-    const handleRetailDealerPrintoutChange = useCallback((checked: boolean) => {
-        setMonthEndStatements((prev) => ({ ...prev, retailDealerPrintout: checked }))
-    }, [])
-
-    const handleCompletedDocsChange = useCallback((checked: boolean) => {
-        setAccountDocuments((prev) => ({ ...prev, completedDocsAttached: checked }))
-    }, [])
-
-    const handleSubmittingElectronicallyChange = useCallback((checked: boolean) => {
-        setAccountDocuments((prev) => ({ ...prev, submittingElectronically: checked }))
-    }, [])
-
-    const handleFeePurchaseChange = useCallback((value: string) => {
-        setFeesCharges((prev) => ({ ...prev, feePurchase: value }))
-    }, [])
-
-    const handleFeeSalesChange = useCallback((value: string) => {
-        setFeesCharges((prev) => ({ ...prev, feeSales: value }))
-    }, [])
-
-    const handleInstructionsChange = useCallback((value: string) => {
-        setSpecialInstructions(value)
-    }, [])
-
+    const handleCustomerOnlineAccessChange = useCallback(
+        (checked: boolean) => setMonthEndStatements({ customerOnlineAccess: checked }),
+        [setMonthEndStatements]
+    )
+    const handleRetailDealerPrintoutChange = useCallback(
+        (checked: boolean) => setMonthEndStatements({ retailDealerPrintout: checked }),
+        [setMonthEndStatements]
+    )
+    const handleCompletedDocsChange = useCallback(
+        (checked: boolean) => setAccountDocuments({ completedDocsAttached: checked }),
+        [setAccountDocuments]
+    )
+    const handleSubmittingElectronicallyChange = useCallback(
+        (checked: boolean) => setAccountDocuments({ submittingElectronically: checked }),
+        [setAccountDocuments]
+    )
+    const handleFeePurchaseChange = useCallback(
+        (value: string) => setFeesCharges({ feePurchase: value }),
+        [setFeesCharges]
+    )
+    const handleFeeSalesChange = useCallback(
+        (value: string) => setFeesCharges({ feeSales: value }),
+        [setFeesCharges]
+    )
+    const handleInstructionsChange = useCallback(
+        (value: string) => setSpecialInstructions(value),
+        [setSpecialInstructions]
+    )
     const handleViewDocuments = useCallback(() => {
         console.log("View documents clicked")
     }, [])
 
     const handleDownloadDocuments = useCallback(async () => {
         if (!apiData || !accountId) return
-
-        const downloadPromises = []
+        const downloads = []
 
         if (apiData.documents.acknowledgment) {
-            const acknowledgmentPromise = apertureFileMutation
-                .mutateAsync({
-                    account_id: accountId,
-                    url: `${apiData.documents.acknowledgment.url}/${apiData.documents.acknowledgment.fileName}.${apiData.documents.acknowledgment.extension}`,
-                })
-                .then((base64) => {
-                    downloadFile(base64, {
-                        mimeType: "application/pdf",
-                        fileName: `Acknowledgment_${apiData.accountNumber}.pdf`,
+            downloads.push(
+                apertureFileMutation
+                    .mutateAsync({
+                        account_id: accountId,
+                        url: `${apiData.documents.acknowledgment.url}/${apiData.documents.acknowledgment.fileName}.${apiData.documents.acknowledgment.extension}`,
                     })
-                })
-                .catch((error) => {
-                    console.error("Error downloading acknowledgment:", error)
-                })
-
-            downloadPromises.push(acknowledgmentPromise)
+                    .then((base64) =>
+                        downloadFile(base64, {
+                            mimeType: "application/pdf",
+                            fileName: `Acknowledgment_${apiData.accountNumber}.pdf`,
+                        })
+                    )
+                    .catch((err) => console.error("Error downloading acknowledgment:", err))
+            )
         }
 
         if (apiData.documents.customerApplication) {
-            const customerAppPromise = apertureFileMutation
-                .mutateAsync({
-                    account_id: accountId,
-                    url: `${apiData.documents.customerApplication.url}/${apiData.documents.customerApplication.fileName}.${apiData.documents.customerApplication.extension}`,
-                })
-                .then((base64) => {
-                    downloadFile(base64, {
-                        mimeType: "application/pdf",
-                        fileName: `CustomerAccountApplication_${apiData.accountNumber}.pdf`,
+            downloads.push(
+                apertureFileMutation
+                    .mutateAsync({
+                        account_id: accountId,
+                        url: `${apiData.documents.customerApplication.url}/${apiData.documents.customerApplication.fileName}.${apiData.documents.customerApplication.extension}`,
                     })
-                })
-                .catch((error) => {
-                    console.error("Error downloading customer application:", error)
-                })
-
-            downloadPromises.push(customerAppPromise)
+                    .then((base64) =>
+                        downloadFile(base64, {
+                            mimeType: "application/pdf",
+                            fileName: `CustomerAccountApplication_${apiData.accountNumber}.pdf`,
+                        })
+                    )
+                    .catch((err) => console.error("Error downloading customer application:", err))
+            )
         }
 
-        await Promise.all(downloadPromises)
+        await Promise.all(downloads)
     }, [apiData, accountId, apertureFileMutation, downloadFile])
 
     return {
+        apiData,
         accountId,
         accountData,
         isLoading,

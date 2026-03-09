@@ -1,4 +1,5 @@
-import { Stack, TextField } from "@mui/material"
+import { Stack } from "@mui/material"
+import PatternFormat from "@/components/PatternFormat"
 import { SectionTitle } from "./InfoComponents"
 
 interface FeesChargesSectionProps {
@@ -17,28 +18,26 @@ export const FeesChargesSection = ({
     <Stack spacing={1.5}>
         <SectionTitle>Fees Charges</SectionTitle>
         <Stack direction="row" spacing={2} maxWidth={500}>
-            <TextField
+            <PatternFormat
+                format="##.####"
                 placeholder="Fee Purchase"
                 value={feePurchase}
-                onChange={(e) => onFeePurchaseChange(e.target.value)}
+                onValueChange={(values) => onFeePurchaseChange(values.value)}
                 size="small"
                 sx={{
                     flex: 1,
-                    "& .MuiOutlinedInput-root": {
-                        borderRadius: 1.5,
-                    },
+                    "& .MuiOutlinedInput-root": { borderRadius: 1.5 },
                 }}
             />
-            <TextField
+            <PatternFormat
+                format="##.####"
                 placeholder="Fee Sales"
                 value={feeSales}
-                onChange={(e) => onFeeSalesChange(e.target.value)}
+                onValueChange={(values) => onFeeSalesChange(values.value)}
                 size="small"
                 sx={{
                     flex: 1,
-                    "& .MuiOutlinedInput-root": {
-                        borderRadius: 1.5,
-                    },
+                    "& .MuiOutlinedInput-root": { borderRadius: 1.5 },
                 }}
             />
         </Stack>

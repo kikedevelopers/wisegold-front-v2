@@ -1,5 +1,6 @@
 import { Box, Stack, Slide, Skeleton, Typography } from "@mui/material"
 import { useAccountProfileLogic } from "./hooks/useAccountProfileLogic"
+import { useAccountProfileEdit } from "./hooks/useAccountProfileEdit"
 import { ProfileHeader } from "./components/ProfileHeader"
 import { UserInfoSection } from "./components/UserInfoSection"
 import { PersonalInfoSection } from "./components/PersonalInfoSection"
@@ -9,6 +10,7 @@ import { SectionTitle } from "./components/InfoComponents"
 
 const AccountProfile = () => {
     const {
+        apiData,
         accountData,
         isLoading,
         error,
@@ -23,6 +25,9 @@ const AccountProfile = () => {
         handleViewDocuments,
         handleDownloadDocuments,
     } = useAccountProfileLogic()
+
+    const { control, errors, isEditMode, handleSaveEdit, handleCancelEdit } =
+        useAccountProfileEdit(apiData)
 
     return (
         <Slide direction="up" in={true} mountOnEnter unmountOnExit timeout={400}>
@@ -48,17 +53,32 @@ const AccountProfile = () => {
                         </Box>
                     ) : accountData ? (
                         <>
-                            <ProfileHeader onEditProfile={handleEditProfile} />
+                            <ProfileHeader
+                                isEditMode={isEditMode}
+                                onEditProfile={handleEditProfile}
+                                onSaveEdit={handleSaveEdit}
+                                onCancelEdit={handleCancelEdit}
+                            />
 
                             <Stack direction="row" spacing={4}>
                                 <Box flex={1}>
                                     <SectionTitle>User Information</SectionTitle>
-                                    <UserInfoSection accountData={accountData} />
+                                    <UserInfoSection
+                                        accountData={accountData}
+                                        isEditMode={isEditMode}
+                                        control={control}
+                                        errors={errors}
+                                    />
                                 </Box>
 
                                 <Box flex={1}>
                                     <SectionTitle>Personal Information</SectionTitle>
-                                    <PersonalInfoSection accountData={accountData} />
+                                    <PersonalInfoSection
+                                        accountData={accountData}
+                                        isEditMode={isEditMode}
+                                        control={control}
+                                        errors={errors}
+                                    />
                                 </Box>
                             </Stack>
 
