@@ -1,8 +1,12 @@
 import { Drawer, Box, IconButton, styled } from "@mui/material"
 
 export const StyledDrawer = styled(Drawer)(({ theme }) => ({
+    zIndex: theme.zIndex.modal + 1,
+    "& .MuiBackdrop-root": {
+        display: "none",
+    },
     "& .MuiDrawer-paper": {
-        width: 520,
+        width: 600,
         maxWidth: "100%",
         backgroundColor: theme.palette.background.paper,
         boxShadow: theme.shadows[8],

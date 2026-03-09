@@ -20,17 +20,14 @@ export const DocumentImageCard = styled(Box)(({ theme }) => ({
     flex: 1,
     borderRadius: theme.spacing(1.5),
     overflow: "hidden",
-    border: `1px solid ${theme.palette.divider}`,
     backgroundColor: theme.palette.grey[50],
 }))
 
 export const DocumentImageLabel = styled(Box)(({ theme }) => ({
     fontSize: "0.75rem",
     color: theme.palette.text.secondary,
-    padding: theme.spacing(1, 1.5),
-    backgroundColor: theme.palette.background.paper,
-    borderBottom: `1px solid ${theme.palette.divider}`,
-    textAlign: "center",
+    padding: theme.spacing(1, 0),
+    textAlign: "left",
     fontWeight: 500,
 }))
 
