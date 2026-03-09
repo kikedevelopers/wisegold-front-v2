@@ -9,7 +9,7 @@ const contactInformationSchema = z.object({
     address1: z.string(),
     address2: z.string(),
     city: z.string(),
-    country: z.string().nullable(),
+    country: z.string().optional().nullable(),
     country_citizenship: z.string(),
     country_residency: z.string(),
     date_birth: z.string(),
@@ -199,19 +199,19 @@ export const transformAccountByIdData = (
         documents: {
             acknowledgment: acknowledgmentFile
                 ? {
-                      fileName: acknowledgmentFile.file_name,
-                      extension: acknowledgmentFile.extension,
-                      url: acknowledgmentFile.url,
-                      createdAt: acknowledgmentFile.created_at,
-                  }
+                    fileName: acknowledgmentFile.file_name,
+                    extension: acknowledgmentFile.extension,
+                    url: acknowledgmentFile.url,
+                    createdAt: acknowledgmentFile.created_at,
+                }
                 : null,
             customerApplication: customerAppFile
                 ? {
-                      fileName: customerAppFile.file_name,
-                      extension: customerAppFile.extension,
-                      url: customerAppFile.url,
-                      createdAt: customerAppFile.created_at,
-                  }
+                    fileName: customerAppFile.file_name,
+                    extension: customerAppFile.extension,
+                    url: customerAppFile.url,
+                    createdAt: customerAppFile.created_at,
+                }
                 : null,
         },
     }

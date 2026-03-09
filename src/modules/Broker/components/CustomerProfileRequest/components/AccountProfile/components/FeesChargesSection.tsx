@@ -16,7 +16,7 @@ export const FeesChargesSection = ({
 }: FeesChargesSectionProps) => (
     <Stack spacing={1.5}>
         <SectionTitle>Fees Charges</SectionTitle>
-        <Stack direction="row" spacing={2}>
+        <Stack direction="row" spacing={2} maxWidth={500}>
             <TextField
                 placeholder="Fee Purchase"
                 value={feePurchase}

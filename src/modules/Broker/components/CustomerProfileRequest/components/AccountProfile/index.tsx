@@ -4,6 +4,7 @@ import { ProfileHeader } from "./components/ProfileHeader"
 import { UserInfoSection } from "./components/UserInfoSection"
 import { PersonalInfoSection } from "./components/PersonalInfoSection"
 import { AccountProfileSecondPart } from "./components/AccountProfileSecondPart"
+import { SignatureSection } from "./components/SignatureSection"
 import { SectionTitle } from "./components/InfoComponents"
 
 const AccountProfile = () => {
@@ -76,6 +77,8 @@ const AccountProfile = () => {
                                 onViewDocuments={handleViewDocuments}
                                 onDownloadDocuments={handleDownloadDocuments}
                             />
+
+                            <SignatureSection />
                         </>
                     ) : null}
                 </Box>

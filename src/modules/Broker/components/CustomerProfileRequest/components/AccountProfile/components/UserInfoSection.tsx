@@ -5,6 +5,7 @@ import {
     InfoCard,
     InfoRow,
 } from "./InfoComponents"
+import dayjs from "dayjs"
 
 interface UserInfoSectionProps {
     accountData: {
@@ -36,7 +37,7 @@ export const UserInfoSection = ({ accountData }: UserInfoSectionProps) => (
         </HeaderCard>
 
         <InfoCard>
-            <InfoRow label="Date of Birth" value={accountData.dateOfBirth} />
+            <InfoRow label="Date of Birth" value={dayjs(accountData.dateOfBirth).format("MMMM D, YYYY")} />
             <InfoRow label="SIN/SSN/ITIN/TAXID/CC" value={accountData.sin} />
             <InfoRow
                 label="Secondary ID Type"
@@ -48,7 +49,7 @@ export const UserInfoSection = ({ accountData }: UserInfoSectionProps) => (
             />
             <InfoRow
                 label="Secondary ID Expiration"
-                value={accountData.secondaryIdExpiration}
+                value={dayjs(accountData.secondaryIdExpiration).format("MMMM D, YYYY")}
             />
         </InfoCard>
     </Stack>
