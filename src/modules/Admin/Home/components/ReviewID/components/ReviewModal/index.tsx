@@ -1,8 +1,15 @@
-import { DialogContent, Stack, Button, Skeleton } from "@mui/material"
+import { Stack, Button, Skeleton } from "@mui/material"
 import { X, Check, FileX, XCircle } from "lucide-react"
 import type { IdentityValidationByIdTransformed } from "@/api/services/admin/schemas/identityValidationByIdSchema"
 import { useReviewModalActions } from "./hooks/useReviewModalActions"
-import { StyledDialog, StyledDialogTitle, CloseButton } from "./components/DialogWrapper"
+import {
+    StyledDrawer,
+    DrawerHeader,
+    DrawerTitle,
+    CloseButton,
+    DrawerContent,
+    ActionsWrapper,
+} from "./components/DrawerWrapper"
 import { HeaderCard, HeaderColumn } from "./components/HeaderCard"
 import { HeaderLabel, HeaderValue, InfoLabel, InfoValue } from "./components/Typography"
 import { InfoSection, InfoRow } from "./components/InfoSection"
@@ -13,8 +20,17 @@ import {
     RejectButton,
 } from "./components/ActionButtons"
 import { ErrorContainer, ErrorText } from "./components/ErrorState"
+import {
+    DocumentSection,
+    DocumentSectionTitle,
+    DocumentImagesContainer,
+    DocumentImageCard,
+    DocumentImageLabel,
+    DocumentImage,
+    DocumentImagePlaceholder,
+} from "./components/DocumentImages"
 
-interface ReviewModalProps {
+interface ReviewDrawerProps {
     open: boolean
     onClose: () => void
     data: IdentityValidationByIdTransformed | null
@@ -23,28 +39,32 @@ interface ReviewModalProps {
     requestId: string | null
 }
 
-export const ReviewModal = ({
+export const ReviewDrawer = ({
     open,
     onClose,
     data,
     isLoading,
     error,
     requestId,
-}: ReviewModalProps) => {
+}: ReviewDrawerProps) => {
     const { handleApprove, handleDecline, handleReject, isSubmitting } = useReviewModalActions({
         requestId,
         onClose,
     })
 
     return (
-        <StyledDialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-            <StyledDialogTitle>
-                User Information
+        <StyledDrawer
+            anchor="right"
+            open={open}
+            onClose={onClose}
+        >
+            <DrawerHeader>
+                <DrawerTitle>User Information</DrawerTitle>
                 <CloseButton onClick={onClose} aria-label="close">
                     <X size={20} />
                 </CloseButton>
-            </StyledDialogTitle>
-            <DialogContent sx={{ padding: "16px 24px 28px" }}>
+            </DrawerHeader>
+            <DrawerContent>
                 {isLoading ? (
                     <Stack spacing={2}>
                         <Skeleton variant="rectangular" height={80} sx={{ borderRadius: 2 }} />
@@ -103,37 +123,73 @@ export const ReviewModal = ({
                             </InfoRow>
                         </InfoSection>
 
-                        <ActionsContainer>
-                            <ApproveButton
-                                variant="outlined"
-                                onClick={handleApprove}
-                                startIcon={<Check size={18} />}
-                                disabled={isSubmitting}
-                            >
-                                Approve Documents
-                            </ApproveButton>
-                            <DeclineButton
-                                variant="outlined"
-                                onClick={handleDecline}
-                                startIcon={<FileX size={18} />}
-                                disabled={isSubmitting}
-                            >
-                                Decline Documents
-                            </DeclineButton>
-                            <RejectButton
-                                variant="outlined"
-                                onClick={handleReject}
-                                startIcon={<XCircle size={18} />}
-                                disabled={isSubmitting}
-                            >
-                                Reject Documents
-                            </RejectButton>
-                        </ActionsContainer>
+                        {(data.obverseImage || data.reverseImage) && (
+                            <DocumentSection>
+                                <DocumentSectionTitle>ID Documents</DocumentSectionTitle>
+                                <DocumentImagesContainer>
+                                    <DocumentImageCard>
+                                        <DocumentImageLabel>Front ID</DocumentImageLabel>
+                                        {data.obverseImage ? (
+                                            <DocumentImage
+                                                src={`data:image/jpeg;base64,${data.obverseImage}`}
+                                                alt="Front ID"
+                                            />
+                                        ) : (
+                                            <DocumentImagePlaceholder>
+                                                No front image
+                                            </DocumentImagePlaceholder>
+                                        )}
+                                    </DocumentImageCard>
+                                    <DocumentImageCard>
+                                        <DocumentImageLabel>Back ID</DocumentImageLabel>
+                                        {data.reverseImage ? (
+                                            <DocumentImage
+                                                src={`data:image/jpeg;base64,${data.reverseImage}`}
+                                                alt="Back ID"
+                                            />
+                                        ) : (
+                                            <DocumentImagePlaceholder>
+                                                No back image
+                                            </DocumentImagePlaceholder>
+                                        )}
+                                    </DocumentImageCard>
+                                </DocumentImagesContainer>
+                            </DocumentSection>
+                        )}
+
+                        <ActionsWrapper>
+                            <ActionsContainer>
+                                <ApproveButton
+                                    variant="outlined"
+                                    onClick={handleApprove}
+                                    startIcon={<Check size={18} />}
+                                    disabled={isSubmitting}
+                                >
+                                    Approve
+                                </ApproveButton>
+                                <DeclineButton
+                                    variant="outlined"
+                                    onClick={handleDecline}
+                                    startIcon={<FileX size={18} />}
+                                    disabled={isSubmitting}
+                                >
+                                    Decline
+                                </DeclineButton>
+                                <RejectButton
+                                    variant="outlined"
+                                    onClick={handleReject}
+                                    startIcon={<XCircle size={18} />}
+                                    disabled={isSubmitting}
+                                >
+                                    Reject
+                                </RejectButton>
+                            </ActionsContainer>
+                        </ActionsWrapper>
                     </>
                 ) : null}
-            </DialogContent>
-        </StyledDialog>
+            </DrawerContent>
+        </StyledDrawer>
     )
 }
 
-export default ReviewModal
+export default ReviewDrawer

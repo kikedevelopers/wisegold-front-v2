@@ -17,7 +17,7 @@ import {
 import { Eye } from "lucide-react"
 import { useReviewID } from "./hooks"
 import dayjs from "dayjs"
-import { ReviewModal } from "./components/ReviewModal/index"
+import { ReviewDrawer } from "./components/ReviewModal/index"
 
 const CardWrapper = styled(Card)(({ theme }) => ({
     borderRadius: theme.spacing(2),
@@ -199,7 +199,7 @@ const ReviewID = () => {
                     </Table>
                 </TableWrapper>
 
-                <ReviewModal
+                <ReviewDrawer
                     open={isModalOpen}
                     onClose={handleCloseModal}
                     data={selectedValidation ?? null}
