@@ -45,9 +45,17 @@ const affiliationsSchema = z.object({
     public_company_officer: z.boolean(),
 })
 
+const documentIdentitySchema = z.object({
+    document_id_expiration: z.string(),
+    document_id_number: z.string(),
+    primary_id: z.string(),
+    type_document_id: z.string(),
+})
+
 const clientDataSchema = z.object({
     affiliations: affiliationsSchema,
     contact_information: contactInformationSchema,
+    document_identity: documentIdentitySchema,
     employment: employmentSchema,
     files_references: z.array(z.unknown()),
 })
