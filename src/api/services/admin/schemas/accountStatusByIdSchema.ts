@@ -9,7 +9,7 @@ const contactInformationSchema = z.object({
     address1: z.string(),
     address2: z.string(),
     city: z.string(),
-    country: z.string().nullable(),
+    country: z.string().nullable().optional(),
     country_citizenship: z.string(),
     country_residency: z.string(),
     date_birth: z.string(),
