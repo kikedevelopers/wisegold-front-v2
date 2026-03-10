@@ -4,7 +4,7 @@ import { DataTable } from "@/components/DataTable"
 import type { DataTableColumn } from "@/components/DataTable"
 import type { AccountApplicationTransformed } from "@/api/services/admin/schemas/listAccountApplicationsSchema"
 import { useAccountApplicationsLogic } from "./hooks/useAccountApplicationsLogic"
-import { ReviewAccountModal } from "./components/ReviewAccountModal"
+import { ReviewAccountDrawer } from "./components/ReviewAccountDrawer"
 
 const CardWrapper = styled(Card)(({ theme }) => ({
     borderRadius: theme.spacing(2),
@@ -104,7 +104,11 @@ const AccountApplications = () => {
                 />
             </CardContent>
 
-            <ReviewAccountModal open={isModalOpen} onClose={handleCloseModal} accountId={selectedApplicationId} />
+            <ReviewAccountDrawer
+                open={isModalOpen}
+                onClose={handleCloseModal}
+                accountId={selectedApplicationId}
+            />
         </CardWrapper>
     )
 }
