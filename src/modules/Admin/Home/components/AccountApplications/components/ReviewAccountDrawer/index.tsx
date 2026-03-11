@@ -3,6 +3,7 @@ import { X, Check, FileX, XCircle, MoreVertical } from "lucide-react"
 import dayjs from "dayjs"
 import { useAccountStatus } from "../../hooks/useAccountStatus"
 import { useDownloadMenu } from "./hooks/useDownloadMenu"
+import { useDownloadActions } from "./hooks/useDownloadActions"
 import { DownloadMenu } from "./components/DownloadMenu"
 import {
     StyledDrawer,
@@ -180,6 +181,14 @@ const ErrorText = styled(Typography)(({ theme }) => ({
 export const ReviewAccountDrawer = ({ open, onClose, accountId }: ReviewAccountDrawerProps) => {
     const { data: accountData, isLoading, error } = useAccountStatus(accountId)
     const { anchorEl, isOpen, handleOpen, handleClose } = useDownloadMenu()
+    const {
+        handleDownloadAcknowledgment,
+        handleDownloadCustomerApplication,
+        handleDownloadCustomerProfile,
+        handleDownloadIDs,
+        handleReview,
+        getIsDisabled,
+    } = useDownloadActions({ accountId, accountData })
 
     const formatAccountType = (type: string) => {
         return type.charAt(0).toUpperCase() + type.slice(1).replace("_", " ")
@@ -206,7 +215,17 @@ export const ReviewAccountDrawer = ({ open, onClose, accountId }: ReviewAccountD
                     >
                         <MoreVertical size={20} />
                     </IconButton>
-                    <DownloadMenu anchorEl={anchorEl} open={isOpen} onClose={handleClose} />
+                    <DownloadMenu
+                        anchorEl={anchorEl}
+                        open={isOpen}
+                        onClose={handleClose}
+                        onDownloadCustomerApplication={handleDownloadCustomerApplication}
+                        onDownloadCustomerProfile={handleDownloadCustomerProfile}
+                        onDownloadAcknowledgment={handleDownloadAcknowledgment}
+                        onDownloadIDs={handleDownloadIDs}
+                        onReview={handleReview}
+                        isDisabled={getIsDisabled}
+                    />
                     <CloseButton onClick={onClose} aria-label="close">
                         <X size={20} />
                     </CloseButton>
