@@ -1,7 +1,9 @@
-import { Box, Button, Skeleton, Stack, styled, Typography } from "@mui/material"
-import { X, Check, FileX, XCircle } from "lucide-react"
+import { Box, Button, IconButton, Skeleton, Stack, styled, Typography } from "@mui/material"
+import { X, Check, FileX, XCircle, MoreVertical } from "lucide-react"
 import dayjs from "dayjs"
 import { useAccountStatus } from "../../hooks/useAccountStatus"
+import { useDownloadMenu } from "./hooks/useDownloadMenu"
+import { DownloadMenu } from "./components/DownloadMenu"
 import {
     StyledDrawer,
     DrawerHeader,
@@ -177,6 +179,7 @@ const ErrorText = styled(Typography)(({ theme }) => ({
 
 export const ReviewAccountDrawer = ({ open, onClose, accountId }: ReviewAccountDrawerProps) => {
     const { data: accountData, isLoading, error } = useAccountStatus(accountId)
+    const { anchorEl, isOpen, handleOpen, handleClose } = useDownloadMenu()
 
     const formatAccountType = (type: string) => {
         return type.charAt(0).toUpperCase() + type.slice(1).replace("_", " ")
@@ -186,9 +189,28 @@ export const ReviewAccountDrawer = ({ open, onClose, accountId }: ReviewAccountD
         <StyledDrawer anchor="right" open={open} onClose={onClose}>
             <DrawerHeader>
                 <DrawerTitle>Account Applications Request</DrawerTitle>
-                <CloseButton onClick={onClose} aria-label="close">
-                    <X size={20} />
-                </CloseButton>
+                <Box display="flex" alignItems="center" gap={1}>
+                    <IconButton
+                        onClick={handleOpen}
+                        aria-label="download options"
+                        size="small"
+                        sx={{
+                            color: "text.secondary",
+                            padding: 0.5,
+                            backgroundColor: "#f8f6fc",
+                            borderRadius: 1,
+                            "&:hover": {
+                                backgroundColor: "#f0ebf7",
+                            },
+                        }}
+                    >
+                        <MoreVertical size={20} />
+                    </IconButton>
+                    <DownloadMenu anchorEl={anchorEl} open={isOpen} onClose={handleClose} />
+                    <CloseButton onClick={onClose} aria-label="close">
+                        <X size={20} />
+                    </CloseButton>
+                </Box>
             </DrawerHeader>
             <DrawerContent>
                 {isLoading ? (
