@@ -9,7 +9,7 @@ export const phoneNumberSchema = z.object({
         .min(2, "Country alpha-2 is required."),
     calling_code: z
         .string()
-        .min(2, "Country calling code is required."),
+        .min(1, "Country calling code is required."),
 })
 
 export type PhoneNumberSchema = z.infer<typeof phoneNumberSchema>
