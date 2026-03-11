@@ -215,22 +215,22 @@ export const ReviewAccountDrawer = ({ open, onClose, accountId }: ReviewAccountD
                     >
                         <MoreVertical size={20} />
                     </IconButton>
-                    <DownloadMenu
-                        anchorEl={anchorEl}
-                        open={isOpen}
-                        onClose={handleClose}
-                        onDownloadCustomerApplication={handleDownloadCustomerApplication}
-                        onDownloadCustomerProfile={handleDownloadCustomerProfile}
-                        onDownloadAcknowledgment={handleDownloadAcknowledgment}
-                        onDownloadIDs={handleDownloadIDs}
-                        onReview={handleReview}
-                        isDisabled={getIsDisabled}
-                    />
                     <CloseButton onClick={onClose} aria-label="close">
                         <X size={20} />
                     </CloseButton>
                 </Box>
             </DrawerHeader>
+            <DownloadMenu
+                anchorEl={anchorEl}
+                open={isOpen}
+                onClose={handleClose}
+                onDownloadCustomerApplication={handleDownloadCustomerApplication}
+                onDownloadCustomerProfile={handleDownloadCustomerProfile}
+                onDownloadAcknowledgment={handleDownloadAcknowledgment}
+                onDownloadIDs={handleDownloadIDs}
+                onReview={handleReview}
+                isDisabled={getIsDisabled}
+            />
             <DrawerContent>
                 {isLoading ? (
                     <Stack spacing={2}>

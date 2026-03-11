@@ -14,6 +14,7 @@ interface DownloadMenuProps {
 }
 
 const StyledMenu = styled(Menu)(({ theme }) => ({
+    zIndex: theme.zIndex.modal + 2,
     "& .MuiPaper-root": {
         borderRadius: theme.spacing(1.5),
         minWidth: 280,

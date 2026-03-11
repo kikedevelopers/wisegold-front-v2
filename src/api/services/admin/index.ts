@@ -62,8 +62,12 @@ export const listAccountApplications = async (): Promise<AccountApplicationTrans
 
 export const getAccountStatusById = async (id: string): Promise<AccountStatusTransformed> => {
     const { data } = await api.get(`/admin/get_general_admin_status_account_user_by_id/${id}`)
-    const parsed = accountStatusByIdResponseSchema.parse(data)
-    return transformAccountStatusData(parsed.data)
+    const result = accountStatusByIdResponseSchema.safeParse(data)
+    if (!result.success) {
+        console.error("[getAccountStatusById] Zod validation errors:", JSON.stringify(result.error.issues, null, 2))
+        throw new Error(`Schema validation failed: ${result.error.issues.map((i) => `${i.path.join(".")} - ${i.message}`).join("; ")}`)
+    }
+    return transformAccountStatusData(result.data.data)
 }
 
 export const getApertureFile = async (payload: ApertureFileRequest): Promise<string> => {

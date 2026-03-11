@@ -25,18 +25,18 @@ const contactInformationSchema = z.object({
 })
 
 const employmentSchema = z.object({
-    employment_address1: z.string(),
-    employment_address2: z.string(),
-    employment_business_name: z.string(),
-    employment_business_type: z.string(),
-    employment_city: z.string(),
-    employment_country: z.string(),
-    employment_state: z.string(),
-    employment_status: z.string(),
-    employment_zipcode: z.string(),
-    financial_information1: z.string(),
-    financial_information2: z.string(),
-    financial_information3: z.string(),
+    employment_address1: z.string().nullable(),
+    employment_address2: z.string().nullable(),
+    employment_business_name: z.string().nullable(),
+    employment_business_type: z.string().nullable(),
+    employment_city: z.string().nullable(),
+    employment_country: z.string().nullable(),
+    employment_state: z.string().nullable(),
+    employment_status: z.string().nullable(),
+    employment_zipcode: z.string().nullable(),
+    financial_information1: z.string().nullable(),
+    financial_information2: z.string().nullable(),
+    financial_information3: z.string().nullable(),
 })
 
 const affiliationsSchema = z.object({
@@ -46,24 +46,24 @@ const affiliationsSchema = z.object({
 })
 
 const documentIdentitySchema = z.object({
-    document_id_expiration: z.string(),
-    document_id_number: z.string(),
-    primary_id: z.string(),
-    type_document_id: z.string(),
+    document_id_expiration: z.string().nullable().optional(),
+    document_id_number: z.string().nullable().optional(),
+    primary_id: z.string().nullable().optional(),
+    type_document_id: z.string().nullable().optional(),
 })
 
 const clientDataSchema = z.object({
     affiliations: affiliationsSchema,
     contact_information: contactInformationSchema,
-    document_identity: documentIdentitySchema,
+    document_identity: documentIdentitySchema.optional(),
     employment: employmentSchema,
     files_references: z.array(z.unknown()),
 })
 
 const verificationStageSchema = z.object({
-    date: z.string(),
-    ip_address: z.string(),
-    signature: z.string(),
+    date: z.string().nullable(),
+    ip_address: z.string().nullable(),
+    signature: z.string().nullable(),
     stage: z.number(),
 })
 
