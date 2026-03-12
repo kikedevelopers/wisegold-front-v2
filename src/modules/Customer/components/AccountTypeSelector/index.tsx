@@ -145,7 +145,7 @@ const StyledCard = styled(Card)({
     },
     "&:hover .card-arrow": {
         opacity: 1,
-        transform: "translateX(0)",
+        transform: "translateY(-50%) translateX(0)",
     },
     "&:hover .card-description": {
         color: "#78350f",

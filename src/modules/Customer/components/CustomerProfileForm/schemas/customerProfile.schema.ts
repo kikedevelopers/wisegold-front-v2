@@ -327,10 +327,10 @@ const extractMimeFromBase64 = (base64String: string): string => {
     return match ? match[1] : ""
 }
 
-const extractFileNameWithoutExtension = (fileName: string): string => {
-    const lastDotIndex = fileName.lastIndexOf(".")
-    return lastDotIndex !== -1 ? fileName.substring(0, lastDotIndex) : fileName
-}
+// const extractFileNameWithoutExtension = (fileName: string): string => {
+//     const lastDotIndex = fileName.lastIndexOf(".")
+//     return lastDotIndex !== -1 ? fileName.substring(0, lastDotIndex) : fileName
+// }
 
 const extractFileExtension = (fileName: string): string => {
     const lastDotIndex = fileName.lastIndexOf(".")
@@ -384,7 +384,7 @@ export const transformIdentityDocumentData = (data: IdentityDocumentSchemaType):
 
     if (pdfAttachment) {
         result.step_2 = {
-            file_name: extractFileNameWithoutExtension(pdfAttachment.name),
+            file_name: pdfAttachment.name,
             file_extension: extractFileExtension(pdfAttachment.name),
             mime_type: extractMimeFromBase64(pdfAttachment.source),
             type: "id",
@@ -397,7 +397,7 @@ export const transformIdentityDocumentData = (data: IdentityDocumentSchemaType):
 
         if (frontAttachment) {
             result.step_2 = {
-                file_name: extractFileNameWithoutExtension(frontAttachment.name),
+                file_name: frontAttachment.name,
                 file_extension: extractFileExtension(frontAttachment.name),
                 mime_type: extractMimeFromBase64(frontAttachment.source),
                 type: "id",
@@ -408,7 +408,7 @@ export const transformIdentityDocumentData = (data: IdentityDocumentSchemaType):
 
         if (backAttachment) {
             result.step_3 = {
-                file_name: extractFileNameWithoutExtension(backAttachment.name),
+                file_name: backAttachment.name,
                 file_extension: extractFileExtension(backAttachment.name),
                 mime_type: extractMimeFromBase64(backAttachment.source),
                 type: "id",
