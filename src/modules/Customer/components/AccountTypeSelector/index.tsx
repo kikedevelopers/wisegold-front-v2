@@ -118,10 +118,10 @@ const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
 const StyledCard = styled(Card)({
     flex: 1,
     minWidth: "320px",
-    maxWidth: "380px",
+    maxWidth: "400px",
     borderRadius: "24px",
     backgroundColor: "#ffffff",
-    border: "2px solid transparent",
+    border: "3px solid transparent",
     boxShadow: "0 4px 24px rgba(0, 0, 0, 0.06)",
     transition: "all 0.3s ease-in-out",
     overflow: "hidden",
@@ -130,7 +130,7 @@ const StyledCard = styled(Card)({
         transform: "translateY(-8px)",
         boxShadow: "0 12px 40px rgba(0, 0, 0, 0.15)",
         background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
-        border: "2px solid #1a1a1a",
+        border: "3px solid #1a1a1a",
     },
     "&:hover .card-icon": {
         color: "#92400e",
@@ -189,20 +189,20 @@ const CardTitle = styled(Typography)({
 
 const ArrowButton = styled(Box)({
     position: "absolute",
-    right: "20px",
+    right: "0px",
     top: "50%",
     transform: "translateY(-50%) translateX(20px)",
     width: "40px",
     height: "40px",
-    borderRadius: "50%",
-    backgroundColor: "#f59e0b",
+    borderRadius: "50% 0% 0% 50%",
+    background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    color: "#ffffff",
+    color: "#1a1a1a",
     opacity: 0,
     transition: "all 0.3s ease-in-out",
-    boxShadow: "0 4px 12px rgba(245, 158, 11, 0.4)",
+    borderLeft: "1px solid rgba(0,0,0,0.1)",
 })
 
 const DescriptionList = styled(Box)({
