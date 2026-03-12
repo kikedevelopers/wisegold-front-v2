@@ -95,12 +95,7 @@ const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
                         <IconComponent size={80} strokeWidth={1.5} />
                     </IconWrapper>
 
-                    <TitleRow>
-                        <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
-                        <ArrowButton className="card-arrow">
-                            <ArrowRight size={20} />
-                        </ArrowButton>
-                    </TitleRow>
+                    <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
 
                     <DescriptionList>
                         {accountType.lines_description.map((line, index) => (
@@ -110,6 +105,10 @@ const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
                             </DescriptionItem>
                         ))}
                     </DescriptionList>
+
+                    <ArrowButton className="card-arrow">
+                        <ArrowRight size={20} />
+                    </ArrowButton>
                 </StyledCardContent>
             </StyledCardActionArea>
         </StyledCard>
@@ -122,14 +121,16 @@ const StyledCard = styled(Card)({
     maxWidth: "380px",
     borderRadius: "24px",
     backgroundColor: "#ffffff",
-    border: "none",
+    border: "2px solid transparent",
     boxShadow: "0 4px 24px rgba(0, 0, 0, 0.06)",
     transition: "all 0.3s ease-in-out",
     overflow: "hidden",
+    position: "relative",
     "&:hover": {
         transform: "translateY(-8px)",
-        boxShadow: "0 12px 40px rgba(0, 0, 0, 0.12)",
-        background: "linear-gradient(135deg, #fefce8 0%, #fde68a 50%, #fcd34d 100%)",
+        boxShadow: "0 12px 40px rgba(0, 0, 0, 0.15)",
+        background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
+        border: "2px solid #1a1a1a",
     },
     "&:hover .card-icon": {
         color: "#92400e",
@@ -177,25 +178,22 @@ const IconWrapper = styled(Box)({
     transition: "color 0.3s ease-in-out",
 })
 
-const TitleRow = styled(Box)({
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "12px",
-    position: "relative",
-})
-
 const CardTitle = styled(Typography)({
     fontWeight: 600,
     fontSize: "1.125rem",
     color: "#1a1a1a",
     textAlign: "center",
     transition: "color 0.3s ease-in-out",
+    marginBottom: "8px",
 })
 
 const ArrowButton = styled(Box)({
-    width: "32px",
-    height: "32px",
+    position: "absolute",
+    right: "20px",
+    top: "50%",
+    transform: "translateY(-50%) translateX(20px)",
+    width: "40px",
+    height: "40px",
     borderRadius: "50%",
     backgroundColor: "#f59e0b",
     display: "flex",
@@ -203,8 +201,8 @@ const ArrowButton = styled(Box)({
     justifyContent: "center",
     color: "#ffffff",
     opacity: 0,
-    transform: "translateX(-10px)",
     transition: "all 0.3s ease-in-out",
+    boxShadow: "0 4px 12px rgba(245, 158, 11, 0.4)",
 })
 
 const DescriptionList = styled(Box)({
