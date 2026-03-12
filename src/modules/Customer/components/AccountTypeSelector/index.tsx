@@ -1,7 +1,8 @@
-import { useState } from "react"
-import { Box, Card, CardActionArea, CardContent, Container, Stack, Typography } from "@mui/material"
+import { Box, Card, CardActionArea, CardContent, Container, Stack, Typography, styled } from "@mui/material"
+import { ArrowRight } from "lucide-react"
 import { getAllAccountTypes, type AccountType, type AccountTypeValue } from "@/utils/account_types"
 import JointMembersModal from "./components/JointMembersModal"
+import { useAccountTypeSelector } from "./hooks/useAccountTypeSelector"
 
 interface AccountTypeSelectorProps {
     onSelect: (accountType: AccountTypeValue) => void
@@ -9,38 +10,17 @@ interface AccountTypeSelectorProps {
 
 const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
     const accountTypes = getAllAccountTypes()
-    const [showJointModal, setShowJointModal] = useState(false)
-
-    const handleAccountTypeClick = (accountType: AccountTypeValue) => {
-        if (accountType === "joint") {
-            setShowJointModal(true)
-        } else {
-            onSelect(accountType)
-        }
-    }
-
-    const handleJointModalConfirm = () => {
-        setShowJointModal(false)
-        onSelect("joint")
-    }
+    const { showJointModal, handleAccountTypeClick, handleJointModalConfirm, handleJointModalClose } =
+        useAccountTypeSelector(onSelect)
 
     return (
-        <Container maxWidth="lg" sx={{ py: 4 }}>
-            <Stack alignItems="center" mb={5} mt={2} >
-                <Typography variant="h5" fontWeight="bold" textAlign="center">
-                    Account Types
-                </Typography>
-                <Typography variant="body1" color="text.secondary" textAlign="center">
-                    Select the type of account you want to apply to
-                </Typography>
-            </Stack>
+        <StyledContainer maxWidth="lg">
+            <HeaderSection>
+                <Title variant="h5">Account Types</Title>
+                <Subtitle variant="body1">Select the type of account do you want to apply to</Subtitle>
+            </HeaderSection>
 
-            <Stack
-                direction={{ xs: "column", md: "row" }}
-                spacing={3}
-                justifyContent="center"
-                alignItems="stretch"
-            >
+            <CardsContainer>
                 {accountTypes.map((accountType) => (
                     <AccountTypeCard
                         key={accountType.value}
@@ -48,17 +28,57 @@ const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
                         onSelect={handleAccountTypeClick}
                     />
                 ))}
-            </Stack>
+            </CardsContainer>
 
             <JointMembersModal
                 open={showJointModal}
                 onConfirm={handleJointModalConfirm}
-                onClose={() => setShowJointModal(false)}
+                onClose={handleJointModalClose}
             />
-        </Container>
+        </StyledContainer>
     )
 }
 
+// Styled components
+const StyledContainer = styled(Container)(({ theme }) => ({
+    paddingTop: theme.spacing(6),
+    paddingBottom: theme.spacing(6),
+    minHeight: "100vh",
+}))
+
+const HeaderSection = styled(Stack)({
+    alignItems: "center",
+    marginBottom: "48px",
+    marginTop: "16px",
+    gap: "8px",
+})
+
+const Title = styled(Typography)({
+    fontWeight: 600,
+    fontSize: "1.5rem",
+    color: "#1a1a1a",
+    textAlign: "center",
+})
+
+const Subtitle = styled(Typography)({
+    color: "#6b7280",
+    fontSize: "0.875rem",
+    textAlign: "center",
+})
+
+const CardsContainer = styled(Stack)(({ theme }) => ({
+    flexDirection: "row",
+    gap: theme.spacing(4),
+    justifyContent: "center",
+    alignItems: "stretch",
+    flexWrap: "wrap",
+    [theme.breakpoints.down("md")]: {
+        flexDirection: "column",
+        alignItems: "center",
+    },
+}))
+
+// Account Type Card Component
 interface AccountTypeCardProps {
     accountType: AccountType
     onSelect: (accountType: AccountTypeValue) => void
@@ -68,59 +88,146 @@ const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
     const IconComponent = accountType.icon
 
     return (
-        <Card
-            sx={{
-                flex: 1,
-                borderRadius: 8,
-                transition: "all 0.2s ease-in-out",
-                "&:hover": {
-                    transform: "translateY(-4px)",
-                    boxShadow: 6,
-                },
-            }}
-            variant="outlined"
-        >
-            <CardActionArea
-                onClick={() => onSelect(accountType.value)}
-                sx={{ height: "100%", p: 2 }}
-            >
-                <CardContent sx={{ height: "100%" }}>
-                    <Stack spacing={3} alignItems="center" height="100%">
-                        <Stack>
-                            <Box
-                                sx={{
-                                    p: 1,
-                                    borderRadius: "50%",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                }}
-                            >
-                                <IconComponent size={60} />
-                            </Box>
+        <StyledCard variant="outlined">
+            <StyledCardActionArea onClick={() => onSelect(accountType.value)}>
+                <StyledCardContent>
+                    <IconWrapper className="card-icon">
+                        <IconComponent size={80} strokeWidth={1.5} />
+                    </IconWrapper>
 
-                            <Typography variant="h6" fontWeight="bold" textAlign="center">
-                                {accountType.long_name}
-                            </Typography>
-                        </Stack>
+                    <TitleRow>
+                        <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
+                        <ArrowButton className="card-arrow">
+                            <ArrowRight size={20} />
+                        </ArrowButton>
+                    </TitleRow>
 
-                        <Stack spacing={1} flex={1}>
-                            {accountType.lines_description.map((line, index) => (
-                                <Typography
-                                    key={index}
-                                    variant="body2"
-                                    color="text.secondary"
-                                    sx={{ lineHeight: 1.5 }}
-                                >
-                                    {line}
-                                </Typography>
-                            ))}
-                        </Stack>
-                    </Stack>
-                </CardContent>
-            </CardActionArea>
-        </Card>
+                    <DescriptionList>
+                        {accountType.lines_description.map((line, index) => (
+                            <DescriptionItem className="card-description" key={index} variant="body2">
+                                <Bullet className="card-bullet">•</Bullet>
+                                {line}
+                            </DescriptionItem>
+                        ))}
+                    </DescriptionList>
+                </StyledCardContent>
+            </StyledCardActionArea>
+        </StyledCard>
     )
 }
+
+const StyledCard = styled(Card)({
+    flex: 1,
+    minWidth: "320px",
+    maxWidth: "380px",
+    borderRadius: "24px",
+    backgroundColor: "#ffffff",
+    border: "none",
+    boxShadow: "0 4px 24px rgba(0, 0, 0, 0.06)",
+    transition: "all 0.3s ease-in-out",
+    overflow: "hidden",
+    "&:hover": {
+        transform: "translateY(-8px)",
+        boxShadow: "0 12px 40px rgba(0, 0, 0, 0.12)",
+        background: "linear-gradient(135deg, #fefce8 0%, #fde68a 50%, #fcd34d 100%)",
+    },
+    "&:hover .card-icon": {
+        color: "#92400e",
+    },
+    "&:hover .card-title": {
+        color: "#92400e",
+    },
+    "&:hover .card-arrow": {
+        opacity: 1,
+        transform: "translateX(0)",
+    },
+    "&:hover .card-description": {
+        color: "#78350f",
+    },
+    "&:hover .card-bullet": {
+        color: "#92400e",
+    },
+})
+
+const StyledCardActionArea = styled(CardActionArea)({
+    height: "100%",
+    padding: "32px 28px",
+    "& .MuiCardActionArea-focusHighlight": {
+        backgroundColor: "transparent",
+    },
+})
+
+const StyledCardContent = styled(CardContent)({
+    height: "100%",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    padding: 0,
+    gap: "20px",
+    "&:last-child": {
+        paddingBottom: 0,
+    },
+})
+
+const IconWrapper = styled(Box)({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    color: "#1a1a1a",
+    transition: "color 0.3s ease-in-out",
+})
+
+const TitleRow = styled(Box)({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "12px",
+    position: "relative",
+})
+
+const CardTitle = styled(Typography)({
+    fontWeight: 600,
+    fontSize: "1.125rem",
+    color: "#1a1a1a",
+    textAlign: "center",
+    transition: "color 0.3s ease-in-out",
+})
+
+const ArrowButton = styled(Box)({
+    width: "32px",
+    height: "32px",
+    borderRadius: "50%",
+    backgroundColor: "#f59e0b",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    color: "#ffffff",
+    opacity: 0,
+    transform: "translateX(-10px)",
+    transition: "all 0.3s ease-in-out",
+})
+
+const DescriptionList = styled(Box)({
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    width: "100%",
+})
+
+const DescriptionItem = styled(Typography)({
+    color: "#6b7280",
+    fontSize: "0.8125rem",
+    lineHeight: 1.6,
+    display: "flex",
+    gap: "8px",
+    textAlign: "left",
+    transition: "color 0.3s ease-in-out",
+})
+
+const Bullet = styled("span")({
+    color: "#6b7280",
+    flexShrink: 0,
+    transition: "color 0.3s ease-in-out",
+})
 
 export default AccountTypeSelector
