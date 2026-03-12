@@ -20,7 +20,6 @@ export const useRegisterIdentityDocument = () => {
 
     const mutation = useMutation({
         mutationFn: async (payload: RegisterIdentityDocumentPayload) => {
-            const stepOneResult = await addRequestIdentity(payload.step_1)
 
             const documentPromises: Promise<unknown>[] = []
 
@@ -31,6 +30,8 @@ export const useRegisterIdentityDocument = () => {
             if (payload.step_3) {
                 documentPromises.push(addDocumentIdentification(payload.step_3))
             }
+
+            const stepOneResult = await addRequestIdentity(payload.step_1)
 
             const documentResults = await Promise.all(documentPromises)
 
