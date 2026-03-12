@@ -128,9 +128,14 @@ const StyledCard = styled(Card)({
     position: "relative",
     "&:hover": {
         transform: "translateY(-8px)",
-        boxShadow: "0 12px 40px rgba(0, 0, 0, 0.15)",
         background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
         border: "3px solid #1a1a1a",
+        boxShadow: `
+            0 0 0 1px rgba(253, 230, 138, 0.3),
+            0 8px 32px rgba(253, 230, 138, 0.4),
+            0 16px 48px rgba(251, 191, 36, 0.3),
+            0 0 80px rgba(253, 230, 138, 0.2)
+        `,
     },
     "&:hover .card-icon": {
         color: "#92400e",
