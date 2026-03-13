@@ -97,7 +97,7 @@ const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
             <StyledCardActionArea onClick={() => onSelect(accountType.value)}>
                 <StyledCardContent>
                     <IconWrapper className="card-icon">
-                        <img src={SVG_ICONS[accountType.value]} alt={accountType.long_name} width={80} height={80} />
+                        <img src={SVG_ICONS[accountType.value]} alt={accountType.long_name} width={160} height={160} />
                     </IconWrapper>
 
                     <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
@@ -127,7 +127,7 @@ const StyledCard = styled(Card)({
     borderRadius: "28px",
     backgroundColor: "#ffffff",
     border: "3px solid transparent",
-    boxShadow: "0 4px 24px rgba(0, 0, 0, 0.06)",
+    boxShadow: "0 4px 24px rgba(0, 0, 0, 0.1)",
     transition: "all 0.3s ease-in-out",
     overflow: "hidden",
     position: "relative",
@@ -135,12 +135,12 @@ const StyledCard = styled(Card)({
         transform: "translateY(-8px)",
         background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
         border: "3px solid #1a1a1a",
-        boxShadow: `
-            0 0 0 1px rgba(253, 230, 138, 0.3),
-            0 8px 32px rgba(253, 230, 138, 0.4),
-            0 16px 48px rgba(251, 191, 36, 0.3),
-            0 0 80px rgba(253, 230, 138, 0.2)
-        `,
+        // boxShadow: `
+        //     0 0 0 1px rgba(253, 230, 138, 0.3),
+        //     0 8px 32px rgba(253, 230, 138, 0.4),
+        //     0 16px 48px rgba(251, 191, 36, 0.3),
+        //     0 0 80px rgba(253, 230, 138, 0.2)
+        // `,
     },
     "&:hover .card-arrow": {
         opacity: 1,
