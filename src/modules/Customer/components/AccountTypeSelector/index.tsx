@@ -3,6 +3,9 @@ import { ArrowRight } from "lucide-react"
 import { getAllAccountTypes, type AccountType, type AccountTypeValue } from "@/utils/account_types"
 import JointMembersModal from "./components/JointMembersModal"
 import { useAccountTypeSelector } from "./hooks/useAccountTypeSelector"
+import IndividualIcon from "./icons/IndividualIcon"
+import JointIcon from "./icons/JointIcon"
+import CorporateIcon from "./icons/CorporateIcon"
 
 interface AccountTypeSelectorProps {
     onSelect: (accountType: AccountTypeValue) => void
@@ -14,7 +17,7 @@ const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
         useAccountTypeSelector(onSelect)
 
     return (
-        <StyledContainer maxWidth="lg">
+        <StyledContainer maxWidth="xl">
             <HeaderSection>
                 <Title variant="h5">Account Types</Title>
                 <Subtitle variant="body1">Select the type of account do you want to apply to</Subtitle>
@@ -78,6 +81,13 @@ const CardsContainer = styled(Stack)(({ theme }) => ({
     },
 }))
 
+// SVG Icon mapping
+const SVG_ICONS: Record<AccountTypeValue, React.FC<React.SVGProps<SVGSVGElement>>> = {
+    individual: IndividualIcon,
+    joint: JointIcon,
+    corporate: CorporateIcon,
+}
+
 // Account Type Card Component
 interface AccountTypeCardProps {
     accountType: AccountType
@@ -85,14 +95,14 @@ interface AccountTypeCardProps {
 }
 
 const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
-    const IconComponent = accountType.icon
+    const IconComponent = SVG_ICONS[accountType.value]
 
     return (
         <StyledCard variant="outlined">
             <StyledCardActionArea onClick={() => onSelect(accountType.value)}>
                 <StyledCardContent>
                     <IconWrapper className="card-icon">
-                        <IconComponent size={80} strokeWidth={1.5} />
+                        <IconComponent width={80} height={80} viewBox="0 0 167 218" />
                     </IconWrapper>
 
                     <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
@@ -119,7 +129,7 @@ const StyledCard = styled(Card)({
     flex: 1,
     minWidth: "320px",
     maxWidth: "400px",
-    borderRadius: "24px",
+    borderRadius: "28px",
     backgroundColor: "#ffffff",
     border: "3px solid transparent",
     boxShadow: "0 4px 24px rgba(0, 0, 0, 0.06)",
@@ -137,21 +147,9 @@ const StyledCard = styled(Card)({
             0 0 80px rgba(253, 230, 138, 0.2)
         `,
     },
-    "&:hover .card-icon": {
-        color: "#92400e",
-    },
-    "&:hover .card-title": {
-        color: "#92400e",
-    },
     "&:hover .card-arrow": {
         opacity: 1,
         transform: "translateY(-50%) translateX(0)",
-    },
-    "&:hover .card-description": {
-        color: "#78350f",
-    },
-    "&:hover .card-bullet": {
-        color: "#92400e",
     },
 })
 
@@ -197,10 +195,10 @@ const ArrowButton = styled(Box)({
     right: "0px",
     top: "50%",
     transform: "translateY(-50%) translateX(20px)",
-    width: "40px",
-    height: "40px",
-    borderRadius: "50% 0% 0% 50%",
-    background: "linear-gradient(180deg, #fefce8 0%, #fde68a 40%, #fef3c7 100%)",
+    width: "52px",
+    height: "48px",
+    borderRadius: "24px 0% 0% 24px",
+    background: "linear-gradient(90deg, #fcd34d 0%, #fde68a 30%, #fefce8 50%, #fde68a 70%, #fcd34d 100%)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",

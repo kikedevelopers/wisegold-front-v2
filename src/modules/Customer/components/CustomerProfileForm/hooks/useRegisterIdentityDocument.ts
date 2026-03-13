@@ -31,9 +31,8 @@ export const useRegisterIdentityDocument = () => {
                 documentPromises.push(addDocumentIdentification(payload.step_3))
             }
 
-            const stepOneResult = await addRequestIdentity(payload.step_1)
-
             const documentResults = await Promise.all(documentPromises)
+            const stepOneResult = await addRequestIdentity(payload.step_1)
 
             return {
                 stepOne: stepOneResult,
