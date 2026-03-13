@@ -3,9 +3,13 @@ import { ArrowRight } from "lucide-react"
 import { getAllAccountTypes, type AccountType, type AccountTypeValue } from "@/utils/account_types"
 import JointMembersModal from "./components/JointMembersModal"
 import { useAccountTypeSelector } from "./hooks/useAccountTypeSelector"
-import IndividualIcon from "./icons/IndividualIcon"
-import JointIcon from "./icons/JointIcon"
-import CorporateIcon from "./icons/CorporateIcon"
+
+// SVG icons paths
+const SVG_ICONS: Record<AccountTypeValue, string> = {
+    individual: "/src/assets/individual.svg",
+    joint: "/src/assets/joint.svg",
+    corporate: "/src/assets/corporate.svg",
+}
 
 interface AccountTypeSelectorProps {
     onSelect: (accountType: AccountTypeValue) => void
@@ -81,13 +85,6 @@ const CardsContainer = styled(Stack)(({ theme }) => ({
     },
 }))
 
-// SVG Icon mapping
-const SVG_ICONS: Record<AccountTypeValue, React.FC<React.SVGProps<SVGSVGElement>>> = {
-    individual: IndividualIcon,
-    joint: JointIcon,
-    corporate: CorporateIcon,
-}
-
 // Account Type Card Component
 interface AccountTypeCardProps {
     accountType: AccountType
@@ -95,14 +92,12 @@ interface AccountTypeCardProps {
 }
 
 const AccountTypeCard = ({ accountType, onSelect }: AccountTypeCardProps) => {
-    const IconComponent = SVG_ICONS[accountType.value]
-
     return (
         <StyledCard variant="outlined">
             <StyledCardActionArea onClick={() => onSelect(accountType.value)}>
                 <StyledCardContent>
                     <IconWrapper className="card-icon">
-                        <IconComponent width={80} height={80} viewBox="0 0 167 218" />
+                        <img src={SVG_ICONS[accountType.value]} alt={accountType.long_name} width={80} height={80} />
                     </IconWrapper>
 
                     <CardTitle className="card-title" variant="h6">{accountType.long_name}</CardTitle>
