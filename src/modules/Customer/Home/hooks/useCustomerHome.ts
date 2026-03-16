@@ -1,33 +1,49 @@
-import { useGetAuthenticatedUser } from "@/hooks/useGetAuthenticatedUser"
-import { isCustomerUser } from "@/utils/typeGuards"
+import { useMemo } from "react"
 import { useCustomerAcknowledgementStore } from "../../components/CustomerAcknowledgement/hooks/useCustomerAcknowledgement.store"
-import type { AcknowledgementSignatureSchemaType } from "../../components/CustomerAcknowledgement/schemas/acknowledgement.schema"
+import { useAccountStatus } from "../../components/AccountTypeSelector/hooks/useAccountStatus"
 import type { AccountTypeValue } from "@/utils/account_types"
 
-export const useCustomerHome = () => {
-    const { data: user } = useGetAuthenticatedUser()
+export type CustomerHomeView = "loading" | "selector" | "pending_modal" | "dashboard" | "acknowledgement" | "account_application" | "additional_info" | "completed"
 
+export const useCustomerHome = () => {
     const {
         selected_account_type,
         current_step,
         setSelectedAccountType,
         setCurrentStep,
-        setAcknowledgementSignature,
     } = useCustomerAcknowledgementStore()
 
-    const hasAccounts = isCustomerUser(user) && user.accounts && user.accounts.length > 0
+    const { accountStatus, isLoading } = useAccountStatus()
+
+    const currentView = useMemo<CustomerHomeView>(() => {
+        if (isLoading) return "loading"
+
+        if (!accountStatus) return "selector"
+
+        const hasActiveAccounts = accountStatus.hasActiveAccounts
+        const hasPendingAccounts = accountStatus.hasPendingAccounts
+
+        if (hasActiveAccounts) {
+            return "dashboard"
+        }
+
+        if (hasPendingAccounts) {
+            return "pending_modal"
+        }
+
+        if (current_step === "acknowledgement") return "acknowledgement"
+        if (current_step === "account_application") return "account_application"
+        if (current_step === "additional_info") return "additional_info"
+        if (current_step === "completed") return "completed"
+
+        return "selector"
+    }, [isLoading, accountStatus, current_step])
 
     const handleAccountTypeSelect = (accountType: AccountTypeValue) => {
         setSelectedAccountType(accountType)
     }
 
-    const handleAcknowledgementSign = (data: AcknowledgementSignatureSchemaType) => {
-        setAcknowledgementSignature({
-            signature: data.signature,
-            ip_address: data.ip_address,
-            timestamp: new Date().toISOString(),
-        })
-
+    const handleAcknowledgementSuccess = () => {
         setCurrentStep("account_application")
     }
 
@@ -42,11 +58,12 @@ export const useCustomerHome = () => {
     }
 
     return {
-        hasAccounts,
+        currentView,
         currentStep: current_step,
         selectedAccountType: selected_account_type,
+        pendingAccounts: accountStatus?.pendingAccounts || [],
         handleAccountTypeSelect,
-        handleAcknowledgementSign,
+        handleAcknowledgementSuccess,
         handleAccountApplicationSign,
     }
 }

@@ -1,40 +1,58 @@
+import { CircularProgress, Container } from "@mui/material"
 import AccountTypeSelector from "../components/AccountTypeSelector"
 import CustomerAcknowledgement from "../components/CustomerAcknowledgement"
 import CustomerAccountApplication from "../components/CustomerAccountApplication"
+import PendingAccountBlockingModal from "./components/PendingAccountBlockingModal"
 import { useCustomerHome } from "./hooks/useCustomerHome"
 
 const Home = () => {
     const {
-        hasAccounts,
-        currentStep,
+        currentView,
         selectedAccountType,
+        pendingAccounts,
         handleAccountTypeSelect,
-        handleAcknowledgementSign,
+        handleAcknowledgementSuccess,
         // handleAccountApplicationSign will be used when signature is implemented
     } = useCustomerHome()
 
-    if (hasAccounts) {
+    if (currentView === "loading") {
+        return (
+            <Container maxWidth="md" sx={{ py: 4, textAlign: "center" }}>
+                <CircularProgress />
+            </Container>
+        )
+    }
+
+    if (currentView === "dashboard") {
         return (
             <>
-                Dashboard (User has accounts)
+                Dashboard (User has active accounts)
             </>
         )
     }
 
-    if (currentStep === "select_type") {
-        return <AccountTypeSelector onSelect={handleAccountTypeSelect} />
-    }
-
-    if (currentStep === "acknowledgement" && selectedAccountType) {
+    if (currentView === "pending_modal") {
         return (
-            <CustomerAcknowledgement
-                accountType={selectedAccountType}
-                onSign={handleAcknowledgementSign}
+            <PendingAccountBlockingModal
+                pendingAccount={pendingAccounts[0]}
             />
         )
     }
 
-    if (currentStep === "account_application" && selectedAccountType) {
+    if (currentView === "selector") {
+        return <AccountTypeSelector onSelect={handleAccountTypeSelect} />
+    }
+
+    if (currentView === "acknowledgement" && selectedAccountType) {
+        return (
+            <CustomerAcknowledgement
+                accountType={selectedAccountType}
+                onSuccess={handleAcknowledgementSuccess}
+            />
+        )
+    }
+
+    if (currentView === "account_application" && selectedAccountType) {
         return (
             <CustomerAccountApplication
                 accountType={selectedAccountType}
@@ -42,7 +60,7 @@ const Home = () => {
         )
     }
 
-    if (currentStep === "additional_info") {
+    if (currentView === "additional_info") {
         return (
             <>
                 Additional Info (Joint/Corporate accounts - Coming soon)
@@ -50,7 +68,7 @@ const Home = () => {
         )
     }
 
-    if (currentStep === "completed") {
+    if (currentView === "completed") {
         return (
             <>
                 Account creation completed!
