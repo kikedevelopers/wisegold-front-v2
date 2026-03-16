@@ -5,9 +5,10 @@ export const createAcknowledgementSignatureSchema = () => z.object({
         .string()
         .trim()
         .min(1, "You must sign to continue."),
-    ip_address: z
-        .ipv4({ error: "Invalid IP address." })
-        .trim()
+    ip_address: z.union([
+        z.string().trim().ipv4({ message: "Invalid IP address." }),
+        z.string().trim().ipv6({ message: "Invalid IP address." }),
+    ])
 })
 
 export type AcknowledgementSignatureSchemaType = z.infer<ReturnType<typeof createAcknowledgementSignatureSchema>>
