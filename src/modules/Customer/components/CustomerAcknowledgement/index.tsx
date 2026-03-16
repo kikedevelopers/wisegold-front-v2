@@ -16,7 +16,6 @@ import { ArrowRightIcon, DownloadIcon } from "lucide-react"
 import { PDFViewer } from "@react-pdf/renderer"
 import SignatureInput from "@component/SignatureInput"
 import { useCustomerAcknowledgementForm } from "./hooks/useCustomerAcknowledgementForm"
-import type { AcknowledgementSignatureSchemaType } from "./schemas/acknowledgement.schema"
 import type { AccountTypeValue } from "@/utils/account_types"
 import AcknowledgementPDF from "./components/AcknowledgementPDF"
 import { useAcknowledgementPDF } from "./components/AcknowledgementPDF/useAcknowledgementPDF"
@@ -25,7 +24,7 @@ import dayjs from "dayjs"
 
 interface CustomerAcknowledgementProps {
     accountType: AccountTypeValue
-    onSign: (data: AcknowledgementSignatureSchemaType) => void
+    onSuccess?: () => void
     sectionsOrder?: ("statements" | "agreements")[]
 }
 
@@ -33,7 +32,7 @@ const DEFAULT_SECTIONS_ORDER: ("statements" | "agreements")[] = ["statements", "
 
 const CustomerAcknowledgement = ({
     accountType,
-    onSign,
+    onSuccess,
     sectionsOrder = DEFAULT_SECTIONS_ORDER,
 }: CustomerAcknowledgementProps) => {
     const [showPdfPreview, setShowPdfPreview] = useState(false)
@@ -47,7 +46,7 @@ const CustomerAcknowledgement = ({
         agreements,
         clientData,
         accountTypeInfo,
-    } = useCustomerAcknowledgementForm({ accountType, onSign })
+    } = useCustomerAcknowledgementForm({ accountType, onSuccess })
 
     const { control, formState: { errors }, watch } = form
     const currentSignature = watch("signature")

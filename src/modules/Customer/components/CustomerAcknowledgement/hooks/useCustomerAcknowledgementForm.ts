@@ -8,22 +8,24 @@ import {
 } from "../schemas/acknowledgement.schema"
 import { getAccountTypeByValue, type AccountTypeValue } from "@/utils/account_types"
 import { useCustomerAcknowledgementStore } from "./useCustomerAcknowledgement.store"
-import dayjs from "dayjs"
+import { useRegisterAccount } from "./useRegisterAccount"
+import type { RegisterAccountPayload } from "@/api/types/customer"
 
 interface UseCustomerAcknowledgementFormProps {
     accountType: AccountTypeValue
-    onSign?: (data: AcknowledgementSignatureSchemaType) => void
+    onSuccess?: () => void
 }
 
 export const useCustomerAcknowledgementForm = ({
     accountType,
-    onSign,
+    onSuccess,
 }: UseCustomerAcknowledgementFormProps) => {
     const { data: statementsData, isLoading: isLoadingStatements } = useStatementsAgreements()
     const { data: clientData, isLoading: isLoadingClientData } = useClientData()
-    
-    const { setAcknowledgementSignature } = useCustomerAcknowledgementStore()
-    
+
+    const { joint_members_emails } = useCustomerAcknowledgementStore()
+    const { registerAccountAsync, isLoading: isSubmitting } = useRegisterAccount()
+
     const accountTypeInfo = getAccountTypeByValue(accountType)
 
     const schema = createAcknowledgementSignatureSchema()
@@ -36,17 +38,25 @@ export const useCustomerAcknowledgementForm = ({
         mode: "onSubmit",
     })
 
-    const handleFormSubmit = form.handleSubmit((data) => {
-        setAcknowledgementSignature({
-            signature: data.signature,
+    const handleFormSubmit = form.handleSubmit(async (data) => {
+        const payload: RegisterAccountPayload = {
+            type_user: "primary",
+            account_type: accountType,
+            email_invitations: joint_members_emails,
+            corporative_information: {},
             ip_address: data.ip_address,
-            timestamp: dayjs().toISOString(),
-        })
-        
-        onSign?.(data)
+            signature: data.signature,
+        }
+
+        try {
+            await registerAccountAsync(payload)
+            onSuccess?.()
+        } catch (error) {
+            console.error("Error registering account:", error)
+        }
     })
 
-    const isLoading = isLoadingStatements || isLoadingClientData
+    const isLoading = isLoadingStatements || isLoadingClientData || isSubmitting
 
     const statements = statementsData?.data?.statesments ?? []
     const agreements = statementsData?.data?.agreements ?? []

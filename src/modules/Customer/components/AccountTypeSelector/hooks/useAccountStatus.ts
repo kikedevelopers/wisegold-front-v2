@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
-import { getGeneralStatus } from "@/api/services/account"
-import { 
-    accountStatusResponseSchema, 
+import { getGeneralStatus } from "@/api/services/customer"
+import {
+    accountStatusResponseSchema,
     transformAccountStatusData,
-    type AccountStatusTransformed 
-} from "@/api/services/account/schemas/accountStatusSchema"
+    type AccountStatusTransformed
+} from "@/api/services/customer/schemas/accountStatusSchema"
 
 export const useAccountStatus = () => {
     const query = useQuery({
