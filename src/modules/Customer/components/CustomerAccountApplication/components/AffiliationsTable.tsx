@@ -23,7 +23,7 @@ const AffiliationsTable = ({ clientData }: AffiliationsTableProps) => {
         ),
     }))
 
-    return <InfoTable title="Personal Affiliations" rows={rows} hideBorders />
+    return <InfoTable title="Personal Affiliations" rows={rows} />
 }
 
 export default AffiliationsTable

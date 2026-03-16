@@ -8,10 +8,9 @@ interface InfoTableRow {
 interface InfoTableProps {
     title?: string
     rows: InfoTableRow[]
-    hideBorders?: boolean
 }
 
-const InfoTable = ({ title, rows, hideBorders = false }: InfoTableProps) => {
+const InfoTable = ({ title, rows }: InfoTableProps) => {
     return (
         <Box>
             {title && (
@@ -22,25 +21,17 @@ const InfoTable = ({ title, rows, hideBorders = false }: InfoTableProps) => {
             <Table
                 size="small"
                 sx={{
-                    borderRadius: 4,
+                    borderRadius: 2,
                     overflow: "hidden",
+                    backgroundColor: "#F5F5F8",
                     "& .MuiTableCell-root": {
-                        border: hideBorders ? "none" : 1,
-                        borderColor: hideBorders ? "transparent" : "divider",
-                        py: 1,
-                        px: 1.5,
+                        border: "none",
+                        borderBottom: "1px solid #E5E7EB",
+                        py: 1.25,
+                        px: 2,
                     },
-                    "& .MuiTableRow-root:first-of-type .MuiTableCell-root:first-of-type": {
-                        borderTopLeftRadius: 16,
-                    },
-                    "& .MuiTableRow-root:first-of-type .MuiTableCell-root:last-of-type": {
-                        borderTopRightRadius: 16,
-                    },
-                    "& .MuiTableRow-root:last-of-type .MuiTableCell-root:first-of-type": {
-                        borderBottomLeftRadius: 16,
-                    },
-                    "& .MuiTableRow-root:last-of-type .MuiTableCell-root:last-of-type": {
-                        borderBottomRightRadius: 16,
+                    "& .MuiTableRow-root:last-of-type .MuiTableCell-root": {
+                        borderBottom: "none",
                     },
                 }}
             >
@@ -49,15 +40,23 @@ const InfoTable = ({ title, rows, hideBorders = false }: InfoTableProps) => {
                         <TableRow key={index}>
                             <TableCell
                                 sx={{
-                                    fontWeight: "bold",
-                                    width: "40%",
-                                    fontSize: "0.8rem",
+                                    width: "50%",
+                                    fontSize: "0.875rem",
                                     textAlign: "left",
+                                    color: "#6B7280",
                                 }}
                             >
                                 {row.label}
                             </TableCell>
-                            <TableCell sx={{ fontSize: "0.8rem", textAlign: "right" }}>
+                            <TableCell
+                                sx={{
+                                    width: "50%",
+                                    fontSize: "0.875rem",
+                                    textAlign: "right",
+                                    color: "#1F2937",
+                                    fontWeight: 500,
+                                }}
+                            >
                                 {row.value}
                             </TableCell>
                         </TableRow>
