@@ -36,7 +36,8 @@ const styles = StyleSheet.create({
         color: "#1a1a1a",
     },
     section: {
-        marginBottom: 16,
+        marginBottom: 20,
+        marginTop: 8,
     },
     listItem: {
         marginBottom: 4,
@@ -78,10 +79,10 @@ const styles = StyleSheet.create({
         lineHeight: 1.3,
     },
     table: {
-        width: "90%",
+        width: "75%",
         marginHorizontal: "auto",
-        marginBottom: 16,
-        marginTop: 4,
+        marginBottom: 20,
+        marginTop: 8,
         borderRadius: 6,
         overflow: "hidden",
         backgroundColor: "#F5F5F8",
@@ -111,9 +112,14 @@ const styles = StyleSheet.create({
         fontSize: 9,
         fontWeight: 500,
     },
+    agreementSection: {
+        marginBottom: 20,
+        marginTop: 16,
+    },
     agreementIntro: {
         textAlign: "center",
-        marginBottom: 12,
+        marginTop: 16,
+        marginBottom: 16,
         color: "#374151",
         fontSize: 10,
         lineHeight: 1.3,
@@ -180,7 +186,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                     ))}
                 </View>
 
-                <View style={styles.table}>
+                <View wrap={false} style={styles.table}>
                     <View style={styles.tableRow}>
                         <Text style={styles.tableCellLabel}>Full Name</Text>
                         <Text style={styles.tableCellValue}>
@@ -231,7 +237,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                     </View>
                 </View>
 
-                <View style={styles.section}>
+                <View style={styles.section} wrap={false}>
                     <Text style={styles.sectionTitle}>
                         By submitting this document electronically, you are:
                     </Text>
