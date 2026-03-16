@@ -174,66 +174,68 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                     ))}
                 </View>
 
-                <View style={styles.accountOwnerSection}>
-                    <Text style={styles.accountOwnerTitle}>Account Owner</Text>
-                    <Text style={styles.accountTypeName}>
-                        {data.accountTypeLongName}
-                    </Text>
-                    {data.accountTypeDescription.map((line, index) => (
-                        <Text key={index} style={styles.accountDescription}>
-                            {line}
+                <View wrap={false}>
+                    <View style={styles.accountOwnerSection}>
+                        <Text style={styles.accountOwnerTitle}>Account Owner</Text>
+                        <Text style={styles.accountTypeName}>
+                            {data.accountTypeLongName}
                         </Text>
-                    ))}
-                </View>
+                        {data.accountTypeDescription.map((line, index) => (
+                            <Text key={index} style={styles.accountDescription}>
+                                {line}
+                            </Text>
+                        ))}
+                    </View>
 
-                <View wrap={false} style={styles.table}>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>Full Name</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.full_name}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>Email</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.email}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>Phone Number</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.phone_number}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>Country Resident</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.country_resident}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>State / Province</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.state_province}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>City</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.city}
-                        </Text>
-                    </View>
-                    <View style={styles.tableRow}>
-                        <Text style={styles.tableCellLabel}>Address</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.address}
-                        </Text>
-                    </View>
-                    <View style={[styles.tableRow, styles.tableRowLast]}>
-                        <Text style={styles.tableCellLabel}>Zip Code</Text>
-                        <Text style={styles.tableCellValue}>
-                            {data.clientInfo.zip_code}
-                        </Text>
+                    <View style={styles.table}>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>Full Name</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.full_name}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>Email</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.email}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>Phone Number</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.phone_number}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>Country Resident</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.country_resident}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>State / Province</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.state_province}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>City</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.city}
+                            </Text>
+                        </View>
+                        <View style={styles.tableRow}>
+                            <Text style={styles.tableCellLabel}>Address</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.address}
+                            </Text>
+                        </View>
+                        <View style={[styles.tableRow, styles.tableRowLast]}>
+                            <Text style={styles.tableCellLabel}>Zip Code</Text>
+                            <Text style={styles.tableCellValue}>
+                                {data.clientInfo.zip_code}
+                            </Text>
+                        </View>
                     </View>
                 </View>
 
