@@ -23,7 +23,6 @@ const InfoTable = ({ title, rows }: InfoTableProps) => {
                 sx={{
                     borderRadius: 2,
                     overflow: "hidden",
-                    backgroundColor: "#F5F5F8",
                     "& .MuiTableCell-root": {
                         border: "none",
                         borderBottom: "1px solid #E5E7EB",
