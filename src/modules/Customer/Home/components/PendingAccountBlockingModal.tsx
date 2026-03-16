@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import {
     Box,
     Button,
@@ -10,6 +10,7 @@ import {
     TableBody,
     TableCell,
     TableRow,
+    Tooltip,
     Typography,
 } from "@mui/material"
 import { AlertCircle, LogOut } from "lucide-react"
@@ -18,23 +19,51 @@ import type { TransformedAccountItem } from "@/api/services/customer/schemas/acc
 
 interface PendingAccountBlockingModalProps {
     pendingAccount: TransformedAccountItem
+    onContinue: () => void
 }
 
-const PendingAccountBlockingModal = ({ pendingAccount }: PendingAccountBlockingModalProps) => {
+const PendingAccountBlockingModal = ({ pendingAccount, onContinue }: PendingAccountBlockingModalProps) => {
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
 
-    const getStatusMessage = () => {
-        if (pendingAccount.stages.length === 0) {
-            return "Pending acknowledgement signature"
+    const processStatus = useMemo(() => {
+        const stages = pendingAccount.stages
+
+        if (stages.length === 0) {
+            return {
+                message: "Pending acknowledgement signature",
+                canContinue: true,
+                continueLabel: "Continue Process",
+                tooltipMessage: "",
+            }
         }
-        if (pendingAccount.stages.length === 1 && pendingAccount.stages.includes(1)) {
-            return "Pending customer account application"
+
+        if (stages.length === 1 && stages.includes(1)) {
+            return {
+                message: "Pending customer account application",
+                canContinue: true,
+                continueLabel: "Continue Process",
+                tooltipMessage: "",
+            }
         }
-        if (pendingAccount.stages.length === 2 && pendingAccount.stages.includes(1) && pendingAccount.stages.includes(2)) {
-            return "Awaiting admin approval"
+
+        if (stages.length === 2 && stages.includes(1) && stages.includes(2)) {
+            return {
+                message: "Awaiting admin approval",
+                canContinue: false,
+                continueLabel: "Continue Process",
+                tooltipMessage: "Your application is complete and awaiting admin approval. Please wait for confirmation.",
+            }
         }
-        return "In progress"
-    }
+
+        return {
+            message: "In progress",
+            canContinue: false,
+            continueLabel: "Continue Process",
+            tooltipMessage: "Please wait while your application is being processed.",
+        }
+    }, [pendingAccount.stages])
+
+    const getStatusMessage = () => processStatus.message
 
     const handleAttemptClose = () => {
         setShowLogoutConfirm(true)
@@ -243,6 +272,30 @@ const PendingAccountBlockingModal = ({ pendingAccount }: PendingAccountBlockingM
                 >
                     Close Session
                 </Button>
+                <Tooltip title={processStatus.tooltipMessage} arrow>
+                    <span>
+                        <Button
+                            onClick={onContinue}
+                            variant="contained"
+                            disabled={!processStatus.canContinue}
+                            sx={{
+                                borderRadius: 2,
+                                textTransform: "none",
+                                px: 3,
+                                backgroundColor: "#1a1a1a",
+                                "&:hover": {
+                                    backgroundColor: "#2a2a2a",
+                                },
+                                "&.Mui-disabled": {
+                                    backgroundColor: "#E5E7EB",
+                                    color: "#9CA3AF",
+                                },
+                            }}
+                        >
+                            {processStatus.continueLabel}
+                        </Button>
+                    </span>
+                </Tooltip>
             </DialogActions>
         </Dialog>
     )

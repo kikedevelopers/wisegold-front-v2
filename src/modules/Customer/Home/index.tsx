@@ -12,6 +12,7 @@ const Home = () => {
         pendingAccounts,
         handleAccountTypeSelect,
         handleAcknowledgementSuccess,
+        handleContinuePendingProcess,
         // handleAccountApplicationSign will be used when signature is implemented
     } = useCustomerHome()
 
@@ -35,6 +36,7 @@ const Home = () => {
         return (
             <PendingAccountBlockingModal
                 pendingAccount={pendingAccounts[0]}
+                onContinue={handleContinuePendingProcess}
             />
         )
     }

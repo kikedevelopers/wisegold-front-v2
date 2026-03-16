@@ -57,6 +57,23 @@ export const useCustomerHome = () => {
         }
     }
 
+    const handleContinuePendingProcess = () => {
+        if (!accountStatus?.hasPendingAccounts || accountStatus.pendingAccounts.length === 0) {
+            return
+        }
+
+        const pendingAccount = accountStatus.pendingAccounts[0]
+        const stages = pendingAccount.stages
+
+        setSelectedAccountType(pendingAccount.type as AccountTypeValue)
+
+        if (stages.length === 0) {
+            setCurrentStep("acknowledgement")
+        } else if (stages.length === 1 && stages.includes(1)) {
+            setCurrentStep("account_application")
+        }
+    }
+
     return {
         currentView,
         currentStep: current_step,
@@ -65,5 +82,6 @@ export const useCustomerHome = () => {
         handleAccountTypeSelect,
         handleAcknowledgementSuccess,
         handleAccountApplicationSign,
+        handleContinuePendingProcess,
     }
 }
