@@ -10,117 +10,132 @@ import type { AcknowledgementPDFData } from "./types"
 
 const styles = StyleSheet.create({
     page: {
-        padding: 40,
-        fontSize: 10,
+        padding: 48,
+        fontSize: 11,
         fontFamily: "Helvetica",
+        lineHeight: 1.4,
     },
     header: {
-        marginBottom: 20,
+        marginBottom: 24,
+        alignItems: "flex-start",
     },
     logo: {
-        width: 120,
-        marginBottom: 8,
+        width: 160,
+        marginBottom: 12,
     },
     title: {
-        fontSize: 12,
+        fontSize: 16,
         fontWeight: "bold",
+        color: "#1a1a1a",
         marginBottom: 4,
     },
     sectionTitle: {
-        fontSize: 11,
+        fontSize: 14,
         fontWeight: "bold",
-        marginBottom: 10,
+        marginBottom: 12,
+        color: "#1a1a1a",
     },
     section: {
-        marginBottom: 20,
+        marginBottom: 24,
     },
     listItem: {
-        marginBottom: 6,
-        lineHeight: 1.5,
-        paddingLeft: 15,
+        marginBottom: 8,
+        lineHeight: 1.6,
+        paddingLeft: 20,
+        flexDirection: "row",
     },
     listNumber: {
-        position: "absolute",
-        left: 0,
+        width: 20,
+        flexShrink: 0,
+    },
+    listText: {
+        flex: 1,
     },
     accountOwnerSection: {
         alignItems: "center",
-        marginBottom: 20,
+        marginBottom: 24,
+        marginTop: 8,
     },
     accountOwnerTitle: {
-        fontSize: 11,
+        fontSize: 14,
         fontWeight: "bold",
-        marginBottom: 4,
+        marginBottom: 6,
+        color: "#1a1a1a",
+        textAlign: "center",
     },
     accountTypeName: {
-        fontSize: 10,
-        marginBottom: 8,
+        fontSize: 11,
+        marginBottom: 10,
+        color: "#1a1a1a",
+        textAlign: "center",
     },
     accountDescription: {
-        fontSize: 9,
-        color: "#666",
+        fontSize: 10,
+        color: "#6B7280",
         textAlign: "center",
         marginBottom: 4,
-        maxWidth: 400,
+        maxWidth: 450,
+        lineHeight: 1.5,
     },
     table: {
-        width: "70%",
+        width: "85%",
         marginHorizontal: "auto",
-        marginBottom: 20,
+        marginBottom: 28,
+        marginTop: 8,
+        borderRadius: 8,
+        overflow: "hidden",
+        backgroundColor: "#F5F5F8",
     },
     tableRow: {
         flexDirection: "row",
         borderBottomWidth: 1,
-        borderBottomColor: "#ddd",
+        borderBottomColor: "#E5E7EB",
         borderBottomStyle: "solid",
     },
-    tableRowFirst: {
-        borderTopWidth: 1,
-        borderTopColor: "#ddd",
-        borderTopStyle: "solid",
+    tableRowLast: {
+        borderBottomWidth: 0,
     },
     tableCellLabel: {
-        width: "35%",
-        padding: 8,
-        fontWeight: "bold",
-        borderLeftWidth: 1,
-        borderLeftColor: "#ddd",
-        borderLeftStyle: "solid",
-        backgroundColor: "#f9f9f9",
+        width: "42%",
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+        color: "#6B7280",
+        fontSize: 10,
     },
     tableCellValue: {
-        width: "65%",
-        padding: 8,
-        borderLeftWidth: 1,
-        borderLeftColor: "#ddd",
-        borderLeftStyle: "solid",
-        borderRightWidth: 1,
-        borderRightColor: "#ddd",
-        borderRightStyle: "solid",
+        width: "58%",
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+        textAlign: "right",
+        color: "#1F2937",
+        fontSize: 10,
+        fontWeight: 500,
     },
     agreementIntro: {
         textAlign: "center",
-        marginBottom: 20,
-        color: "#333",
+        marginBottom: 24,
+        color: "#374151",
+        fontSize: 11,
+        lineHeight: 1.5,
     },
     signatureSection: {
         alignItems: "center",
-        marginTop: 30,
+        marginTop: 32,
     },
     signatureLine: {
-        width: 250,
+        width: 280,
         borderBottomWidth: 1,
-        borderBottomColor: "#1976d2",
+        borderBottomColor: "#9CA3AF",
         borderBottomStyle: "solid",
         marginBottom: 8,
-        paddingBottom: 4,
+        paddingBottom: 6,
         textAlign: "center",
-        fontStyle: "italic",
-        fontSize: 12,
+        fontSize: 13,
+        color: "#1F2937",
     },
     signatureInfo: {
-        fontSize: 8,
-        color: "#666",
+        fontSize: 9,
+        color: "#6B7280",
         textAlign: "center",
         marginBottom: 2,
     },
@@ -148,7 +163,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                     {data.statements.map((statement, index) => (
                         <View key={index} style={styles.listItem}>
                             <Text style={styles.listNumber}>{index + 1}.</Text>
-                            <Text>{statement}</Text>
+                            <Text style={styles.listText}>{statement}</Text>
                         </View>
                     ))}
                 </View>
@@ -166,7 +181,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                 </View>
 
                 <View style={styles.table}>
-                    <View style={[styles.tableRow, styles.tableRowFirst]}>
+                    <View style={styles.tableRow}>
                         <Text style={styles.tableCellLabel}>Full Name</Text>
                         <Text style={styles.tableCellValue}>
                             {data.clientInfo.full_name}
@@ -208,7 +223,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                             {data.clientInfo.address}
                         </Text>
                     </View>
-                    <View style={styles.tableRow}>
+                    <View style={[styles.tableRow, styles.tableRowLast]}>
                         <Text style={styles.tableCellLabel}>Zip Code</Text>
                         <Text style={styles.tableCellValue}>
                             {data.clientInfo.zip_code}
@@ -223,7 +238,7 @@ const AcknowledgementPDF = ({ data }: AcknowledgementPDFProps) => {
                     {data.agreements.map((agreement, index) => (
                         <View key={index} style={styles.listItem}>
                             <Text style={styles.listNumber}>{index + 1}.</Text>
-                            <Text>{agreement}</Text>
+                            <Text style={styles.listText}>{agreement}</Text>
                         </View>
                     ))}
                 </View>
