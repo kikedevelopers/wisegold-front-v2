@@ -8,6 +8,7 @@ import {
     Table,
     TableBody,
     TableCell,
+    TableContainer,
     TableRow,
     Typography,
 } from "@mui/material"
@@ -187,56 +188,57 @@ const CustomerAcknowledgement = ({
                         </Stack>
                     </Stack>
 
-                    <Stack alignItems="center">
-                        <Table
+                    <Stack alignItems="center" width="100%">
+                        <TableContainer
+                            component={Box}
                             sx={{
                                 maxWidth: 600,
-                                borderRadius: 8,
-                                "& .MuiTableCell-root": {
-                                    border: 1,
-                                    borderColor: "divider",
-                                    py: 1.5,
-                                    px: 2,
-                                },
+                                width: "100%",
+                                borderRadius: 2,
+                                overflow: "hidden",
+                                backgroundColor: "#F0F1F5",
+                                border: "1px solid #D1D5DB",
                             }}
                         >
-                            <TableBody>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold", width: "30%" }}>
-                                        Full Name
-                                    </TableCell>
-                                    <TableCell>{clientData?.full_name}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>Email</TableCell>
-                                    <TableCell>{clientData?.email}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>Phone Number</TableCell>
-                                    <TableCell>{clientData?.phone_number}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>Country Resident</TableCell>
-                                    <TableCell>{clientData?.country_resident}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>State / Province</TableCell>
-                                    <TableCell>{clientData?.state_province}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>City</TableCell>
-                                    <TableCell>{clientData?.city}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>Address</TableCell>
-                                    <TableCell>{clientData?.address}</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell sx={{ fontWeight: "bold" }}>Zip Code</TableCell>
-                                    <TableCell>{clientData?.zip_code}</TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
+                            <Table size="small">
+                                <TableBody>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", width: "42%", border: "none" }}>
+                                            Full Name
+                                        </TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.full_name}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>Email</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.email}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>Phone Number</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.phone_number}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>Country Resident</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.country_resident}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>State / Province</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.state_province}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>City</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.city}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { borderBottom: "1px solid #D1D5DB", py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>Address</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.address}</TableCell>
+                                    </TableRow>
+                                    <TableRow sx={{ "& .MuiTableCell-root": { py: 1.5, px: 3 } }}>
+                                        <TableCell sx={{ color: "#6B7280", border: "none" }}>Zip Code</TableCell>
+                                        <TableCell sx={{ textAlign: "right", color: "#1F2937", border: "none", fontWeight: 500 }}>{clientData?.zip_code}</TableCell>
+                                    </TableRow>
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
                     </Stack>
 
 
