@@ -62,15 +62,15 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
     }, [pendingAccount])
 
     const getStageStatus = (stageNumber: number) => {
-        if (!pendingAccount) return { label: "PENDING", color: "#F59E0B" }
+        if (!pendingAccount) return { label: "PENDING", color: "#F5A623" }
 
         const hasStage = pendingAccount.stages.includes(stageNumber)
 
         if (hasStage) {
-            return { label: "COMPLETED", color: "#10B981" }
+            return { label: "COMPLETED", color: "#00C4B4" }
         }
 
-        return { label: "PENDING", color: "#F59E0B" }
+        return { label: "PENDING", color: "#F5A623" }
     }
 
     if (!pendingAccount) return null
@@ -79,12 +79,15 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
         <Dialog
             open={open}
             onClose={onClose}
-            maxWidth="md"
+            maxWidth="lg"
             fullWidth
             PaperProps={{
                 sx: {
-                    borderRadius: 2,
+                    borderRadius: 3,
                     overflow: "hidden",
+                    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.15)",
+                    width: "100%",
+                    margin: { xs: 2, sm: 4 },
                 },
             }}
         >
@@ -93,32 +96,33 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                     display: "flex",
                     alignItems: "flex-start",
                     justifyContent: "space-between",
-                    px: 3,
+                    px: 4,
                     pt: 3,
-                    pb: 1,
-                    borderBottom: "1px solid #E5E7EB",
+                    pb: 2,
+                    borderBottom: "1px solid #F0F0F0",
                 }}
             >
                 <Box>
                     <Typography
                         sx={{
-                            fontSize: "1.125rem",
-                            fontWeight: 600,
-                            color: "#1F2937",
-                            mb: 0.5,
+                            fontSize: "1.25rem",
+                            fontWeight: 700,
+                            color: "#1A1A1A",
+                            mb: 1,
+                            letterSpacing: "-0.01em",
                         }}
                     >
                         Status Account
                     </Typography>
                     <Typography
                         sx={{
-                            fontSize: "0.75rem",
+                            fontSize: "0.8125rem",
                             color: "#6B7280",
-                            lineHeight: 1.4,
+                            lineHeight: 1.5,
+                            maxWidth: "450px",
                         }}
                     >
                         Here you will find the accounts you have created and their status.
-                        <br />
                         To create new accounts, you must have completed the previous account
                     </Typography>
                 </Box>
@@ -127,35 +131,57 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                     sx={{
                         color: "#9CA3AF",
                         p: 0.5,
+                        mt: -0.5,
+                        mr: -0.5,
                         "&:hover": {
                             color: "#6B7280",
+                            backgroundColor: "transparent",
                         },
                     }}
                 >
-                    <X size={20} />
+                    <X size={20} strokeWidth={1.5} />
                 </IconButton>
             </DialogTitle>
 
-            <DialogContent sx={{ px: 3, py: 2 }}>
+            <DialogContent sx={{ px: 4, py: 3 }}>
                 <Table
                     size="small"
                     sx={{
                         width: "100%",
+                        borderCollapse: "separate",
+                        borderSpacing: "0 4px",
                         "& .MuiTableCell-root": {
                             border: "none",
-                            py: 1.5,
+                            py: 2,
                             px: 2,
                         },
                         "& .MuiTableHead-root .MuiTableCell-root": {
-                            fontSize: "0.625rem",
+                            fontSize: "0.6875rem",
                             fontWeight: 500,
                             color: "#9CA3AF",
                             textTransform: "none",
-                            letterSpacing: "0.025em",
+                            letterSpacing: "0.02em",
+                            pb: 1,
+                        },
+                        "& .MuiTableBody-root .MuiTableRow-root": {
+                            backgroundColor: "#FAFAFA",
                         },
                         "& .MuiTableBody-root .MuiTableCell-root": {
-                            fontSize: "0.8125rem",
-                            color: "#1F2937",
+                            fontSize: "0.875rem",
+                            color: "#374151",
+                            fontWeight: 500,
+                            borderTop: "1px solid #F3F4F6",
+                            borderBottom: "1px solid #F3F4F6",
+                            "&:first-of-type": {
+                                borderLeft: "1px solid #F3F4F6",
+                                borderTopLeftRadius: "8px",
+                                borderBottomLeftRadius: "8px",
+                            },
+                            "&:last-of-type": {
+                                borderRight: "1px solid #F3F4F6",
+                                borderTopRightRadius: "8px",
+                                borderBottomRightRadius: "8px",
+                            },
                         },
                     }}
                 >
@@ -167,7 +193,7 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                             <TableCell align="center">Acknowledgement</TableCell>
                             <TableCell align="center">Customer Account Application</TableCell>
                             <TableCell align="center">Account Approval</TableCell>
-                            <TableCell align="center"></TableCell>
+                            <TableCell align="center" sx={{ width: "60px" }}></TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -178,9 +204,10 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                             <TableCell align="center">
                                 <Typography
                                     sx={{
-                                        fontSize: "0.75rem",
+                                        fontSize: "0.8125rem",
                                         fontWeight: 600,
                                         color: getStageStatus(1).color,
+                                        letterSpacing: "0.02em",
                                     }}
                                 >
                                     {getStageStatus(1).label}
@@ -189,9 +216,10 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                             <TableCell align="center">
                                 <Typography
                                     sx={{
-                                        fontSize: "0.75rem",
+                                        fontSize: "0.8125rem",
                                         fontWeight: 600,
                                         color: getStageStatus(2).color,
+                                        letterSpacing: "0.02em",
                                     }}
                                 >
                                     {getStageStatus(2).label}
@@ -200,9 +228,10 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                             <TableCell align="center">
                                 <Typography
                                     sx={{
-                                        fontSize: "0.75rem",
+                                        fontSize: "0.8125rem",
                                         fontWeight: 600,
                                         color: getStageStatus(3).color,
+                                        letterSpacing: "0.02em",
                                     }}
                                 >
                                     {getStageStatus(3).label}
@@ -212,22 +241,25 @@ const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: Pend
                                 <Tooltip
                                     title={processStatus.tooltipMessage || "Continue Process"}
                                     arrow
+                                    placement="top"
                                 >
                                     <span>
                                         <IconButton
                                             onClick={onContinue}
                                             disabled={!processStatus.canContinue}
                                             sx={{
-                                                color: processStatus.canContinue ? "#1a1a1a" : "#9CA3AF",
+                                                color: processStatus.canContinue ? "#1a1a1a" : "#D1D5DB",
                                                 p: 0.5,
+                                                transition: "all 0.2s ease",
                                                 "&:hover": {
                                                     backgroundColor: processStatus.canContinue
-                                                        ? "rgba(26, 26, 26, 0.04)"
+                                                        ? "rgba(0, 0, 0, 0.04)"
                                                         : "transparent",
+                                                    transform: processStatus.canContinue ? "translateX(2px)" : "none",
                                                 },
                                             }}
                                         >
-                                            <ArrowRight size={20} />
+                                            <ArrowRight size={22} strokeWidth={2} />
                                         </IconButton>
                                     </span>
                                 </Tooltip>
