@@ -5,6 +5,10 @@ const phoneSchema = z.object({
     phone: z.string(),
 })
 
+const locationSchema = z.object({
+    name: z.string(),
+})
+
 const addressSchema = z.object({
     address1: z.string(),
     address2: z.string(),
@@ -42,10 +46,10 @@ const affiliationsSchema = z.object({
 const contactInformationSchema = z.object({
     address1: z.string(),
     address2: z.string(),
-    city: z.string(),
+    city: z.union([z.string(), locationSchema]),
     country: z.string().nullable(),
-    country_citizenship: z.string(),
-    country_residency: z.string(),
+    country_citizenship: z.union([z.string(), locationSchema]),
+    country_residency: z.union([z.string(), locationSchema]),
     date_birth: z.string(),
     first_name: z.string(),
     home_phone: phoneSchema,
@@ -53,21 +57,21 @@ const contactInformationSchema = z.object({
     middle_name: z.string(),
     mobile_phone: phoneSchema,
     prefix: z.string(),
-    state: z.string(),
+    state: z.union([z.string(), locationSchema]),
     work_phone: phoneSchema,
     zipcode: z.string(),
 })
 
 const employmentSchema = z.object({
-    employment_address1: z.string(),
-    employment_address2: z.string(),
-    employment_business_name: z.string(),
-    employment_business_type: z.string(),
-    employment_city: z.string(),
-    employment_country: z.string().nullable(),
-    employment_state: z.string().nullable(),
+    employment_address1: z.string().optional(),
+    employment_address2: z.string().optional(),
+    employment_business_name: z.string().optional(),
+    employment_business_type: z.string().optional(),
+    employment_city: z.string().optional(),
+    employment_country: z.union([z.string(), locationSchema]).nullable().optional(),
+    employment_state: z.union([z.string(), locationSchema]).nullable().optional(),
     employment_status: z.string(),
-    employment_zipcode: z.string(),
+    employment_zipcode: z.string().optional(),
     financial_information1: z.string(),
     financial_information2: z.string(),
     financial_information3: z.string(),
@@ -81,7 +85,7 @@ const identificationSchema = z.object({
 })
 
 const investmentProfileSchema = z.object({
-    investment_experience: z.string(),
+    investment_experience: z.union([z.string(), z.array(z.string())]),
     sources_funds: z.string(),
     sources_funds_other: z.string(),
 })
@@ -127,6 +131,15 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
     const contact = owner.contact_information
     const employment = owner.employment
 
+    const city = typeof contact.city === "string" ? contact.city : contact.city.name
+    const country_citizenship = typeof contact.country_citizenship === "string" ? contact.country_citizenship : contact.country_citizenship.name
+    const country_residency = typeof contact.country_residency === "string" ? contact.country_residency : contact.country_residency.name
+    const state = typeof contact.state === "string" ? contact.state : contact.state.name
+
+    const investment_experience = typeof owner.investment_profile.investment_experience === "string"
+        ? owner.investment_profile.investment_experience.split(", ")
+        : owner.investment_profile.investment_experience
+
     return {
         account_number: data.account_number.toString(),
         account_status: data.account_status,
@@ -142,13 +155,13 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
         mobile_phone: contact.mobile_phone.phone,
         work_phone: contact.work_phone.phone,
         home_phone: contact.home_phone.phone,
-        country_citizenship: contact.country_citizenship,
-        country_residency: contact.country_residency,
-        country_resident: contact.country_residency,
+        country_citizenship,
+        country_residency,
+        country_resident: country_residency,
         date_birth: contact.date_birth,
-        state: contact.state,
-        state_province: contact.state,
-        city: contact.city,
+        state,
+        state_province: state,
+        city,
         address: `${contact.address1} ${contact.address2}`.trim(),
         address1: contact.address1,
         address2: contact.address2,
@@ -164,25 +177,25 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
         },
         employment: {
             status: employment.employment_status,
-            company_name: employment.employment_business_name,
-            business_name: employment.employment_business_name,
-            company_type: employment.employment_business_type,
-            business_type: employment.employment_business_type,
-            country: employment.employment_country || "",
-            state: employment.employment_state || "",
-            city: employment.employment_city,
-            address: `${employment.employment_address1} ${employment.employment_address2}`.trim(),
-            address1: employment.employment_address1,
-            address2: employment.employment_address2,
-            address_1: employment.employment_address1,
-            address_2: employment.employment_address2,
-            zip_code: employment.employment_zipcode,
+            company_name: employment.employment_business_name || "",
+            business_name: employment.employment_business_name || "",
+            company_type: employment.employment_business_type || "",
+            business_type: employment.employment_business_type || "",
+            country: employment.employment_country ? (typeof employment.employment_country === "string" ? employment.employment_country : employment.employment_country.name) : "",
+            state: employment.employment_state ? (typeof employment.employment_state === "string" ? employment.employment_state : employment.employment_state.name) : "",
+            city: employment.employment_city || "",
+            address: `${employment.employment_address1 || ""} ${employment.employment_address2 || ""}`.trim(),
+            address1: employment.employment_address1 || "",
+            address2: employment.employment_address2 || "",
+            address_1: employment.employment_address1 || "",
+            address_2: employment.employment_address2 || "",
+            zip_code: employment.employment_zipcode || "",
             financial_info_1: employment.financial_information1,
             financial_info_2: employment.financial_information2,
             financial_info_3: employment.financial_information3,
         },
         investment_profile: {
-            experience: owner.investment_profile.investment_experience.split(", "),
+            experience: investment_experience,
             source_of_funds: owner.investment_profile.sources_funds,
             other_source_of_funds: owner.investment_profile.sources_funds_other,
         },
