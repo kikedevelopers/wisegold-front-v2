@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useStatementsAgreements } from "./useStatementsAgreements"
-import { useClientData } from "./useClientData"
+import { useClientInformation } from "@module/Customer/hooks/useClientInformation"
 import {
     createAcknowledgementSignatureSchema,
     type AcknowledgementSignatureSchemaType,
@@ -22,7 +22,7 @@ export const useCustomerAcknowledgementForm = ({
     onSuccess,
 }: UseCustomerAcknowledgementFormProps) => {
     const { data: statementsData, isLoading: isLoadingStatements } = useStatementsAgreements()
-    const { data: clientData, isLoading: isLoadingClientData } = useClientData(null)
+    const { data: clientData, isLoading: isLoadingClientData } = useClientInformation()
 
     const { joint_members_emails } = useCustomerAcknowledgementStore()
     const { registerAccountAsync, isLoading: isSubmitting } = useRegisterAccount()
@@ -53,7 +53,7 @@ export const useCustomerAcknowledgementForm = ({
             await registerAccountAsync(payload)
 
             const statusResponse = await getGeneralStatus()
-            const accountId = statusResponse?.data?.id
+            const accountId = statusResponse?.data?.pending?.[0]?.id
 
             if (accountId) {
                 onSuccess?.(accountId)

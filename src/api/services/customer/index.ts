@@ -14,7 +14,8 @@ import type {
     AddDocumentIdentificationResponse,
     GetStatementsAgreementsResponse,
     RegisterAccountPayload,
-    RegisterAccountResponse
+    RegisterAccountResponse,
+    AccountStatusResponse,
 } from "@/api/types/customer"
 
 export const registerAsCustomer = async (payload: RegisterAsCustomerPayload) => {
@@ -58,7 +59,12 @@ export const getAccountStatusById = async (accountId: string) => {
 }
 
 export const getGeneralStatus = async () => {
-    const { data } = await api.get("/account/get_general_status")
+    const { data } = await api.get<AccountStatusResponse>("/account/get_general_status")
+    return data
+}
+
+export const getClientInformation = async () => {
+    const { data } = await api.get("/client/get_information_client")
     return data
 }
 
