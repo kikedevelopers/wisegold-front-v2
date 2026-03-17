@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import { Box, CircularProgress, Container, Grid, Stack } from "@mui/material"
 import { useSearchParams } from "react-router"
 import { useClientData } from "@module/Customer/hooks/useClientData"
@@ -30,6 +31,10 @@ const CustomerAccountApplication = ({
     const accountId = searchParams.get("accountId")
 
     const { data: clientData, isLoading } = useClientData(accountId)
+
+    const masterAgreementRef = useRef<HTMLDivElement>(null)
+    const intermediaryAuthorityRef = useRef<HTMLDivElement>(null)
+    const customerAccountSynopsisRef = useRef<HTMLDivElement>(null)
 
     if (isLoading) {
         return (
@@ -80,17 +85,28 @@ const CustomerAccountApplication = ({
                         </Grid>
                     </Grid>
 
-                    <MasterAgreementDocument clientData={clientData} />
+                    <MasterAgreementDocument
+                        clientData={clientData}
+                        checkboxRef={masterAgreementRef}
+                    />
 
                     <IntermediaryInfoSection clientData={clientData} />
 
-                    <IntermediaryAuthorityDocument clientData={clientData} />
+                    <IntermediaryAuthorityDocument
+                        clientData={clientData}
+                        checkboxRef={intermediaryAuthorityRef}
+                    />
 
-                    <CustomerAccountSynopsis clientData={clientData} />
+                    <CustomerAccountSynopsis
+                        clientData={clientData}
+                        checkboxRef={customerAccountSynopsisRef}
+                    />
 
                     <SignatureSection
-                        onSubmit={(data) => {
-                            console.log("Signature submitted:", data)
+                        checkboxRefs={{
+                            masterAgreement: masterAgreementRef,
+                            intermediaryAuthority: intermediaryAuthorityRef,
+                            customerAccountSynopsis: customerAccountSynopsisRef,
                         }}
                     />
                 </Stack>

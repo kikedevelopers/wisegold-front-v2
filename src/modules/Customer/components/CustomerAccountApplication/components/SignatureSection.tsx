@@ -1,9 +1,12 @@
+import { useRef } from "react"
 import { Box, Button, Stack, Typography } from "@mui/material"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import SignatureInput from "@component/SignatureInput"
 import { ArrowRightIcon } from "lucide-react"
+import { useDocumentAgreementsStore } from "../hooks/useDocumentAgreements.store"
+import { useSearchParams } from "react-router"
 
 const signatureSchema = z.object({
     signature: z.string().min(1, "Signature is required"),
@@ -13,11 +16,20 @@ const signatureSchema = z.object({
 type SignatureSchemaType = z.infer<typeof signatureSchema>
 
 interface SignatureSectionProps {
-    onSubmit: (data: { signature: string; ip_address: string }) => void
+    checkboxRefs: {
+        masterAgreement: React.RefObject<HTMLDivElement | null>
+        intermediaryAuthority: React.RefObject<HTMLDivElement | null>
+        customerAccountSynopsis: React.RefObject<HTMLDivElement | null>
+    }
     isSubmitting?: boolean
 }
 
-const SignatureSection = ({ onSubmit, isSubmitting = false }: SignatureSectionProps) => {
+const SignatureSection = ({ checkboxRefs, isSubmitting = false }: SignatureSectionProps) => {
+    const [searchParams] = useSearchParams()
+    const accountId = searchParams.get("accountId")
+    const { areAllChecked, getFirstUncheckedKey, setShowErrors } = useDocumentAgreementsStore()
+    const submitButtonRef = useRef<HTMLButtonElement>(null)
+
     const form = useForm<SignatureSchemaType>({
         resolver: zodResolver(signatureSchema),
         defaultValues: {
@@ -33,8 +45,34 @@ const SignatureSection = ({ onSubmit, isSubmitting = false }: SignatureSectionPr
         formState: { errors },
     } = form
 
+    const scrollToUncheckedCheckbox = () => {
+        const firstUncheckedKey = getFirstUncheckedKey()
+        if (!firstUncheckedKey) return
+
+        const refToScroll = checkboxRefs[firstUncheckedKey]
+        if (refToScroll?.current) {
+            refToScroll.current.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+            })
+        }
+    }
+
     const handleFormSubmit = handleSubmit((data) => {
-        onSubmit(data)
+        if (!areAllChecked()) {
+            setShowErrors(true)
+            scrollToUncheckedCheckbox()
+            return
+        }
+
+        const payload = {
+            account_id: accountId || "",
+            ip_address: data.ip_address,
+            signature: data.signature,
+            files: [],
+        }
+
+        console.log("Document submission payload:", payload)
     })
 
     return (
@@ -54,9 +92,10 @@ const SignatureSection = ({ onSubmit, isSubmitting = false }: SignatureSectionPr
                     />
 
                     <Button
+                        ref={submitButtonRef}
                         type="submit"
                         variant="contained"
-                        endIcon={<ArrowRightIcon />}
+                        endIcon={<ArrowRightIcon size={18} />}
                         disabled={isSubmitting}
                     >
                         {isSubmitting ? "Submitting..." : "Sign Document"}

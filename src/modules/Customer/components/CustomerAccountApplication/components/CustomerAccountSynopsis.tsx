@@ -1,12 +1,19 @@
-import { Box, Checkbox, FormControlLabel, Typography } from "@mui/material"
+import { useRef } from "react"
+import { Box, Typography } from "@mui/material"
 import type { TransformedAccountStatusById } from "@/api/services/customer/schemas/accountStatusByIdSchema"
+import AgreementCheckbox from "./AgreementCheckbox"
+import ElectronicSignatureDisclaimer from "./ElectronicSignatureDisclaimer"
+import { useDocumentAgreementsStore } from "../hooks/useDocumentAgreements.store"
 
 interface CustomerAccountSynopsisProps {
     clientData: TransformedAccountStatusById
+    checkboxRef?: React.RefObject<HTMLDivElement | null>
 }
 
-const CustomerAccountSynopsis = ({ clientData }: CustomerAccountSynopsisProps) => {
+const CustomerAccountSynopsis = ({ clientData, checkboxRef }: CustomerAccountSynopsisProps) => {
     const document = clientData.customer_account_synopsis
+    const { customerAccountSynopsis, setCustomerAccountSynopsis, showErrors } = useDocumentAgreementsStore()
+    const localRef = useRef<HTMLDivElement>(null)
 
     if (!document) {
         return null
@@ -34,36 +41,14 @@ const CustomerAccountSynopsis = ({ clientData }: CustomerAccountSynopsisProps) =
                 dangerouslySetInnerHTML={{ __html: document.template }}
             />
 
-            <FormControlLabel
-                control={<Checkbox size="small" />}
-                label={
-                    <Typography variant="body2" color="text.secondary">
-                        I have read and I DO agree to the terms above.
-                    </Typography>
-                }
-                sx={{
-                    mt: 4,
-                    "& .MuiCheckbox-root": {
-                        p: 0.5,
-                        mr: 0.5,
-                    },
-                }}
+            <AgreementCheckbox
+                ref={checkboxRef || localRef}
+                checked={customerAccountSynopsis}
+                onChange={setCustomerAccountSynopsis}
+                error={showErrors && !customerAccountSynopsis}
             />
 
-            <Typography
-                variant="body2"
-                sx={{
-                    mt: 2,
-                    fontStyle: "italic",
-                    color: "text.secondary",
-                    lineHeight: 1.5,
-                }}
-            >
-                By submitting my signature and sending it via Internet, I acknowledge that I have read and
-                understand all information provided during the application process; that I intend Wise Gold
-                Advisory to rely upon it; that I intend to be bound thereby; and that I understand and agree
-                that my electronic signature is the equivalent of a manual written signature.
-            </Typography>
+            <ElectronicSignatureDisclaimer />
         </Box>
     )
 }
