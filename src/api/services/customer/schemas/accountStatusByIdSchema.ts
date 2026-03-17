@@ -216,6 +216,27 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
         },
         documents: data.documents,
         master_agreement_document: masterAgreementDocument,
+        broker_information: {
+            intermediary: {
+                legal_name: data.broker_information.intermediary.legal_name,
+                registration_number: data.broker_information.intermediary.registration_number.toString(),
+                jurisdiction: data.broker_information.intermediary.jurisdiction,
+            },
+            primary_contact: {
+                name: data.broker_information.primary_contact.name,
+                title: data.broker_information.primary_contact.title,
+                email: data.broker_information.primary_contact.email,
+                phone: data.broker_information.primary_contact.phone_number.phone,
+            },
+            business_address: {
+                address1: data.broker_information.business_address.address1,
+                address2: data.broker_information.business_address.address2,
+                city: data.broker_information.business_address.city,
+                state: data.broker_information.business_address.state || "",
+                zip_code: data.broker_information.business_address.zip_code,
+                country: data.broker_information.business_address.country || "",
+            },
+        },
     }
 }
 

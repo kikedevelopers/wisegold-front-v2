@@ -12,6 +12,7 @@ import ContactInfoTable from "./components/ContactInfoTable"
 import EmploymentInfoTable from "./components/EmploymentInfoTable"
 import AffiliationsTable from "./components/AffiliationsTable"
 import MasterAgreementDocument from "./components/MasterAgreementDocument"
+import IntermediaryInfoSection from "./components/IntermediaryInfoSection"
 
 interface CustomerAccountApplicationProps {
     accountType: AccountTypeValue
@@ -77,6 +78,8 @@ const CustomerAccountApplication = ({
                     </Grid>
 
                     <MasterAgreementDocument clientData={clientData} />
+
+                    <IntermediaryInfoSection clientData={clientData} />
                 </Stack>
             </Box>
         </Container>

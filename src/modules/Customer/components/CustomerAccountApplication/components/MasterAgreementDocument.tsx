@@ -75,8 +75,7 @@ const MasterAgreementDocument = ({ clientData }: MasterAgreementDocumentProps) =
                     </Typography>
                 }
                 sx={{
-                    mt: 2,
-                    alignItems: "flex-start",
+                    mt: 4,
                     "& .MuiCheckbox-root": {
                         p: 0.5,
                         mr: 0.5,
@@ -87,7 +86,7 @@ const MasterAgreementDocument = ({ clientData }: MasterAgreementDocumentProps) =
             <Typography
                 variant="body2"
                 sx={{
-                    mt: 1,
+                    mt: 2,
                     fontStyle: "italic",
                     color: "text.secondary",
                     lineHeight: 1.5,
