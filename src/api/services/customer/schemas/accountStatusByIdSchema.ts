@@ -140,6 +140,9 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
         ? owner.investment_profile.investment_experience.split(", ")
         : owner.investment_profile.investment_experience
 
+    const singularDocuments = data.documents.filter((doc) => doc.by === "singular")
+    const masterAgreementDocument = singularDocuments.length > 0 ? singularDocuments[0] : null
+
     return {
         account_number: data.account_number.toString(),
         account_status: data.account_status,
@@ -212,6 +215,7 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
             liquid_net_worth: employment.financial_information2,
         },
         documents: data.documents,
+        master_agreement_document: masterAgreementDocument,
     }
 }
 

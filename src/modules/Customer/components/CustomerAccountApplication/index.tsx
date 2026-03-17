@@ -11,6 +11,7 @@ import SourceOfFundsSection from "./components/SourceOfFundsSection"
 import ContactInfoTable from "./components/ContactInfoTable"
 import EmploymentInfoTable from "./components/EmploymentInfoTable"
 import AffiliationsTable from "./components/AffiliationsTable"
+import MasterAgreementDocument from "./components/MasterAgreementDocument"
 
 interface CustomerAccountApplicationProps {
     accountType: AccountTypeValue
@@ -25,8 +26,6 @@ const CustomerAccountApplication = ({
     const accountId = searchParams.get("accountId")
 
     const { data: clientData, isLoading } = useClientData(accountId)
-
-    console.log(clientData)
 
     if (isLoading) {
         return (
@@ -76,6 +75,8 @@ const CustomerAccountApplication = ({
                             <AffiliationsTable clientData={clientData} />
                         </Grid>
                     </Grid>
+
+                    <MasterAgreementDocument clientData={clientData} />
                 </Stack>
             </Box>
         </Container>
