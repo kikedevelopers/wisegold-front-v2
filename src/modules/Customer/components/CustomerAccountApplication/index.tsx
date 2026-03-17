@@ -14,6 +14,8 @@ import AffiliationsTable from "./components/AffiliationsTable"
 import MasterAgreementDocument from "./components/MasterAgreementDocument"
 import IntermediaryInfoSection from "./components/IntermediaryInfoSection"
 import IntermediaryAuthorityDocument from "./components/IntermediaryAuthorityDocument"
+import CustomerAccountSynopsis from "./components/CustomerAccountSynopsis"
+import SignatureSection from "./components/SignatureSection"
 
 interface CustomerAccountApplicationProps {
     accountType: AccountTypeValue
@@ -83,6 +85,14 @@ const CustomerAccountApplication = ({
                     <IntermediaryInfoSection clientData={clientData} />
 
                     <IntermediaryAuthorityDocument clientData={clientData} />
+
+                    <CustomerAccountSynopsis clientData={clientData} />
+
+                    <SignatureSection
+                        onSubmit={(data) => {
+                            console.log("Signature submitted:", data)
+                        }}
+                    />
                 </Stack>
             </Box>
         </Container>

@@ -143,6 +143,7 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
     const singularDocuments = data.documents.filter((doc) => doc.by === "singular")
     const masterAgreementDocument = singularDocuments.length > 0 ? singularDocuments[0] : null
     const intermediaryAuthorityDocument = singularDocuments.length > 1 ? singularDocuments[1] : null
+    const customerAccountSynopsis = singularDocuments.length > 2 ? singularDocuments[2] : null
 
     return {
         account_number: data.account_number.toString(),
@@ -218,6 +219,7 @@ export const transformAccountStatusById = (data: AccountStatusByIdResponse["data
         documents: data.documents,
         master_agreement_document: masterAgreementDocument,
         intermediary_authority_document: intermediaryAuthorityDocument,
+        customer_account_synopsis: customerAccountSynopsis,
         broker_information: {
             intermediary: {
                 legal_name: data.broker_information.intermediary.legal_name,
