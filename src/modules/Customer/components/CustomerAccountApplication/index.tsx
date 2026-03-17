@@ -1,4 +1,5 @@
 import { Box, CircularProgress, Container, Grid, Stack } from "@mui/material"
+import { useSearchParams } from "react-router"
 import { useClientData } from "@module/Customer/hooks/useClientData"
 import type { AccountTypeValue } from "@/utils/account_types"
 import DocumentHeader from "./components/DocumentHeader"
@@ -20,7 +21,10 @@ const CustomerAccountApplication = ({
     accountType,
     accountNumber,
 }: CustomerAccountApplicationProps) => {
-    const { data: clientData, isLoading } = useClientData()
+    const [searchParams] = useSearchParams()
+    const accountId = searchParams.get("accountId")
+
+    const { data: clientData, isLoading } = useClientData(accountId)
 
     console.log(clientData)
 

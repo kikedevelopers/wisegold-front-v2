@@ -6,6 +6,7 @@ import PendingAccountModal from "../components/AccountTypeSelector/components/Pe
 import { useAccountStatus } from "../components/AccountTypeSelector/hooks/useAccountStatus"
 import { useState, useMemo } from "react"
 import { CircularProgress, Container } from "@mui/material"
+import { useNavigate } from "react-router"
 import type { AccountTypeValue } from "@/utils/account_types"
 
 const CreateAccount = () => {
@@ -22,32 +23,34 @@ const CreateAccount = () => {
     const hasPendingAccounts = accountStatus?.hasPendingAccounts || false
     const pendingAccounts = accountStatus?.pendingAccounts || []
 
+    const navigate = useNavigate()
+
     const handleAccountTypeSelect = (accountType: AccountTypeValue) => {
         setSelectedAccountType(accountType)
         setCurrentStep("acknowledgement")
     }
 
-    const handleAcknowledgementSuccess = () => {
+    const handleAcknowledgementComplete = (accountId: string) => {
+        navigate(`/create-account?accountId=${accountId}`, { replace: true })
         setCurrentStep("account_application")
     }
 
     const handleContinuePendingProcess = () => {
-        if (!accountStatus?.hasPendingAccounts || accountStatus.pendingAccounts.length === 0) {
-            return
-        }
+        setShowPendingModal(false)
 
-        const pendingAccount = accountStatus.pendingAccounts[0]
-        const stages = pendingAccount.stages
+        if (!pendingAccounts[0]) return
 
-        setSelectedAccountType(pendingAccount.type as AccountTypeValue)
+        const accountId = pendingAccounts[0].id
+        const stages = pendingAccounts[0].stages
 
         if (stages.length === 0) {
+            setSelectedAccountType(pendingAccounts[0].type as AccountTypeValue)
             setCurrentStep("acknowledgement")
         } else if (stages.length === 1 && stages.includes(1)) {
+            navigate(`/create-account?accountId=${accountId}`, { replace: true })
+            setSelectedAccountType(pendingAccounts[0].type as AccountTypeValue)
             setCurrentStep("account_application")
         }
-
-        setShowPendingModal(false)
     }
 
     const handleClosePendingModal = () => {
@@ -79,7 +82,7 @@ const CreateAccount = () => {
             {currentView === "acknowledgement" && selected_account_type && (
                 <CustomerAcknowledgement
                     accountType={selected_account_type}
-                    onSuccess={handleAcknowledgementSuccess}
+                    onSuccess={handleAcknowledgementComplete}
                 />
             )}
 

@@ -1,20 +1,25 @@
 import { useQuery } from "@tanstack/react-query"
-import { getClientData } from "@/api/services/customer"
-import { clientDataResponseSchema } from "../schemas/clientData.schema"
+import { getAccountStatusById } from "@/api/services/customer"
+import { accountStatusByIdResponseSchema, transformAccountStatusById } from "@/api/services/customer/schemas/accountStatusByIdSchema"
 
-export const useClientData = () => {
+export const useClientData = (accountId: string | null) => {
     return useQuery({
-        queryKey: ["client-data"],
+        queryKey: ["account-status-by-id", accountId],
         queryFn: async () => {
-            const response = await getClientData()
-            const parsed = clientDataResponseSchema.safeParse(response.data)
-            
-            if (!parsed.success) {
-                console.error("Client data parsing error:", parsed.error)
+            if (!accountId) {
                 return null
             }
-            
-            return parsed.data
+
+            const response = await getAccountStatusById(accountId)
+            const parsed = accountStatusByIdResponseSchema.safeParse(response)
+
+            if (!parsed.success) {
+                console.error("Account status parsing error:", parsed.error)
+                return null
+            }
+
+            return transformAccountStatusById(parsed.data.data)
         },
+        enabled: !!accountId,
     })
 }

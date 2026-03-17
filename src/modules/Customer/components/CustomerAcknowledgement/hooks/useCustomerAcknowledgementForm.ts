@@ -10,10 +10,11 @@ import { getAccountTypeByValue, type AccountTypeValue } from "@/utils/account_ty
 import { useCustomerAcknowledgementStore } from "./useCustomerAcknowledgement.store"
 import { useRegisterAccount } from "./useRegisterAccount"
 import type { RegisterAccountPayload } from "@/api/types/customer"
+import { getGeneralStatus } from "@/api/services/customer"
 
 interface UseCustomerAcknowledgementFormProps {
     accountType: AccountTypeValue
-    onSuccess?: () => void
+    onSuccess?: (accountId: string) => void
 }
 
 export const useCustomerAcknowledgementForm = ({
@@ -21,7 +22,7 @@ export const useCustomerAcknowledgementForm = ({
     onSuccess,
 }: UseCustomerAcknowledgementFormProps) => {
     const { data: statementsData, isLoading: isLoadingStatements } = useStatementsAgreements()
-    const { data: clientData, isLoading: isLoadingClientData } = useClientData()
+    const { data: clientData, isLoading: isLoadingClientData } = useClientData(null)
 
     const { joint_members_emails } = useCustomerAcknowledgementStore()
     const { registerAccountAsync, isLoading: isSubmitting } = useRegisterAccount()
@@ -50,7 +51,15 @@ export const useCustomerAcknowledgementForm = ({
 
         try {
             await registerAccountAsync(payload)
-            onSuccess?.()
+
+            const statusResponse = await getGeneralStatus()
+            const accountId = statusResponse?.data?.id
+
+            if (accountId) {
+                onSuccess?.(accountId)
+            } else {
+                console.error("No account ID returned from registration")
+            }
         } catch (error) {
             console.error("Error registering account:", error)
         }

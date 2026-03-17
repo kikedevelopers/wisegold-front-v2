@@ -24,7 +24,7 @@ import dayjs from "dayjs"
 
 interface CustomerAcknowledgementProps {
     accountType: AccountTypeValue
-    onSuccess?: () => void
+    onSuccess?: (accountId: string) => void
     sectionsOrder?: ("statements" | "agreements")[]
 }
 
