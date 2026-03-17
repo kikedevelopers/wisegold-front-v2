@@ -16,6 +16,8 @@ import type {
     RegisterAccountPayload,
     RegisterAccountResponse,
     AccountStatusResponse,
+    ConfirmStageTwoPayload,
+    ConfirmStageTwoResponse,
 } from "@/api/types/customer"
 
 export const registerAsCustomer = async (payload: RegisterAsCustomerPayload) => {
@@ -70,5 +72,10 @@ export const getClientInformation = async () => {
 
 export const registerAccount = async (payload: RegisterAccountPayload) => {
     const { data } = await api.post<RegisterAccountResponse>("/account/register", payload)
+    return data
+}
+
+export const confirmStageTwo = async (payload: ConfirmStageTwoPayload) => {
+    const { data } = await api.post<ConfirmStageTwoResponse>("/account/confirm_stage_two", payload)
     return data
 }

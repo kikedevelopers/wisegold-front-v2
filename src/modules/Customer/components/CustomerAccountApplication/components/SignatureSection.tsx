@@ -7,6 +7,7 @@ import SignatureInput from "@component/SignatureInput"
 import { ArrowRightIcon } from "lucide-react"
 import { useDocumentAgreementsStore } from "../hooks/useDocumentAgreements.store"
 import { useSearchParams } from "react-router"
+import { useConfirmStageTwo } from "../hooks/useConfirmStageTwo"
 
 const signatureSchema = z.object({
     signature: z.string().min(1, "Signature is required"),
@@ -21,13 +22,13 @@ interface SignatureSectionProps {
         intermediaryAuthority: React.RefObject<HTMLDivElement | null>
         customerAccountSynopsis: React.RefObject<HTMLDivElement | null>
     }
-    isSubmitting?: boolean
 }
 
-const SignatureSection = ({ checkboxRefs, isSubmitting = false }: SignatureSectionProps) => {
+const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
     const [searchParams] = useSearchParams()
     const accountId = searchParams.get("accountId")
     const { areAllChecked, getFirstUncheckedKey, setShowErrors } = useDocumentAgreementsStore()
+    const { confirmStageTwoAsync, isLoading } = useConfirmStageTwo()
     const submitButtonRef = useRef<HTMLButtonElement>(null)
 
     const form = useForm<SignatureSchemaType>({
@@ -58,7 +59,7 @@ const SignatureSection = ({ checkboxRefs, isSubmitting = false }: SignatureSecti
         }
     }
 
-    const handleFormSubmit = handleSubmit((data) => {
+    const handleFormSubmit = handleSubmit(async (data) => {
         if (!areAllChecked()) {
             setShowErrors(true)
             scrollToUncheckedCheckbox()
@@ -72,7 +73,12 @@ const SignatureSection = ({ checkboxRefs, isSubmitting = false }: SignatureSecti
             files: [],
         }
 
-        console.log("Document submission payload:", payload)
+        try {
+            const response = await confirmStageTwoAsync(payload)
+            console.log("Document submission successful:", response)
+        } catch (error) {
+            console.error("Document submission failed:", error)
+        }
     })
 
     return (
@@ -96,9 +102,9 @@ const SignatureSection = ({ checkboxRefs, isSubmitting = false }: SignatureSecti
                         type="submit"
                         variant="contained"
                         endIcon={<ArrowRightIcon size={18} />}
-                        disabled={isSubmitting}
+                        disabled={isLoading}
                     >
-                        {isSubmitting ? "Submitting..." : "Sign Document"}
+                        {isLoading ? "Submitting..." : "Sign Document"}
                     </Button>
                 </Stack>
             </Stack>
