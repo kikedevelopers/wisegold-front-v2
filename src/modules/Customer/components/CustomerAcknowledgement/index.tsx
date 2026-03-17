@@ -102,7 +102,7 @@ const CustomerAcknowledgement = ({
                         Customer herein Acknowledges that:
                     </Typography>
                     <Box component="ol" sx={{ pl: 3, m: 0 }}>
-                        {statements.map((statement, index) => (
+                        {statements.map((statement: string, index: number) => (
                             <Typography
                                 component="li"
                                 key={index}
@@ -124,7 +124,7 @@ const CustomerAcknowledgement = ({
                     By submitting this document electronically, you are:
                 </Typography>
                 <Box component="ol" sx={{ pl: 3, m: 0 }}>
-                    {agreements.map((agreement, index) => (
+                    {agreements.map((agreement: string, index: number) => (
                         <Typography
                             component="li"
                             key={index}
