@@ -84,6 +84,7 @@ const Home = () => {
                 pendingAccount={pendingAccounts[0] || null}
                 onContinue={handleContinuePendingProcess}
                 onClose={handleClosePendingModal}
+                hasActiveAccounts={false}
             />
         </>
     )

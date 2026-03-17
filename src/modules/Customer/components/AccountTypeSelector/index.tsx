@@ -1,10 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import { getAllAccountTypes, type AccountType, type AccountTypeValue } from "@/utils/account_types"
 import JointMembersModal from "./components/JointMembersModal"
-import PendingAccountModal from "./components/PendingAccountModal"
 import { useAccountTypeSelector } from "./hooks/useAccountTypeSelector"
-import { useAccountStatus } from "./hooks/useAccountStatus"
-import { usePendingAccountModal } from "./hooks/usePendingAccountModal"
 import {
     StyledContainer,
     HeaderSection,
@@ -38,14 +35,6 @@ const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
     const { showJointModal, handleAccountTypeClick, handleJointModalConfirm, handleJointModalClose } =
         useAccountTypeSelector(onSelect)
 
-    const { accountStatus } = useAccountStatus()
-
-    const { showPendingModal, pendingAccount, handleContinueProcess, handleClosePendingModal } =
-        usePendingAccountModal({
-            pendingAccounts: accountStatus?.pendingAccounts || [],
-            hasPendingAccounts: accountStatus?.hasPendingAccounts || false,
-        })
-
     return (
         <StyledContainer maxWidth="xl">
             <HeaderSection>
@@ -67,13 +56,6 @@ const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
                 open={showJointModal}
                 onConfirm={handleJointModalConfirm}
                 onClose={handleJointModalClose}
-            />
-
-            <PendingAccountModal
-                open={showPendingModal}
-                pendingAccount={pendingAccount}
-                onContinue={handleContinueProcess}
-                onClose={handleClosePendingModal}
             />
         </StyledContainer>
     )

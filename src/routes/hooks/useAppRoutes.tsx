@@ -15,6 +15,7 @@ import PagesError from "@component/PagesError"
 import Home from "@module/Home"
 import Customers from "@module/Broker/Customers"
 import AccountProfile from "@module/Broker/components/CustomerProfileRequest/components/AccountProfile"
+import CreateAccount from "@module/Customer/CreateAccount"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -37,6 +38,10 @@ export const useAppRoutes = () => {
                     path: "/",
                     index: true,
                     element: <Home />
+                },
+                {
+                    path: "/create-account",
+                    element: <CreateAccount />
                 },
                 {
                     path: "/customers",

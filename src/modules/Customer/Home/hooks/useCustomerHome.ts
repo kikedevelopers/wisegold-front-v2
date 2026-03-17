@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
+import { useNavigate } from "react-router"
 import { useCustomerAcknowledgementStore } from "../../components/CustomerAcknowledgement/hooks/useCustomerAcknowledgement.store"
 import { useAccountStatus } from "../../components/AccountTypeSelector/hooks/useAccountStatus"
 import type { AccountTypeValue } from "@/utils/account_types"
@@ -6,6 +7,7 @@ import type { AccountTypeValue } from "@/utils/account_types"
 export type CustomerHomeView = "loading" | "selector" | "dashboard" | "acknowledgement" | "account_application" | "additional_info" | "completed"
 
 export const useCustomerHome = () => {
+    const navigate = useNavigate()
     const {
         selected_account_type,
         current_step,
@@ -15,6 +17,17 @@ export const useCustomerHome = () => {
 
     const { accountStatus, isLoading } = useAccountStatus()
     const [showPendingModal, setShowPendingModal] = useState(true)
+
+    useEffect(() => {
+        if (isLoading || !accountStatus) return
+
+        const hasActiveAccounts = accountStatus.hasActiveAccounts
+        const hasPendingAccounts = accountStatus.hasPendingAccounts
+
+        if (!hasActiveAccounts && (hasPendingAccounts || (!hasPendingAccounts && !hasActiveAccounts))) {
+            navigate("/create-account", { replace: true })
+        }
+    }, [isLoading, accountStatus, navigate])
 
     const currentView = useMemo<CustomerHomeView>(() => {
         if (isLoading) return "loading"
