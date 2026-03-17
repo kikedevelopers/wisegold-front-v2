@@ -1,9 +1,9 @@
-import { useMemo } from "react"
+import { useState, useMemo } from "react"
 import { useCustomerAcknowledgementStore } from "../../components/CustomerAcknowledgement/hooks/useCustomerAcknowledgement.store"
 import { useAccountStatus } from "../../components/AccountTypeSelector/hooks/useAccountStatus"
 import type { AccountTypeValue } from "@/utils/account_types"
 
-export type CustomerHomeView = "loading" | "selector" | "pending_modal" | "dashboard" | "acknowledgement" | "account_application" | "additional_info" | "completed"
+export type CustomerHomeView = "loading" | "selector" | "dashboard" | "acknowledgement" | "account_application" | "additional_info" | "completed"
 
 export const useCustomerHome = () => {
     const {
@@ -14,6 +14,7 @@ export const useCustomerHome = () => {
     } = useCustomerAcknowledgementStore()
 
     const { accountStatus, isLoading } = useAccountStatus()
+    const [showPendingModal, setShowPendingModal] = useState(true)
 
     const currentView = useMemo<CustomerHomeView>(() => {
         if (isLoading) return "loading"
@@ -21,14 +22,9 @@ export const useCustomerHome = () => {
         if (!accountStatus) return "selector"
 
         const hasActiveAccounts = accountStatus.hasActiveAccounts
-        const hasPendingAccounts = accountStatus.hasPendingAccounts
 
         if (hasActiveAccounts) {
             return "dashboard"
-        }
-
-        if (hasPendingAccounts) {
-            return "pending_modal"
         }
 
         if (current_step === "acknowledgement") return "acknowledgement"
@@ -74,14 +70,21 @@ export const useCustomerHome = () => {
         }
     }
 
+    const handleClosePendingModal = () => {
+        setShowPendingModal(false)
+    }
+
     return {
         currentView,
         currentStep: current_step,
         selectedAccountType: selected_account_type,
         pendingAccounts: accountStatus?.pendingAccounts || [],
+        hasPendingAccounts: accountStatus?.hasPendingAccounts || false,
+        showPendingModal,
         handleAccountTypeSelect,
         handleAcknowledgementSuccess,
         handleAccountApplicationSign,
         handleContinuePendingProcess,
+        handleClosePendingModal,
     }
 }

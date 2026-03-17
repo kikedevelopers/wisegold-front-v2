@@ -1,17 +1,20 @@
+import { useMemo } from "react"
 import {
     Dialog,
     DialogTitle,
     DialogContent,
-    DialogActions,
-    Button,
+    IconButton,
     Table,
     TableBody,
     TableCell,
+    TableHead,
     TableRow,
-    Box,
+    Tooltip,
     Typography,
+    Box,
 } from "@mui/material"
-import type { TransformedAccountItem } from "@/api/services/account/schemas/accountStatusSchema"
+import { X, ArrowRight } from "lucide-react"
+import type { TransformedAccountItem } from "@/api/services/customer/schemas/accountStatusSchema"
 
 interface PendingAccountModalProps {
     open: boolean
@@ -21,179 +24,218 @@ interface PendingAccountModalProps {
 }
 
 const PendingAccountModal = ({ open, pendingAccount, onContinue, onClose }: PendingAccountModalProps) => {
-    if (!pendingAccount) return null
+    const processStatus = useMemo(() => {
+        if (!pendingAccount) {
+            return {
+                canContinue: false,
+                tooltipMessage: "",
+            }
+        }
 
-    const getStageDescription = (stages: number[]) => {
-        if (stages.length === 0) return "Pending acknowledgement signature"
-        if (stages.length === 1 && stages[0] === 1) return "Pending customer account application"
-        if (stages.length === 2 && stages.includes(1) && stages.includes(2)) return "Awaiting admin approval"
-        return "In progress"
+        const stages = pendingAccount.stages
+
+        if (stages.length === 0) {
+            return {
+                canContinue: true,
+                tooltipMessage: "",
+            }
+        }
+
+        if (stages.length === 1 && stages.includes(1)) {
+            return {
+                canContinue: true,
+                tooltipMessage: "",
+            }
+        }
+
+        if (stages.length === 2 && stages.includes(1) && stages.includes(2)) {
+            return {
+                canContinue: false,
+                tooltipMessage: "Your application is complete and awaiting admin approval. Please wait for confirmation.",
+            }
+        }
+
+        return {
+            canContinue: false,
+            tooltipMessage: "Please wait while your application is being processed.",
+        }
+    }, [pendingAccount])
+
+    const getStageStatus = (stageNumber: number) => {
+        if (!pendingAccount) return { label: "PENDING", color: "#F59E0B" }
+
+        const hasStage = pendingAccount.stages.includes(stageNumber)
+
+        if (hasStage) {
+            return { label: "COMPLETED", color: "#10B981" }
+        }
+
+        return { label: "PENDING", color: "#F59E0B" }
     }
+
+    if (!pendingAccount) return null
 
     return (
         <Dialog
             open={open}
             onClose={onClose}
-            maxWidth="sm"
+            maxWidth="md"
             fullWidth
             PaperProps={{
                 sx: {
-                    borderRadius: 3,
-                    padding: 2,
+                    borderRadius: 2,
+                    overflow: "hidden",
                 },
             }}
         >
             <DialogTitle
                 sx={{
-                    fontSize: "1.25rem",
-                    fontWeight: 600,
-                    color: "#1a1a1a",
-                    textAlign: "center",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    px: 3,
+                    pt: 3,
                     pb: 1,
+                    borderBottom: "1px solid #E5E7EB",
                 }}
             >
-                Pending Account Application
-            </DialogTitle>
-
-            <DialogContent>
-                <Typography
-                    variant="body2"
-                    sx={{
-                        color: "#6B7280",
-                        textAlign: "center",
-                        mb: 3,
-                    }}
-                >
-                    You have a pending account application. Please continue the process to complete your application.
-                </Typography>
-
                 <Box>
-                    <Table
-                        size="small"
+                    <Typography
                         sx={{
-                            borderRadius: 2,
-                            overflow: "hidden",
-                            backgroundColor: "#F5F5F8",
-                            "& .MuiTableCell-root": {
-                                border: "none",
-                                borderBottom: "1px solid #E5E7EB",
-                                py: 1.25,
-                                px: 2,
-                            },
-                            "& .MuiTableRow-root:last-of-type .MuiTableCell-root": {
-                                borderBottom: "none",
-                            },
+                            fontSize: "1.125rem",
+                            fontWeight: 600,
+                            color: "#1F2937",
+                            mb: 0.5,
                         }}
                     >
-                        <TableBody>
-                            <TableRow>
-                                <TableCell
-                                    sx={{
-                                        width: "50%",
-                                        fontSize: "0.875rem",
-                                        color: "#6B7280",
-                                    }}
-                                >
-                                    Account Type
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        width: "50%",
-                                        fontSize: "0.875rem",
-                                        textAlign: "right",
-                                        color: "#1F2937",
-                                        fontWeight: 500,
-                                    }}
-                                >
-                                    {pendingAccount.formattedType}
-                                </TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell
-                                    sx={{
-                                        fontSize: "0.875rem",
-                                        color: "#6B7280",
-                                    }}
-                                >
-                                    Account Number
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        fontSize: "0.875rem",
-                                        textAlign: "right",
-                                        color: "#1F2937",
-                                        fontWeight: 500,
-                                    }}
-                                >
-                                    {pendingAccount.number}
-                                </TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell
-                                    sx={{
-                                        fontSize: "0.875rem",
-                                        color: "#6B7280",
-                                    }}
-                                >
-                                    Status
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        fontSize: "0.875rem",
-                                        textAlign: "right",
-                                        color: "#1F2937",
-                                        fontWeight: 500,
-                                    }}
-                                >
-                                    {getStageDescription(pendingAccount.stages)}
-                                </TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
+                        Status Account
+                    </Typography>
+                    <Typography
+                        sx={{
+                            fontSize: "0.75rem",
+                            color: "#6B7280",
+                            lineHeight: 1.4,
+                        }}
+                    >
+                        Here you will find the accounts you have created and their status.
+                        <br />
+                        To create new accounts, you must have completed the previous account
+                    </Typography>
                 </Box>
-            </DialogContent>
-
-            <DialogActions
-                sx={{
-                    justifyContent: "center",
-                    gap: 2,
-                    pt: 2,
-                    pb: 1,
-                }}
-            >
-                <Button
+                <IconButton
                     onClick={onClose}
-                    variant="outlined"
                     sx={{
-                        borderRadius: 2,
-                        textTransform: "none",
-                        px: 3,
-                        borderColor: "#E5E7EB",
-                        color: "#6B7280",
+                        color: "#9CA3AF",
+                        p: 0.5,
                         "&:hover": {
-                            borderColor: "#1a1a1a",
-                            backgroundColor: "transparent",
+                            color: "#6B7280",
                         },
                     }}
                 >
-                    Cancel
-                </Button>
-                <Button
-                    onClick={onContinue}
-                    variant="contained"
+                    <X size={20} />
+                </IconButton>
+            </DialogTitle>
+
+            <DialogContent sx={{ px: 3, py: 2 }}>
+                <Table
+                    size="small"
                     sx={{
-                        borderRadius: 2,
-                        textTransform: "none",
-                        px: 3,
-                        backgroundColor: "#1a1a1a",
-                        "&:hover": {
-                            backgroundColor: "#374151",
+                        width: "100%",
+                        "& .MuiTableCell-root": {
+                            border: "none",
+                            py: 1.5,
+                            px: 2,
+                        },
+                        "& .MuiTableHead-root .MuiTableCell-root": {
+                            fontSize: "0.625rem",
+                            fontWeight: 500,
+                            color: "#9CA3AF",
+                            textTransform: "none",
+                            letterSpacing: "0.025em",
+                        },
+                        "& .MuiTableBody-root .MuiTableCell-root": {
+                            fontSize: "0.8125rem",
+                            color: "#1F2937",
                         },
                     }}
                 >
-                    Continue Process
-                </Button>
-            </DialogActions>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>User Type</TableCell>
+                            <TableCell>Account Type</TableCell>
+                            <TableCell>Account Number</TableCell>
+                            <TableCell align="center">Acknowledgement</TableCell>
+                            <TableCell align="center">Customer Account Application</TableCell>
+                            <TableCell align="center">Account Approval</TableCell>
+                            <TableCell align="center"></TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell>Primary Owner</TableCell>
+                            <TableCell>{pendingAccount.formattedType}</TableCell>
+                            <TableCell>{pendingAccount.number}</TableCell>
+                            <TableCell align="center">
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.75rem",
+                                        fontWeight: 600,
+                                        color: getStageStatus(1).color,
+                                    }}
+                                >
+                                    {getStageStatus(1).label}
+                                </Typography>
+                            </TableCell>
+                            <TableCell align="center">
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.75rem",
+                                        fontWeight: 600,
+                                        color: getStageStatus(2).color,
+                                    }}
+                                >
+                                    {getStageStatus(2).label}
+                                </Typography>
+                            </TableCell>
+                            <TableCell align="center">
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.75rem",
+                                        fontWeight: 600,
+                                        color: getStageStatus(3).color,
+                                    }}
+                                >
+                                    {getStageStatus(3).label}
+                                </Typography>
+                            </TableCell>
+                            <TableCell align="center">
+                                <Tooltip
+                                    title={processStatus.tooltipMessage || "Continue Process"}
+                                    arrow
+                                >
+                                    <span>
+                                        <IconButton
+                                            onClick={onContinue}
+                                            disabled={!processStatus.canContinue}
+                                            sx={{
+                                                color: processStatus.canContinue ? "#1a1a1a" : "#9CA3AF",
+                                                p: 0.5,
+                                                "&:hover": {
+                                                    backgroundColor: processStatus.canContinue
+                                                        ? "rgba(26, 26, 26, 0.04)"
+                                                        : "transparent",
+                                                },
+                                            }}
+                                        >
+                                            <ArrowRight size={20} />
+                                        </IconButton>
+                                    </span>
+                                </Tooltip>
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            </DialogContent>
         </Dialog>
     )
 }
