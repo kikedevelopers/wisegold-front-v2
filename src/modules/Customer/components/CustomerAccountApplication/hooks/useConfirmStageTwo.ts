@@ -12,7 +12,7 @@ export const useConfirmStageTwo = () => {
         mutationFn: async (payload: ConfirmStageTwoPayload) => {
             const response = await confirmStageTwo(payload)
             const validatedData = confirmStageTwoResponseSchema.parse(response)
-            return transformConfirmStageTwoData(validatedData.data)
+            return transformConfirmStageTwoData(validatedData)
         },
     })
 

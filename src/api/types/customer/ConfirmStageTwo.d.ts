@@ -7,9 +7,4 @@ export interface ConfirmStageTwoPayload {
     files: string[]
 }
 
-export type ConfirmStageTwoResponse = Response<{
-    success: boolean
-    account_id: string
-    stage: string
-    message?: string
-}>
+export type ConfirmStageTwoResponse = Response<[unknown[], string]>

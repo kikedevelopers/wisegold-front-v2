@@ -13,12 +13,7 @@ export const confirmStageTwoPayloadSchema = z.object({
 export type ConfirmStageTwoPayloadSchema = z.infer<typeof confirmStageTwoPayloadSchema>
 
 export const confirmStageTwoResponseSchema = z.object({
-    data: z.object({
-        success: z.boolean(),
-        account_id: z.string(),
-        stage: z.string(),
-        message: z.string().optional(),
-    }),
+    data: z.tuple([z.array(z.unknown()), z.string()]),
     errors: z.array(z.unknown()),
     message: z.string(),
     status_code: z.number(),
@@ -27,17 +22,17 @@ export const confirmStageTwoResponseSchema = z.object({
 export type ConfirmStageTwoResponse = z.infer<typeof confirmStageTwoResponseSchema>
 
 export interface ConfirmStageTwoTransformed {
-    success: boolean
-    accountId: string
-    stage: string
-    message?: string
+    files: unknown[]
+    accountType: string
+    message: string
+    statusCode: number
 }
 
 export const transformConfirmStageTwoData = (
-    data: ConfirmStageTwoResponse["data"]
+    response: ConfirmStageTwoResponse
 ): ConfirmStageTwoTransformed => ({
-    success: data.success,
-    accountId: data.account_id,
-    stage: data.stage,
-    message: data.message,
+    files: response.data[0],
+    accountType: response.data[1],
+    message: response.message,
+    statusCode: response.status_code,
 })
