@@ -6,19 +6,19 @@ export interface IpInfo {
 }
 
 interface IpApiResponse {
-    ip: string
-    country_name: string
+    ipAddress: string
+    countryName: string
 }
 
 const fetchIpInfo = async (): Promise<IpInfo> => {
-    const response = await fetch("https://ipapi.co/json/")
+    const response = await fetch("https://free.freeipapi.com/api/json")
     if (!response.ok) {
         throw new Error("Failed to fetch IP information")
     }
     const data: IpApiResponse = await response.json()
     return {
-        ip: data.ip,
-        country: data.country_name,
+        ip: data.ipAddress,
+        country: data.countryName,
     }
 }
 
