@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { Box, Button, Stack, Typography } from "@mui/material"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -8,6 +8,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { useDocumentAgreementsStore } from "../hooks/useDocumentAgreements.store"
 import { useSearchParams } from "react-router"
 import { useConfirmStageTwo } from "../hooks/useConfirmStageTwo"
+import SuccessModal from "@module/Customer/components/SuccessModal"
 
 const signatureSchema = z.object({
     signature: z.string().min(1, "Signature is required"),
@@ -28,7 +29,8 @@ const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
     const [searchParams] = useSearchParams()
     const accountId = searchParams.get("accountId")
     const { areAllChecked, getFirstUncheckedKey, setShowErrors } = useDocumentAgreementsStore()
-    const { confirmStageTwoAsync, isLoading } = useConfirmStageTwo()
+    const { confirmStageTwoAsync, isLoading, confirmData } = useConfirmStageTwo()
+    const [isModalOpen, setIsModalOpen] = useState(false)
     const submitButtonRef = useRef<HTMLButtonElement>(null)
 
     const form = useForm<SignatureSchemaType>({
@@ -76,6 +78,7 @@ const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
         try {
             const response = await confirmStageTwoAsync(payload)
             console.log("Document submission successful:", response)
+            setIsModalOpen(true)
         } catch (error) {
             console.error("Document submission failed:", error)
         }
@@ -108,6 +111,13 @@ const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
                     </Button>
                 </Stack>
             </Stack>
+
+            <SuccessModal
+                open={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onContinue={() => setIsModalOpen(false)}
+                message={confirmData?.message}
+            />
         </Box>
     )
 }

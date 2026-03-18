@@ -2,7 +2,6 @@ import { useMutation } from "@tanstack/react-query"
 import { confirmStageTwo } from "@/api/services/customer"
 import {
     confirmStageTwoResponseSchema,
-    transformConfirmStageTwoData,
     type ConfirmStageTwoTransformed,
 } from "@/api/services/customer/schemas/confirmStageTwoSchema"
 import type { ConfirmStageTwoPayload } from "@/api/types/customer"
@@ -12,7 +11,7 @@ export const useConfirmStageTwo = () => {
         mutationFn: async (payload: ConfirmStageTwoPayload) => {
             const response = await confirmStageTwo(payload)
             const validatedData = confirmStageTwoResponseSchema.parse(response)
-            return transformConfirmStageTwoData(validatedData)
+            return validatedData
         },
     })
 
