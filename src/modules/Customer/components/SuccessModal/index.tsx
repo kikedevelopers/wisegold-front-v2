@@ -46,8 +46,8 @@ export const SuccessModal = ({ open, onClose, onContinue }: SuccessModalProps) =
                         src={handshakeIcon}
                         alt="Handshake"
                         style={{
-                            width: "200px",
-                            height: "200px",
+                            width: "180px",
+                            height: "180px",
                         }}
                     />
 
@@ -69,7 +69,6 @@ export const SuccessModal = ({ open, onClose, onContinue }: SuccessModalProps) =
                         variant="contained"
                         onClick={onContinue}
                         sx={{
-                            mt: 2,
                             borderRadius: 2,
                             textTransform: "none",
                             fontSize: "0.95rem",

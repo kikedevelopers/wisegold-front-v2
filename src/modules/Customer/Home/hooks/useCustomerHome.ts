@@ -4,7 +4,7 @@ import { useCustomerAcknowledgementStore } from "../../components/CustomerAcknow
 import { useAccountStatus } from "../../components/AccountTypeSelector/hooks/useAccountStatus"
 import type { AccountTypeValue } from "@/utils/account_types"
 
-export type CustomerHomeView = "loading" | "selector" | "dashboard" | "acknowledgement" | "account_application" | "additional_info" | "completed"
+export type CustomerHomeView = "loading" | "selector" | "dashboard" | "corporate_info" | "acknowledgement" | "account_application" | "additional_info" | "completed"
 
 export const useCustomerHome = () => {
     const navigate = useNavigate()
@@ -40,6 +40,7 @@ export const useCustomerHome = () => {
             return "dashboard"
         }
 
+        if (current_step === "corporate_info") return "corporate_info"
         if (current_step === "acknowledgement") return "acknowledgement"
         if (current_step === "account_application") return "account_application"
         if (current_step === "additional_info") return "additional_info"
@@ -54,6 +55,10 @@ export const useCustomerHome = () => {
 
     const handleAcknowledgementSuccess = () => {
         setCurrentStep("account_application")
+    }
+
+    const handleCorporateInfoContinue = () => {
+        setCurrentStep("acknowledgement")
     }
 
     const handleAccountApplicationSign = () => {
@@ -96,6 +101,7 @@ export const useCustomerHome = () => {
         showPendingModal,
         handleAccountTypeSelect,
         handleAcknowledgementSuccess,
+        handleCorporateInfoContinue,
         handleAccountApplicationSign,
         handleContinuePendingProcess,
         handleClosePendingModal,

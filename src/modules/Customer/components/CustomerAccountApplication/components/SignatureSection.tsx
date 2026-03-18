@@ -76,8 +76,7 @@ const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
         }
 
         try {
-            const response = await confirmStageTwoAsync(payload)
-            console.log("Document submission successful:", response)
+            await confirmStageTwoAsync(payload)
             setIsModalOpen(true)
         } catch (error) {
             console.error("Document submission failed:", error)
@@ -115,7 +114,7 @@ const SignatureSection = ({ checkboxRefs }: SignatureSectionProps) => {
             <SuccessModal
                 open={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                onContinue={() => setIsModalOpen(false)}
+                onContinue={() => window.location.replace("/")}
                 message={confirmData?.message}
             />
         </Box>

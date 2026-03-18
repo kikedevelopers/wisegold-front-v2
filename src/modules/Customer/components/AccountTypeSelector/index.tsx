@@ -32,8 +32,12 @@ interface AccountTypeSelectorProps {
 
 const AccountTypeSelector = ({ onSelect }: AccountTypeSelectorProps) => {
     const accountTypes = getAllAccountTypes()
-    const { showJointModal, handleAccountTypeClick, handleJointModalConfirm, handleJointModalClose } =
-        useAccountTypeSelector(onSelect)
+    const {
+        showJointModal,
+        handleAccountTypeClick,
+        handleJointModalConfirm,
+        handleJointModalClose,
+    } = useAccountTypeSelector(onSelect)
 
     return (
         <StyledContainer maxWidth="xl">

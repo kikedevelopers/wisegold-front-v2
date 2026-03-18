@@ -1,10 +1,11 @@
 import type { Response } from "../Response"
+import type { CorporateInformation } from "@module/Customer/components/CustomerAcknowledgement/hooks/useCustomerAcknowledgement.store"
 
 export interface RegisterAccountPayload {
     type_user: "primary"
     account_type: "individual" | "joint" | "corporate"
     email_invitations: string[]
-    corporative_information: Record<string, unknown>
+    corporative_information?: CorporateInformation
     ip_address: string
     signature: string
 }

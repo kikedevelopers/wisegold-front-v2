@@ -2,6 +2,7 @@ import { CircularProgress, Container } from "@mui/material"
 import AccountTypeSelector from "../components/AccountTypeSelector"
 import CustomerAcknowledgement from "../components/CustomerAcknowledgement"
 import CustomerAccountApplication from "../components/CustomerAccountApplication"
+import CorporateInformationStep from "../components/CorporateInformationStep"
 import PendingAccountModal from "../components/AccountTypeSelector/components/PendingAccountModal"
 import { useCustomerHome } from "./hooks/useCustomerHome"
 
@@ -14,6 +15,7 @@ const Home = () => {
         showPendingModal,
         handleAccountTypeSelect,
         handleAcknowledgementSuccess,
+        handleCorporateInfoContinue,
         handleContinuePendingProcess,
         handleClosePendingModal,
         // handleAccountApplicationSign will be used when signature is implemented
@@ -38,6 +40,10 @@ const Home = () => {
 
         if (currentView === "selector") {
             return <AccountTypeSelector onSelect={handleAccountTypeSelect} />
+        }
+
+        if (currentView === "corporate_info") {
+            return <CorporateInformationStep onContinue={handleCorporateInfoContinue} />
         }
 
         if (currentView === "acknowledgement" && selectedAccountType) {

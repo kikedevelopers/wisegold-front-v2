@@ -2,6 +2,7 @@ import { useCustomerAcknowledgementStore } from "../components/CustomerAcknowled
 import AccountTypeSelector from "../components/AccountTypeSelector"
 import CustomerAcknowledgement from "../components/CustomerAcknowledgement"
 import CustomerAccountApplication from "../components/CustomerAccountApplication"
+import CorporateInformationStep from "../components/CorporateInformationStep"
 import PendingAccountModal from "../components/AccountTypeSelector/components/PendingAccountModal"
 import { useAccountStatus } from "../components/AccountTypeSelector/hooks/useAccountStatus"
 import { useState, useMemo } from "react"
@@ -27,6 +28,9 @@ const CreateAccount = () => {
 
     const handleAccountTypeSelect = (accountType: AccountTypeValue) => {
         setSelectedAccountType(accountType)
+    }
+
+    const handleCorporateInfoContinue = () => {
         setCurrentStep("acknowledgement")
     }
 
@@ -58,6 +62,7 @@ const CreateAccount = () => {
     }
 
     const currentView = useMemo(() => {
+        if (current_step === "corporate_info") return "corporate_info"
         if (current_step === "acknowledgement") return "acknowledgement"
         if (current_step === "account_application") return "account_application"
         if (current_step === "additional_info") return "additional_info"
@@ -77,6 +82,10 @@ const CreateAccount = () => {
         <>
             {currentView === "selector" && (
                 <AccountTypeSelector onSelect={handleAccountTypeSelect} />
+            )}
+
+            {currentView === "corporate_info" && (
+                <CorporateInformationStep onContinue={handleCorporateInfoContinue} />
             )}
 
             {currentView === "acknowledgement" && selected_account_type && (

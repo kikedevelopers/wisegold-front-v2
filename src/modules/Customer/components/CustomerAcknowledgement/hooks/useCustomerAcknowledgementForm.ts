@@ -24,7 +24,7 @@ export const useCustomerAcknowledgementForm = ({
     const { data: statementsData, isLoading: isLoadingStatements } = useStatementsAgreements()
     const { data: clientData, isLoading: isLoadingClientData } = useClientInformation()
 
-    const { joint_members_emails } = useCustomerAcknowledgementStore()
+    const { joint_members_emails, corporate_information } = useCustomerAcknowledgementStore()
     const { registerAccountAsync, isLoading: isSubmitting } = useRegisterAccount()
 
     const accountTypeInfo = getAccountTypeByValue(accountType)
@@ -44,7 +44,7 @@ export const useCustomerAcknowledgementForm = ({
             type_user: "primary",
             account_type: accountType,
             email_invitations: joint_members_emails,
-            corporative_information: {},
+            corporative_information: corporate_information || undefined,
             ip_address: data.ip_address,
             signature: data.signature,
         }

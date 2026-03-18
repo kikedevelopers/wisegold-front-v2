@@ -71,7 +71,7 @@ export const getClientInformation = async () => {
 }
 
 export const registerAccount = async (payload: RegisterAccountPayload) => {
-    const { data } = await api.post<RegisterAccountResponse>("/account/register", payload)
+    const { data } = await api.post<RegisterAccountResponse>("/account/register", { ...payload, account_type: (payload.account_type === "corporate") ? "corporative" : payload.account_type })
     return data
 }
 
