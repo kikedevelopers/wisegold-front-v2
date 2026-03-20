@@ -4,6 +4,8 @@ import type { ClosedPrices } from "@/api/types/global"
 export type PriceType = "closing" | "market"
 export type HoldingsReportVariant = "default" | "admin"
 
+export type UserType = "admin" | "client" | "broker" | "agent"
+
 export interface HoldingsReportProps {
     holdings?: AccountHoldings
     prices?: ClosedPrices

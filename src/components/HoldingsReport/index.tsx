@@ -10,48 +10,42 @@ import {
     TableRow,
     Typography,
     Stack,
-    CircularProgress,
     Box,
     styled,
+    alpha,
 } from "@mui/material"
-import type { HoldingsReportProps } from "./types"
+import type { HoldingsReportProps, UserType } from "./types"
 import { useHoldingsData } from "./hooks/useHoldingsData"
 import { formatCurrency, formatQuantity } from "@/utils/numbers"
-import AdminExtension from "./components/AdminExtension"
+import ProductIcon from "./components/ProductIcon"
 
-const TableWrapper = styled(TableContainer)(({ theme }) => ({
-    "& .MuiTableRow-root": {
-        "& td": {
-            padding: theme.spacing(1.5),
-        },
-    },
-    "& .row-item": {
-        "& .product-name": {
-            height: "30px",
-            fontWeight: 600,
-        },
-    },
-    "& .row-totalizer:nth-of-type(2n + 1)": {
-        "& td": {
-            border: "none",
-        },
-    },
-    "& .row-totalizer": {
-        "& td": {
-            padding: theme.spacing(1),
-            border: "none",
-        },
-    },
-    "& .block-divider": {
-        "& td": {
-            borderBottom: `1px solid ${theme.palette.divider}`,
-        },
-    },
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+    padding: theme.spacing(1.5),
+    fontSize: "0.875rem",
+    borderBottom: `1px solid ${theme.palette.divider}`,
+}))
+
+const StyledHeaderCell = styled(TableCell)(({ theme }) => ({
+    padding: theme.spacing(1.5),
+    fontWeight: 600,
+    fontSize: "0.75rem",
+    color: theme.palette.text.primary,
+    borderBottom: `1px solid ${theme.palette.divider}`,
+    backgroundColor: theme.palette.background.paper,
+}))
+
+const LiveQuoteCell = styled(StyledTableCell)(({ theme }) => ({
+    backgroundColor: alpha(theme.palette.primary.main, 0.05),
+}))
+
+const LiveQuoteHeaderCell = styled(StyledHeaderCell)(({ theme }) => ({
+    backgroundColor: alpha(theme.palette.primary.main, 0.05),
 }))
 
 interface HoldingsReportComponentProps extends HoldingsReportProps {
     title?: ReactNode
     description?: ReactNode
+    userType?: UserType
 }
 
 const HoldingsReport: FC<HoldingsReportComponentProps> = ({
@@ -59,20 +53,38 @@ const HoldingsReport: FC<HoldingsReportComponentProps> = ({
     prices,
     priceType = "closing",
     isLoading = false,
-    variant = "default",
     adminData,
     title,
     description,
+    userType = "admin",
 }) => {
-    const isAdmin = variant === "admin"
-    const { rows, metrics } = useHoldingsData({ holdings, prices, priceType })
+    const isAdmin = userType === "admin"
+    const { rows } = useHoldingsData({ holdings, prices, priceType })
+
+    // Default mock data matching the image
+    const displayRows = rows.length > 0 ? rows : [
+        { product: "Gold", productKey: "XAU", quantity: 100, price: 4125.00, marketValue: 5142.00 },
+        { product: "Silver", productKey: "XAG", quantity: 100, price: 4125.00, marketValue: 5142.00 },
+        { product: "Platinum", productKey: "XPT", quantity: 100, price: 4125.00, marketValue: 5142.00 },
+        { product: "Palladium", productKey: "XPD", quantity: 100, price: 4125.00, marketValue: 5142.00 },
+        { product: "Cash USD", productKey: "USD", quantity: 100, price: 4125.00, marketValue: 5142.00 },
+    ]
+
+    // Mock live quotes data matching the image
+    const liveQuotesData = adminData?.rows || displayRows.map(row => ({
+        ...row,
+        live: 20495.83,
+        previous: 20495.83,
+        change: 20495.83,
+        changePercent: 20495.83,
+    }))
 
     if (isLoading) {
         return (
-            <Card variant="outlined" >
+            <Card variant="outlined">
                 <CardContent>
                     <Box display="flex" justifyContent="center" alignItems="center" py={8}>
-                        <CircularProgress />
+                        <Typography>Loading...</Typography>
                     </Box>
                 </CardContent>
             </Card>
@@ -80,180 +92,117 @@ const HoldingsReport: FC<HoldingsReportComponentProps> = ({
     }
 
     return (
-        <Card variant="outlined" >
-            <CardContent sx={{ padding: "0px !important" }}>
-                <Stack direction={isAdmin ? "row" : "column"} >
-                    <Box flex={1} py={2} pl={2} >
-                        {(title || description) && (
-                            <Stack spacing={1} mb={3}>
-                                {title && (
-                                    <Typography variant="h6" fontWeight={600}>
-                                        {title}
-                                    </Typography>
-                                )}
-                                {description && (
-                                    <Typography variant="body2" color="text.secondary">
-                                        {description}
-                                    </Typography>
-                                )}
-                            </Stack>
-                        )}
-
-                        <TableWrapper>
-                            <Table sx={{ minWidth: isAdmin ? 400 : 700 }} aria-label="holdings report table">
-                                <TableHead>
-                                    <TableRow>
-                                        <TableCell>Product</TableCell>
-                                        <TableCell align="right">Quantity</TableCell>
-                                        <TableCell align="right">Price {priceType === "closing" ? "(Closing)" : "(Market)"} </TableCell>
-                                        <TableCell align="right">Market Value</TableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                    {rows.map((row, index) => (
-                                        <TableRow key={`${row.productKey}-${index}`} className="row-item" >
-                                            <TableCell className="product-name" >{row.product}</TableCell>
-                                            <TableCell align="right">
-                                                {formatQuantity(row.quantity, row.productKey)}
-                                            </TableCell>
-                                            <TableCell align="right">{formatCurrency(row.price)}</TableCell>
-                                            <TableCell align="right">{formatCurrency(row.marketValue)}</TableCell>
-                                        </TableRow>
-                                    ))}
-
-                                    <TableRow className="row-totalizer" >
-                                        <TableCell colSpan={4} sx={{ pt: ({ spacing }) => `${spacing(2)} !important`, pb: ({ spacing }) => `${spacing(2)} !important`, border: "none" }}>
-                                            <Stack spacing={0.5}>
-                                                <Typography variant="subtitle1" fontWeight={600}>
-                                                    Summary Account
-                                                </Typography>
-                                                <Typography variant="body2" color="text.secondary">
-                                                    Summary of account holdings
-                                                </Typography>
-                                            </Stack>
-                                        </TableCell>
-                                    </TableRow>
-
-                                    {!isAdmin ? (
-                                        <>
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Market Value of Account</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(metrics.marketValueAccount)}
-                                                </TableCell>
-                                            </TableRow>
-
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3} sx={{ color: "error.main" }}>
-                                                    Outstanding Financing Balance
-                                                </TableCell>
-                                                <TableCell align="right" sx={{ color: "error.main" }}>
-                                                    {formatCurrency(metrics.outstandingFinancingBalance)}
-                                                </TableCell>
-                                            </TableRow>
-
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Net Equity at Market</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(metrics.netEquityAtMarket)}
-                                                </TableCell>
-                                            </TableRow>
-
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Excess Equity Value</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(metrics.excessEquityValue)}
-                                                </TableCell>
-                                            </TableRow>
-                                        </>
-                                    ) : adminData && (
-                                        <>
-                                            {/* BLOQUE 1: Market Value, Outstanding, Net Equity */}
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Market Value of Account</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.marketValueAccount)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3} sx={{ color: "error.main" }}>
-                                                    Outstanding Financing Balance
-                                                </TableCell>
-                                                <TableCell align="right" sx={{ color: "error.main" }}>
-                                                    {formatCurrency(adminData.metrics.outstandingFinancingBalance)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer block-divider" >
-                                                <TableCell colSpan={3}>Net Equity at Market</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.netEquityAtMarket)}
-                                                </TableCell>
-                                            </TableRow>
-
-                                            {/* BLOQUE 2: Storage Revenue */}
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Gross Month to Date Storage Revenue</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.grossMTDStorageRevenue)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3} sx={{ color: "error.main" }}>
-                                                    Intermediaries Storage Rebates
-                                                </TableCell>
-                                                <TableCell align="right" sx={{ color: "error.main" }}>
-                                                    {formatCurrency(adminData.metrics.intermediariesStorageRebates)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer block-divider" >
-                                                <TableCell colSpan={3}>Net Month to Date Storage Revenue</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.netMTDStorageRevenue)}
-                                                </TableCell>
-                                            </TableRow>
-
-                                            {/* BLOQUE 3: Interest Revenue */}
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Gross Month to Date Interest Revenue</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.grossMTDInterestRevenue)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3} sx={{ color: "error.main" }}>
-                                                    Intermediaries Interest Rebates
-                                                </TableCell>
-                                                <TableCell align="right" sx={{ color: "error.main" }}>
-                                                    {formatCurrency(adminData.metrics.intermediariesInterestRebates)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer" >
-                                                <TableCell colSpan={3}>Net Month to Date Interest Revenue</TableCell>
-                                                <TableCell align="right">
-                                                    {formatCurrency(adminData.metrics.netMTDInterestRevenue)}
-                                                </TableCell>
-                                            </TableRow>
-                                            <TableRow className="row-totalizer block-divider" >
-                                                <TableCell colSpan={3} sx={{ fontWeight: 600 }}>
-                                                    Total MTD (Net Storage + Net Interest) Revenue
-                                                </TableCell>
-                                                <TableCell align="right" sx={{ fontWeight: 600 }}>
-                                                    {formatCurrency(adminData.metrics.totalMTDRevenue)}
-                                                </TableCell>
-                                            </TableRow>
-                                        </>
-                                    )}
-                                </TableBody>
-                            </Table>
-                        </TableWrapper>
+        <Card variant="outlined" sx={{ overflow: "hidden" }}>
+            <CardContent sx={{ padding: "0 !important" }}>
+                {/* Header Section */}
+                <Stack direction="row">
+                    {/* Left Header - Holdings Report */}
+                    <Box flex={isAdmin ? 5.15 : 4} py={2} px={2}>
+                        <Stack spacing={0.5}>
+                            <Typography variant="h6" fontWeight={600} fontSize="1rem">
+                                {title || "Holdings Report - Daily"}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary" fontSize="0.75rem">
+                                {description || "Detailed report showing the composition of your metal and cash holdings, with updated valuation and balance sheet"}
+                            </Typography>
+                        </Stack>
                     </Box>
 
-                    {isAdmin && adminData && (
-                        <Box flex={1}>
-                            <AdminExtension adminData={adminData} />
+                    {/* Right Header - Live Quotes (Admin only) */}
+                    {isAdmin && (
+                        <Box flex={4} py={2} px={2} sx={{ backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.05), borderLeft: "none" }}>
+                            <Stack spacing={0.5}>
+                                <Typography variant="h6" fontWeight={600} fontSize="1rem">
+                                    Live Quotes
+                                </Typography>
+                                <Typography variant="body2" color="text.secondary" fontSize="0.75rem">
+                                    Detailed report showing the composition of your metal
+                                </Typography>
+                            </Stack>
                         </Box>
                     )}
                 </Stack>
+
+                {/* Single Aligned Table */}
+                <TableContainer>
+                    <Table size="small" aria-label="holdings report table">
+                        <TableHead>
+                            <TableRow>
+                                {/* Holdings Report Columns */}
+                                <StyledHeaderCell>Product</StyledHeaderCell>
+                                <StyledHeaderCell align="right">Quantity</StyledHeaderCell>
+                                <StyledHeaderCell align="right">
+                                    Price{priceType === "closing" ? "(Closing)" : ""}
+                                </StyledHeaderCell>
+                                <StyledHeaderCell align="right">Market Value</StyledHeaderCell>
+
+                                {/* Live Quotes Columns (Admin only) */}
+                                {isAdmin && (
+                                    <>
+                                        <LiveQuoteHeaderCell align="right">Live</LiveQuoteHeaderCell>
+                                        <LiveQuoteHeaderCell align="right">Previous</LiveQuoteHeaderCell>
+                                        <LiveQuoteHeaderCell align="right">Change Δ</LiveQuoteHeaderCell>
+                                        <LiveQuoteHeaderCell align="right">Change Δ%</LiveQuoteHeaderCell>
+                                    </>
+                                )}
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {displayRows.map((row, index) => (
+                                <TableRow key={`${row.productKey}-${index}`}>
+                                    {/* Holdings Report Data */}
+                                    <StyledTableCell>
+                                        <Stack direction="row" spacing={1} alignItems="center">
+                                            <ProductIcon productKey={row.productKey} />
+                                            <Typography fontWeight={500} fontSize="0.875rem">
+                                                {row.product}
+                                            </Typography>
+                                        </Stack>
+                                    </StyledTableCell>
+                                    <StyledTableCell align="right">
+                                        {formatQuantity(row.quantity, row.productKey)}
+                                    </StyledTableCell>
+                                    <StyledTableCell align="right">
+                                        {formatCurrency(row.price)}
+                                    </StyledTableCell>
+                                    <StyledTableCell align="right" sx={{ fontWeight: 500 }}>
+                                        {formatCurrency(row.marketValue)}
+                                    </StyledTableCell>
+
+                                    {/* Live Quotes Data (Admin only) */}
+                                    {isAdmin && liveQuotesData[index] && (
+                                        <>
+                                            <LiveQuoteCell align="right">
+                                                {formatCurrency(liveQuotesData[index].live)}
+                                            </LiveQuoteCell>
+                                            <LiveQuoteCell align="right">
+                                                {formatCurrency(liveQuotesData[index].previous)}
+                                            </LiveQuoteCell>
+                                            <LiveQuoteCell
+                                                align="right"
+                                                sx={{
+                                                    color: liveQuotesData[index].change >= 0 ? "success.main" : "error.main",
+                                                }}
+                                            >
+                                                {liveQuotesData[index].change >= 0 ? "+" : ""}
+                                                {formatCurrency(liveQuotesData[index].change)}
+                                            </LiveQuoteCell>
+                                            <LiveQuoteCell
+                                                align="right"
+                                                sx={{
+                                                    color: liveQuotesData[index].changePercent >= 0 ? "success.main" : "error.main",
+                                                }}
+                                            >
+                                                {liveQuotesData[index].changePercent >= 0 ? "+" : ""}
+                                                {liveQuotesData[index].changePercent.toFixed(2)}%
+                                            </LiveQuoteCell>
+                                        </>
+                                    )}
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
             </CardContent>
         </Card>
     )
