@@ -1,5 +1,7 @@
 import HoldingsReport from "@component/HoldingsReport"
 import type { AdminHoldingsData } from "@component/HoldingsReport/types"
+import { Box, Stack } from "@mui/material"
+import SummaryAccount from "./components/SummaryAccount"
 
 const MOCK_ADMIN_DATA: AdminHoldingsData = {
     rows: [
@@ -98,14 +100,19 @@ const MOCK_PRICES = {
 
 const Portfolio = () => {
     return (
-        <HoldingsReport
-            variant="admin"
-            holdings={MOCK_HOLDINGS}
-            prices={MOCK_PRICES}
-            adminData={MOCK_ADMIN_DATA}
-            title="Admin Portfolio Overview"
-            description="Comprehensive view of all holdings with live market data and revenue metrics"
-        />
+        <Box>
+            <HoldingsReport
+                userType="admin"
+                holdings={MOCK_HOLDINGS}
+                prices={MOCK_PRICES}
+                adminData={MOCK_ADMIN_DATA}
+                title="Holdings Report - Daily"
+                description="Detailed report showing the composition of your metal and cash holdings, with updated valuation and balance sheet"
+            />
+            <Stack spacing={2} mt={2}>
+                <SummaryAccount metrics={MOCK_ADMIN_DATA.metrics} />
+            </Stack>
+        </Box>
     )
 }
 
