@@ -126,7 +126,7 @@ const SummaryAccount: FC<SummaryAccountProps> = ({ metrics, timestamps }) => {
 
     const formatTimestamp = (timestamp: string) => {
         if (!timestamp) return "N/A"
-        return dayjs(timestamp).format("dddd, MMMM Do, YYYY h:mm A z")
+        return dayjs(timestamp).format("dddd, MMMM Do, YYYY h:mm A")
     }
 
     const liveValues = {

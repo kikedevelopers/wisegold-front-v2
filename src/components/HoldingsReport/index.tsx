@@ -110,7 +110,7 @@ const HoldingsReport: FC<HoldingsReportComponentProps> = ({
 
                     {/* Right Header - Live Quotes (Admin only) */}
                     {isAdmin && (
-                        <Box flex={4} py={2} px={2} sx={{ backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.05), borderLeft: "none" }}>
+                        <Box flex={3.68} py={2} px={2} sx={{ backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.05), borderLeft: "none" }}>
                             <Stack spacing={0.5}>
                                 <Typography variant="h6" fontWeight={600} fontSize="1rem">
                                     Live Quotes
