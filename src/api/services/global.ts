@@ -104,6 +104,14 @@ export const getHoldingsReportData = async (): Promise<HoldingsReportData> => {
         changePercent: 0,
     })
 
+    // Extract timestamps from first available metal price (they should be the same for all)
+    const firstMetal = prices.AU || prices.AG || prices.PT || prices.PD
+    const timestamps = {
+        closingTimestamp: firstMetal?.ClosingTimestamp || "",
+        liveTimestamp: firstMetal?.LiveTimestamp || "",
+        previousTimestamp: firstMetal?.PreviousTimestamp || "",
+    }
+
     return {
         rows,
         metrics: {
@@ -120,5 +128,6 @@ export const getHoldingsReportData = async (): Promise<HoldingsReportData> => {
             totalMTDRevenue: all_metrics.total_mtd_revenue || 0,
         },
         balance,
+        timestamps,
     }
 }

@@ -53,8 +53,14 @@ export const formatQuantity = (value: unknown, productKey: string): string => {
     const hasDecimals = num % 1 !== 0
 
     if (!hasDecimals) {
-        return num.toString()
+        return new Intl.NumberFormat("en-US", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+        }).format(num)
     }
 
-    return num.toFixed(4).replace(/\.?0+$/, "")
+    return new Intl.NumberFormat("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+    }).format(num)
 }

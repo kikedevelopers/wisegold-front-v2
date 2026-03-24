@@ -103,8 +103,15 @@ export interface TransformedMetrics {
     totalMTDRevenue: number
 }
 
+export interface PriceTimestamps {
+    closingTimestamp: string
+    liveTimestamp: string
+    previousTimestamp: string
+}
+
 export interface HoldingsReportData {
     rows: HoldingRow[]
     metrics: TransformedMetrics
     balance: Balance
+    timestamps: PriceTimestamps
 }

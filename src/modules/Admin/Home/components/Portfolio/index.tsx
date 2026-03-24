@@ -34,7 +34,7 @@ const Portfolio = () => {
         )
     }
 
-    const { rows, metrics, balance } = holdingsData
+    const { rows, metrics, balance, timestamps } = holdingsData
 
     // Transform balance to simple prices object for HoldingsComposition
     const prices = {
@@ -71,7 +71,7 @@ const Portfolio = () => {
             />
             <Grid container spacing={2} mt={2}>
                 <Grid size={{ xs: 12, md: 7 }}>
-                    <SummaryAccount metrics={metrics} />
+                    <SummaryAccount metrics={metrics} timestamps={timestamps} />
                 </Grid>
                 <Grid size={{ xs: 12, md: 5 }}>
                     <Stack spacing={2}>

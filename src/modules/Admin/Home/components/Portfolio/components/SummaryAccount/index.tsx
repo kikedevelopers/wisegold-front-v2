@@ -14,6 +14,7 @@ import {
     styled,
     alpha,
 } from "@mui/material"
+import dayjs from "dayjs"
 import { formatCurrency } from "@/utils/numbers"
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -102,9 +103,14 @@ interface SummaryAccountProps {
         netMTDInterestRevenue: number
         totalMTDRevenue: number
     }
+    timestamps?: {
+        closingTimestamp: string
+        liveTimestamp: string
+        previousTimestamp: string
+    }
 }
 
-const SummaryAccount: FC<SummaryAccountProps> = ({ metrics }) => {
+const SummaryAccount: FC<SummaryAccountProps> = ({ metrics, timestamps }) => {
     const closingValues = {
         marketValue: metrics.marketValueAccount,
         outstandingFinancing: metrics.outstandingFinancingBalance,
@@ -116,6 +122,11 @@ const SummaryAccount: FC<SummaryAccountProps> = ({ metrics }) => {
         interestRebates: metrics.intermediariesInterestRebates,
         netInterestRevenue: metrics.netMTDInterestRevenue,
         totalRevenue: metrics.totalMTDRevenue,
+    }
+
+    const formatTimestamp = (timestamp: string) => {
+        if (!timestamp) return "N/A"
+        return dayjs(timestamp).format("dddd, MMMM Do, YYYY h:mm A z")
     }
 
     const liveValues = {
@@ -220,13 +231,13 @@ const SummaryAccount: FC<SummaryAccountProps> = ({ metrics }) => {
                 <Box py={1.5} px={2} borderTop={1} borderColor="divider" bgcolor={alpha("#000", 0.02)}>
                     <Stack spacing={0.5} alignItems="flex-end">
                         <Typography variant="caption" color="text.secondary" fontSize="0.75rem">
-                            Live Prices: Friday, January 9th, 2026 9:44 AM EST
+                            Live Prices: {timestamps ? formatTimestamp(timestamps.liveTimestamp) : "N/A"}
                         </Typography>
                         <Typography variant="caption" color="text.secondary" fontSize="0.75rem">
-                            Previous Prices: Thursday, January 8th, 2026 1:30 PM EST
+                            Previous Prices: {timestamps ? formatTimestamp(timestamps.previousTimestamp) : "N/A"}
                         </Typography>
                         <Typography variant="caption" color="text.secondary" fontSize="0.75rem">
-                            Closing Prices: Thursday, January 8th, 2026 1:30 PM EST
+                            Closing Prices: {timestamps ? formatTimestamp(timestamps.closingTimestamp) : "N/A"}
                         </Typography>
                     </Stack>
                 </Box>
