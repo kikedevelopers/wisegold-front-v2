@@ -36,22 +36,31 @@ const CapitalRatioChart: FC<CapitalRatioChartProps> = ({
                 <Typography variant="h6" fontWeight={600} fontSize="1rem" gutterBottom>
                     Capital Ratio
                 </Typography>
-                <Stack direction="row" spacing={2} alignItems="center" justifyContent="flex-start">
-                    <Box sx={{ display: "flex", justifyContent: "center", flexShrink: 0 }}>
+                <Stack direction="row" alignItems="center" justifyContent="center">
+                    <Box sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        width: 220,
+                        height: 220,
+                        position: "relative"
+                    }}>
                         <PieChart
                             series={[
                                 {
                                     data,
-                                    innerRadius: 50,
-                                    outerRadius: 80,
+                                    innerRadius: 45,
+                                    outerRadius: 70,
                                     paddingAngle: 0,
                                     cornerRadius: 0,
+                                    cx: 110,
+                                    cy: 110,
                                     highlightScope: { fade: "global", highlight: "item" },
-                                    faded: { innerRadius: 50, additionalRadius: -5, color: "gray" },
+                                    faded: { innerRadius: 45, additionalRadius: -5, color: "gray" },
                                 },
                             ]}
-                            width={250}
-                            height={250}
+                            width={220}
+                            height={220}
                             slotProps={{
                                 legend: {
                                     hidden: true,
