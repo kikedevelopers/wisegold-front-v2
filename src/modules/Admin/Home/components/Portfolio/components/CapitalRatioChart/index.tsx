@@ -36,22 +36,22 @@ const CapitalRatioChart: FC<CapitalRatioChartProps> = ({
                 <Typography variant="h6" fontWeight={600} fontSize="1rem" gutterBottom>
                     Capital Ratio
                 </Typography>
-                <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
-                    <Box sx={{ display: "flex", justifyContent: "center" }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="flex-start">
+                    <Box sx={{ display: "flex", justifyContent: "center", flexShrink: 0 }}>
                         <PieChart
                             series={[
                                 {
                                     data,
-                                    innerRadius: 45,
-                                    outerRadius: 75,
+                                    innerRadius: 50,
+                                    outerRadius: 80,
                                     paddingAngle: 0,
                                     cornerRadius: 0,
                                     highlightScope: { fade: "global", highlight: "item" },
-                                    faded: { innerRadius: 45, additionalRadius: -5, color: "gray" },
+                                    faded: { innerRadius: 50, additionalRadius: -5, color: "gray" },
                                 },
                             ]}
-                            width={160}
-                            height={160}
+                            width={250}
+                            height={250}
                             slotProps={{
                                 legend: {
                                     hidden: true,
@@ -59,7 +59,7 @@ const CapitalRatioChart: FC<CapitalRatioChartProps> = ({
                             }}
                         />
                     </Box>
-                    <Stack spacing={1.5}>
+                    <Stack spacing={1.5} sx={{ flexShrink: 0 }}>
                         <Stack direction="row" spacing={1.5} alignItems="center">
                             <Box sx={{ width: 16, height: 16, borderRadius: 1, bgcolor: "#FF6B6B" }} />
                             <Typography variant="body2" fontSize="0.875rem" color="text.secondary">

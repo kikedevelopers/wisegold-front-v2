@@ -1,8 +1,9 @@
 import HoldingsReport from "@component/HoldingsReport"
 import type { AdminHoldingsData } from "@component/HoldingsReport/types"
-import { Box, Grid } from "@mui/material"
+import { Box, Grid, Stack } from "@mui/material"
 import SummaryAccount from "./components/SummaryAccount"
 import CapitalRatioChart from "./components/CapitalRatioChart"
+import HoldingsComposition from "./components/HoldingsComposition"
 
 const MOCK_ADMIN_DATA: AdminHoldingsData = {
     rows: [
@@ -111,14 +112,20 @@ const Portfolio = () => {
                 description="Detailed report showing the composition of your metal and cash holdings, with updated valuation and balance sheet"
             />
             <Grid container spacing={2} mt={2}>
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid size={{ xs: 12, md: 7 }}>
                     <SummaryAccount metrics={MOCK_ADMIN_DATA.metrics} />
                 </Grid>
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <CapitalRatioChart
-                        outstandingFinancingBalance={MOCK_ADMIN_DATA.metrics.outstandingFinancingBalance}
-                        netEquityAtMarket={MOCK_ADMIN_DATA.metrics.netEquityAtMarket}
-                    />
+                <Grid size={{ xs: 12, md: 5 }}>
+                    <Stack spacing={2}>
+                        <CapitalRatioChart
+                            outstandingFinancingBalance={MOCK_ADMIN_DATA.metrics.outstandingFinancingBalance}
+                            netEquityAtMarket={MOCK_ADMIN_DATA.metrics.netEquityAtMarket}
+                        />
+                        <HoldingsComposition
+                            holdings={MOCK_HOLDINGS.balance}
+                            prices={MOCK_PRICES}
+                        />
+                    </Stack>
                 </Grid>
             </Grid>
         </Box>
