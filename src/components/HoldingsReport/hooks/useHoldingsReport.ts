@@ -1,23 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
-import { getGeneralStatusAccounts } from "@/api/services/broker"
-import { getClosedPrices } from "@/api/services/global"
+import { getHoldingsReportData } from "@/api/services/global"
+import type { HoldingsReportData } from "@/api/types/global"
 
 export const useHoldingsReport = () => {
-    const holdingsQuery = useQuery({
+    return useQuery<HoldingsReportData>({
         queryKey: ["holdings-report"],
-        queryFn: getGeneralStatusAccounts,
+        queryFn: getHoldingsReportData,
+        staleTime: 1000 * 60 * 5, // 5 minutes
+        refetchInterval: 1000 * 60 * 5, // Refetch every 5 minutes
     })
-
-    const pricesQuery = useQuery({
-        queryKey: ["closed-prices"],
-        queryFn: getClosedPrices,
-    })
-
-    const isLoading = holdingsQuery.isLoading || pricesQuery.isLoading
-
-    return {
-        holdings: holdingsQuery.data,
-        prices: pricesQuery.data,
-        isLoading,
-    }
 }

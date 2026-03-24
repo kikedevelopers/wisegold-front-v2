@@ -1,6 +1,13 @@
 import api from ".."
 import type { GetBrokerCodeBySubDomainFnResponse, GetBrokerCodeBySubDomainApiResponse } from "../types/broker"
-import type { GetRatesApiResponse, ClosedPrices } from "../types/global"
+import type {
+    GetRatesApiResponse,
+    ClosedPrices,
+    GeneralStatusApiResponse,
+    GetPricesApiResponse,
+    HoldingsReportData,
+    HoldingRow
+} from "../types/global"
 
 export const getBrokerCodeBySubDomain = async (): Promise<GetBrokerCodeBySubDomainFnResponse> => {
     const { data } = await api.get<GetBrokerCodeBySubDomainApiResponse>("/broker/registry")
@@ -31,4 +38,87 @@ export const getClosedPrices = async (): Promise<ClosedPrices> => {
     })
 
     return pricesMap
+}
+
+export const getGeneralAccountStatus = async (): Promise<GeneralStatusApiResponse> => {
+    const { data } = await api.get<GeneralStatusApiResponse>("/account/general_status_accounts_by_broker_session")
+    return data
+}
+
+export const getLivePrices = async (): Promise<GetPricesApiResponse> => {
+    const { data } = await api.get<GetPricesApiResponse>("/sesion/get_prices")
+    return data
+}
+
+const PRODUCT_NAMES: Record<string, string> = {
+    AU: "Gold (AU)",
+    AG: "Silver (AG)",
+    PT: "Platinum (PT)",
+    PD: "Palladium (PD)",
+    USD: "Cash (USD)",
+}
+
+export const getHoldingsReportData = async (): Promise<HoldingsReportData> => {
+    const [generalStatus, livePrices] = await Promise.all([
+        getGeneralAccountStatus(),
+        getLivePrices(),
+    ])
+
+    const { all_metrics, balance } = generalStatus.data
+    const { prices } = livePrices.data
+
+    const rows: HoldingRow[] = []
+
+    // Add metal holdings (AU, AG, PT, PD)
+    const metals: Array<"AU" | "AG" | "PT" | "PD"> = ["AU", "AG", "PT", "PD"]
+    metals.forEach((metal) => {
+        const quantity = balance[metal] || 0
+        const priceDetail = prices[metal]
+
+        if (quantity > 0 || priceDetail) {
+            rows.push({
+                product: PRODUCT_NAMES[metal],
+                productKey: metal,
+                quantity,
+                price: priceDetail?.ClosingValue || 0,
+                marketValue: quantity * (priceDetail?.ClosingValue || 0),
+                live: priceDetail?.LiveValue || 0,
+                previous: priceDetail?.PreviousValue || 0,
+                change: priceDetail?.Change || 0,
+                changePercent: parseFloat(priceDetail?.ChangePercent || "0"),
+            })
+        }
+    })
+
+    // Add Cash USD
+    const usdBalance = balance.USD || 0
+    rows.push({
+        product: PRODUCT_NAMES.USD,
+        productKey: "USD",
+        quantity: usdBalance,
+        price: 1,
+        marketValue: usdBalance,
+        live: 1,
+        previous: 1,
+        change: 0,
+        changePercent: 0,
+    })
+
+    return {
+        rows,
+        metrics: {
+            marketValueAccount: all_metrics.market_value_account,
+            outstandingFinancingBalance: all_metrics.outstanding_financing_balance,
+            netEquityAtMarket: all_metrics.net_equity_at_market,
+            excessEquityValue: all_metrics.excess_equity_value,
+            grossMTDStorageRevenue: all_metrics.gross_mtd_storage_revenue || 0,
+            intermediariesStorageRebates: all_metrics.intermediaries_storage_rebates || 0,
+            netMTDStorageRevenue: all_metrics.net_mtd_storage_revenue || 0,
+            grossMTDInterestRevenue: all_metrics.gross_mtd_interest_revenue || 0,
+            intermediariesInterestRebates: all_metrics.intermediaries_interest_rebates || 0,
+            netMTDInterestRevenue: all_metrics.net_mtd_interest_revenue || 0,
+            totalMTDRevenue: all_metrics.total_mtd_revenue || 0,
+        },
+        balance,
+    }
 }
