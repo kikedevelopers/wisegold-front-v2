@@ -13,6 +13,7 @@ import AppLayout from "@module/AppLayout"
 import { loaderGetAuthenticatedUser } from "../loaders/getAuthenticatedUser"
 import PagesError from "@component/PagesError"
 import Home from "@module/Home"
+import Rates from "@module/Rates"
 import Customers from "@module/Broker/Customers"
 import AccountProfile from "@module/Broker/components/CustomerProfileRequest/components/AccountProfile"
 import CreateAccount from "@module/Customer/CreateAccount"
@@ -46,6 +47,10 @@ export const useAppRoutes = () => {
                 {
                     path: "/customers",
                     element: <Customers />
+                },
+                {
+                    path: "/rates",
+                    element: <Rates />
                 },
                 {
                     path: "/customers/:accountId",
