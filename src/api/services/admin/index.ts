@@ -1,4 +1,9 @@
 import api from "@/api"
+import type { ListAdminCustomersResponse } from "@/api/types/admin/ListCustomers"
+import {
+    listCustomersResponseSchema,
+    transformCustomersData,
+} from "./schemas/listCustomersSchema"
 import {
     listIdentityValidationResponseSchema,
     transformIdentityValidationData,
@@ -75,4 +80,15 @@ export const getApertureFile = async (payload: ApertureFileRequest): Promise<str
     const { data } = await api.post("/admin/get_aperture_file", validatedPayload)
     const parsed = apertureFileResponseSchema.parse(data)
     return transformApertureFileData(parsed)
+}
+
+export const listAdminCustomers = async (): Promise<ListAdminCustomersResponse> => {
+    try {
+        const { data } = await api.get("/client/list_client_admin/false")
+        const parsed = listCustomersResponseSchema.parse(data)
+        return transformCustomersData(parsed.data)
+    } catch (error) {
+        console.error("[listAdminCustomers] Error fetching customers:", error)
+        return []
+    }
 }

@@ -1,23 +1,9 @@
 import { type FC, useState } from "react"
-import {
-    Box,
-    Card,
-    CardContent,
-    Typography,
-    Tabs,
-    Tab,
-    styled,
-    Stack,
-    Grid,
-} from "@mui/material"
+import { TabContext, TabPanel, TabList } from "@mui/lab"
+import { Box, Container, Tab, Typography, styled } from "@mui/material"
+import { RateCard, SectionTitle, type RateCategory } from "./components"
 
 // Mock data structure matching the API response
-interface RateCategory {
-    id: string
-    name: string
-    value: number
-}
-
 interface RatesData {
     accountCollateralParameters: RateCategory[]
     interestRates: RateCategory[]
@@ -41,18 +27,18 @@ const MOCK_RATES: RatesData = {
     ],
 }
 
-const StyledTabs = styled(Tabs)(({ theme }) => ({
-    borderBottom: `1px solid ${theme.palette.divider}`,
+const StyledTabList = styled(TabList)(({ theme }) => ({
+    minHeight: 48,
     "& .MuiTabs-flexContainer": {
-        gap: theme.spacing(4),
+        gap: theme.spacing(2),
     },
     "& .MuiTab-root": {
+        minWidth: 120,
+        padding: "12px 24px",
         textTransform: "none",
         fontSize: "0.875rem",
         fontWeight: 500,
         color: theme.palette.text.secondary,
-        padding: theme.spacing(2, 0),
-        minWidth: "auto",
         "&.Mui-selected": {
             color: theme.palette.text.primary,
             fontWeight: 600,
@@ -64,90 +50,51 @@ const StyledTabs = styled(Tabs)(({ theme }) => ({
     },
 }))
 
-const RateCard: FC<{ rate: RateCategory }> = ({ rate }) => (
-    <Card
-        variant="outlined"
-        sx={{
-            borderRadius: 2,
-            transition: "all 0.2s ease",
-            cursor: "pointer",
-            "&:hover": {
-                borderColor: "primary.main",
-                boxShadow: (theme) => theme.shadows[2],
-            },
-        }}
-    >
-        <CardContent
-            sx={{
-                padding: 2,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                textAlign: "center",
-                gap: 1,
-            }}
-        >
-            <Typography
-                variant="caption"
-                color="text.secondary"
-                fontSize="0.625rem"
-                fontWeight={500}
-                sx={{ textTransform: "uppercase", letterSpacing: "0.025em" }}
-            >
-                {rate.name}
-            </Typography>
-            <Typography variant="h5" fontWeight={700} fontSize="1.25rem">
-                {rate.value.toFixed(2).replace(".", ",")}%
-            </Typography>
-        </CardContent>
-    </Card>
-)
-
-const SectionTitle: FC<{ children: React.ReactNode }> = ({ children }) => (
-    <Typography
-        variant="subtitle2"
-        fontWeight={600}
-        fontSize="0.75rem"
-        color="text.primary"
-        sx={{ textTransform: "uppercase", letterSpacing: "0.025em" }}
-    >
-        {children}
-    </Typography>
-)
-
 const Rates: FC = () => {
-    const [activeTab, setActiveTab] = useState(0)
+    const [activeTab, setActiveTab] = useState("interest-rates")
 
-    const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
+    const handleTabChange = (_event: React.SyntheticEvent, newValue: string) => {
         setActiveTab(newValue)
     }
 
     const renderRatesContent = () => (
-        <Stack spacing={4}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 4, py: 3 }}>
             {/* Account Collateral Parameters Section */}
             <Box>
                 <SectionTitle>Account Collateral Parameters</SectionTitle>
-                <Grid container spacing={2} sx={{ mt: 1.5 }}>
+                <Box
+                    sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 2,
+                        mt: 1.5,
+                        justifyContent: "flex-start",
+                    }}
+                >
                     {MOCK_RATES.accountCollateralParameters.map((rate) => (
-                        <Grid key={rate.id} size={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
-                            <RateCard rate={rate} />
-                        </Grid>
+                        <RateCard key={rate.id} rate={rate} />
                     ))}
-                </Grid>
+                </Box>
             </Box>
 
             {/* Interest Rates Section */}
             <Box>
                 <SectionTitle>Interest Rates</SectionTitle>
-                <Grid container spacing={2} sx={{ mt: 1.5 }}>
+                <Box
+                    sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 2,
+                        mt: 1.5,
+                        justifyContent: "flex-start",
+                    }}
+                >
                     {MOCK_RATES.interestRates.map((rate) => (
-                        <Grid key={rate.id} size={{ xs: 6, sm: 4, md: 3, lg: 1.5 }}>
-                            <RateCard rate={rate} />
-                        </Grid>
+                        <RateCard key={rate.id} rate={rate} />
                     ))}
-                </Grid>
+                </Box>
             </Box>
-        </Stack>
+        </Box>
     )
 
     const renderClosingPricesContent = () => (
@@ -159,19 +106,35 @@ const Rates: FC = () => {
     )
 
     return (
-        <Box sx={{ width: "100%" }}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                <StyledTabs value={activeTab} onChange={handleTabChange}>
-                    <Tab label="Interest Rates" />
-                    <Tab label="Closing Prices" />
-                </StyledTabs>
-            </Box>
-
-            <Box sx={{ py: 3 }}>
-                {activeTab === 0 && renderRatesContent()}
-                {activeTab === 1 && renderClosingPricesContent()}
-            </Box>
-        </Box>
+        <Container maxWidth="xl">
+            <TabContext value={activeTab}>
+                <Box
+                    sx={{
+                        width: "100%",
+                        position: "relative",
+                        overflowX: "unset",
+                    }}
+                >
+                    <StyledTabList onChange={handleTabChange}>
+                        <Tab label="Interest Rates" value="interest-rates" />
+                        <Tab label="Closing Prices" value="closing-prices" />
+                    </StyledTabList>
+                    <Box sx={{
+                        borderBottom: (theme) => `1px solid ${theme.palette.grey[300]}`,
+                        position: "absolute",
+                        bottom: 3,
+                        right: "-9vw",
+                        width: "100vw",
+                    }} />
+                </Box>
+                <TabPanel value="interest-rates" sx={{ px: 0 }}>
+                    {renderRatesContent()}
+                </TabPanel>
+                <TabPanel value="closing-prices" sx={{ px: 0 }}>
+                    {renderClosingPricesContent()}
+                </TabPanel>
+            </TabContext>
+        </Container>
     )
 }
 

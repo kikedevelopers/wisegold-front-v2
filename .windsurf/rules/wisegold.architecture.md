@@ -37,3 +37,29 @@ Responsabilidad: Cada archivo debe contener una sola entidad (una clase, un comp
     Errores: Usa bloques try-catch en los puntos de entrada (Controladores/Hooks) y lanza excepciones personalizadas en la capa de servicios.
 
     Validaciones: Toda entrada de datos (especialmente de formularios o APIs) debe ser validada antes de procesar cálculos financieros.
+
+## Reglas de Arquitectura de UI (Material UI + Styled Components)
+
+### 1. Segregación de Styled Components
+
+**Regla:** Está prohibido definir componentes creados con `styled()` dentro de los archivos principales de componentes funcionales (`.tsx`).
+
+**Protocolo de acción:**
+
+- Todos los componentes estilizados deben residir en la carpeta `components/styled`.
+- El archivo debe llevar un nombre descriptivo (ej. `Rates.styled.ts` o `Common.styled.ts`).
+- Cascade debe exportar estos componentes para que sean importados en el componente funcional correspondiente.
+
+### 2. Estructura de Archivos Requerida
+
+Cuando Cascade cree o refactorice un componente como `Rates.tsx`, debe seguir este esquema:
+
+1.  **Componente Estilizado:** `components/styled/Rates.styled.ts` (Contiene `styled(Tabs)`, `styled(Box)`, etc.)
+2.  **Componente Lógico:** `components/Rates.tsx` (Contiene la lógica de React, JSX e importa los estilos).
+
+### 3. Ejemplo de Refactorización Automática
+
+Si Cascade detecta componentes `styled` en un archivo principal, debe proponer:
+
+- "Mover `StyledTabs` a `components/styled/Rates.styled.ts`"
+- "Importar `StyledTabs` en `components/Rates.tsx`"
