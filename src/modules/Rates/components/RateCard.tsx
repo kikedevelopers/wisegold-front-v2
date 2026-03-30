@@ -1,14 +1,14 @@
 import { type FC } from "react"
 import { Card, CardContent, Typography } from "@mui/material"
 
-export interface RateCategory {
-    id: string
+export interface RateItem {
+    calculate: boolean
     name: string
     value: number
 }
 
 interface RateCardProps {
-    rate: RateCategory
+    rate: RateItem
 }
 
 export const RateCard: FC<RateCardProps> = ({ rate }) => (

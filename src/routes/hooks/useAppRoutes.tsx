@@ -17,6 +17,7 @@ import Rates from "@module/Rates"
 import AccountProfile from "@module/Broker/components/CustomerProfileRequest/components/AccountProfile"
 import CreateAccount from "@module/Customer/CreateAccount"
 import CustomerList from "@/modules/pages/CustomerList"
+import CustomerAccountDetails from "@/modules/pages/CustomerAccountDetails"
 
 type BrowserRouter = Parameters<typeof createBrowserRouter>
 
@@ -55,6 +56,10 @@ export const useAppRoutes = () => {
                 {
                     path: "/customers/:accountId",
                     element: <AccountProfile />
+                },
+                {
+                    path: "/holdig/details/:customer_id",
+                    element: <CustomerAccountDetails />
                 }
             ]
         }

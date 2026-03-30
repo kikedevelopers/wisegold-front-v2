@@ -1,31 +1,8 @@
 import { type FC, useState } from "react"
 import { TabContext, TabPanel, TabList } from "@mui/lab"
-import { Box, Container, Tab, Typography, styled } from "@mui/material"
-import { RateCard, SectionTitle, type RateCategory } from "./components"
-
-// Mock data structure matching the API response
-interface RatesData {
-    accountCollateralParameters: RateCategory[]
-    interestRates: RateCategory[]
-}
-
-const MOCK_RATES: RatesData = {
-    accountCollateralParameters: [
-        { id: "1", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "2", name: "Minimum Required Collateral", value: 20.0 },
-    ],
-    interestRates: [
-        { id: "3", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "4", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "5", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "6", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "7", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "8", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "9", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "10", name: "Minimum Required Collateral", value: 20.0 },
-        { id: "11", name: "Minimum Required Collateral", value: 20.0 },
-    ],
-}
+import { Box, Container, Tab, CircularProgress, styled } from "@mui/material"
+import { RateCard, SectionTitle } from "./components"
+import { useGetRates } from "./hooks/useGetRates"
 
 const StyledTabList = styled(TabList)(({ theme }) => ({
     minHeight: 48,
@@ -52,9 +29,20 @@ const StyledTabList = styled(TabList)(({ theme }) => ({
 
 const Rates: FC = () => {
     const [activeTab, setActiveTab] = useState("interest-rates")
+    const { data: rates, isLoading } = useGetRates()
 
     const handleTabChange = (_event: React.SyntheticEvent, newValue: string) => {
         setActiveTab(newValue)
+    }
+
+    if (isLoading) {
+        return (
+            <Container maxWidth="xl">
+                <Box display="flex" justifyContent="center" alignItems="center" py={8}>
+                    <CircularProgress />
+                </Box>
+            </Container>
+        )
     }
 
     const renderRatesContent = () => (
@@ -71,8 +59,8 @@ const Rates: FC = () => {
                         justifyContent: "flex-start",
                     }}
                 >
-                    {MOCK_RATES.accountCollateralParameters.map((rate) => (
-                        <RateCard key={rate.id} rate={rate} />
+                    {rates?.accountCollateralParameters.map((rate, index) => (
+                        <RateCard key={`collateral-${index}`} rate={rate} />
                     ))}
                 </Box>
             </Box>
@@ -89,8 +77,26 @@ const Rates: FC = () => {
                         justifyContent: "flex-start",
                     }}
                 >
-                    {MOCK_RATES.interestRates.map((rate) => (
-                        <RateCard key={rate.id} rate={rate} />
+                    {rates?.interestRates.map((rate, index) => (
+                        <RateCard key={`interest-${index}`} rate={rate} />
+                    ))}
+                </Box>
+            </Box>
+
+            {/* Premium Discount Rebates Section */}
+            <Box>
+                <SectionTitle>Premium Discount Rebates</SectionTitle>
+                <Box
+                    sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: 2,
+                        mt: 1.5,
+                        justifyContent: "flex-start",
+                    }}
+                >
+                    {rates?.premiumDiscountRebates.map((rate, index) => (
+                        <RateCard key={`rebate-${index}`} rate={rate} />
                     ))}
                 </Box>
             </Box>
@@ -98,10 +104,8 @@ const Rates: FC = () => {
     )
 
     const renderClosingPricesContent = () => (
-        <Box py={4}>
-            <Typography variant="body1" color="text.secondary" textAlign="center">
-                Closing Prices content will be implemented here
-            </Typography>
+        <Box py={4} display="flex" justifyContent="center" alignItems="center">
+            <CircularProgress />
         </Box>
     )
 

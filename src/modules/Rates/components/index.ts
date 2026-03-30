@@ -1,2 +1,2 @@
-export { RateCard, type RateCategory } from "./RateCard"
+export { RateCard, type RateItem } from "./RateCard"
 export { SectionTitle } from "./SectionTitle"

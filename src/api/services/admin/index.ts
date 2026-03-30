@@ -36,6 +36,16 @@ import {
     transformApertureFileData,
     type ApertureFileRequest,
 } from "./schemas/apertureFileSchema"
+import {
+    ratesResponseSchema,
+    transformRatesData,
+    type RatesTransformed,
+} from "./schemas/ratesSchema"
+import {
+    clientDetailsByIdResponseSchema,
+    transformClientDetailsData,
+    type ClientDetailsTransformed,
+} from "./schemas/clientDetailsByIdSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -91,4 +101,25 @@ export const listAdminCustomers = async (): Promise<ListAdminCustomersResponse> 
         console.error("[listAdminCustomers] Error fetching customers:", error)
         return []
     }
+}
+
+export const getRates = async (): Promise<RatesTransformed> => {
+    const { data } = await api.get("/admin/get_rates")
+    const parsed = ratesResponseSchema.parse(data)
+    return transformRatesData(parsed.data)
+}
+
+export const getClientDetailsById = async (
+    customerId: string
+): Promise<ClientDetailsTransformed> => {
+    const { data } = await api.get(`/admin/get_admin_client_details_by_id/${customerId}`)
+    const result = clientDetailsByIdResponseSchema.safeParse(data)
+
+    if (!result.success) {
+        console.error("[getClientDetailsById] Zod validation errors:", JSON.stringify(result.error.issues, null, 2))
+        console.error("[getClientDetailsById] Raw data received:", JSON.stringify(data, null, 2))
+        throw new Error(`Schema validation failed: ${result.error.issues.map((i) => `${i.path.join(".")} - ${i.message}`).join("; ")}`)
+    }
+
+    return transformClientDetailsData(result.data.data)
 }

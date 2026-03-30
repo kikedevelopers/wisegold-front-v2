@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react"
+import { useMemo, useCallback } from "react"
 import { Box, Button, ButtonGroup, CircularProgress, Container, styled } from "@mui/material"
 import { type GridColDef } from "@mui/x-data-grid"
+import { useNavigate } from "react-router"
 import DataGrid from "@/components/DataGrid"
 import { useGetAdminCustomers } from "./hooks/useGetAdminCustomers"
 import type { AdminCustomer } from "@/api/types/admin/ListCustomers"
@@ -24,16 +25,15 @@ const StyledButtonGroup = styled(ButtonGroup)(({ theme }) => ({
 
 const AdminCustomerList = () => {
     const { data: customers, isLoading } = useGetAdminCustomers()
-    const [, setSelectedCustomerId] = useState<string | null>(null)
+    const navigate = useNavigate()
 
-    const handleHoldingClick = (customerId: string) => {
-        console.log("Holding clicked for customer:", customerId)
-        setSelectedCustomerId(customerId)
-    }
+    const handleHoldingClick = useCallback((customerId: string) => {
+        navigate(`/holdig/details/${customerId}`)
+    }, [navigate])
 
-    const handleProfileClick = (customerId: string) => {
+    const handleProfileClick = useCallback((customerId: string) => {
         console.log("Profile clicked for customer:", customerId)
-    }
+    }, [])
 
     const columns: GridColDef<AdminCustomer>[] = useMemo(
         () => [
@@ -144,7 +144,7 @@ const AdminCustomerList = () => {
                 },
             },
         ],
-        []
+        [handleHoldingClick, handleProfileClick]
     )
 
     if (isLoading) {

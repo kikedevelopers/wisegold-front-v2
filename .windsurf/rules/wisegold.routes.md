@@ -8,6 +8,8 @@ trigger: always_on
   - /
   - /customers
   - /customers/:accountId
+  - /accounts/:accountId
+  - /holdig/details/:customer_id
 - **CLIENT**:
   - /
   - /create-account
@@ -15,7 +17,13 @@ trigger: always_on
   - /
   - /customers
   - /customers/:accountId
+  - /holdig/details/:customer_id
 - **AGENT**:
   - /
   - /customers
   - /customers/:accountId
+  - /holdig/details/:customer_id
+
+# Archivo de enrutamiento
+
+- `src/routes/hooks/useAppRoutes.tsx`
