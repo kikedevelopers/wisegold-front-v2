@@ -46,6 +46,11 @@ import {
     transformClientDetailsData,
     type ClientDetailsTransformed,
 } from "./schemas/clientDetailsByIdSchema"
+import {
+    simpleBalanceByIdResponseSchema,
+    transformSimpleBalanceData,
+    type SimpleBalanceTransformed,
+} from "./schemas/simpleBalanceByIdSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -122,4 +127,19 @@ export const getClientDetailsById = async (
     }
 
     return transformClientDetailsData(result.data.data)
+}
+
+export const getSimpleBalanceById = async (
+    accountId: string
+): Promise<SimpleBalanceTransformed> => {
+    const { data } = await api.get(`/transaction/simple_balance_by_id/${accountId}`)
+    const result = simpleBalanceByIdResponseSchema.safeParse(data)
+
+    if (!result.success) {
+        console.error("[getSimpleBalanceById] Zod validation errors:", JSON.stringify(result.error.issues, null, 2))
+        console.error("[getSimpleBalanceById] Raw data received:", JSON.stringify(data, null, 2))
+        throw new Error(`Schema validation failed: ${result.error.issues.map((i) => `${i.path.join(".")} - ${i.message}`).join("; ")}`)
+    }
+
+    return transformSimpleBalanceData(result.data.data)
 }

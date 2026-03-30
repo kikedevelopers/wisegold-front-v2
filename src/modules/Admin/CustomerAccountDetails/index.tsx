@@ -8,6 +8,7 @@ import { ErrorState } from "./components/ErrorState"
 import { EmptyAccountsState } from "./components/EmptyAccountsState"
 import { AccountHeader } from "./components/AccountHeader"
 import { PortfolioSection } from "./components/PortfolioSection"
+import PortfolioTab from "./components/Portfolio"
 
 const AdminCustomerAccountDetails = () => {
     const [activeTab, setActiveTab] = useState("portfolio")
@@ -98,7 +99,12 @@ const AdminCustomerAccountDetails = () => {
                 selectedAccountId={accountIdFromQuery}
                 onAccountChange={setAccountId}
             />
-
+            <PortfolioSection
+                availableBalance={availableBalance}
+                portfolio={transactionDetails.portfolio}
+                metalPrices={metalPrices}
+                currency="usd"
+            />
             <Box sx={{ mt: 2 }}>
                 <TabContext value={activeTab}>
                     <Box
@@ -164,12 +170,7 @@ const AdminCustomerAccountDetails = () => {
                     </Box>
 
                     <TabPanel value="portfolio" sx={{ p: 0, pt: 2 }}>
-                        <PortfolioSection
-                            availableBalance={availableBalance}
-                            portfolio={transactionDetails.portfolio}
-                            metalPrices={metalPrices}
-                            currency="usd"
-                        />
+                        <PortfolioTab accountId={accountIdFromQuery} transactionDetails={transactionDetails} />
                     </TabPanel>
 
                     <TabPanel value="transactions" sx={{ p: 0, pt: 2 }}>
