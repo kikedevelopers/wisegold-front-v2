@@ -1,9 +1,11 @@
-import { Box, Container, Typography } from "@mui/material"
+import { Container } from "@mui/material"
+import { useMemo } from "react"
 import { useCustomerAccountDetails } from "./hooks/useCustomerAccountDetails"
 import { LoadingState } from "./components/LoadingState"
 import { ErrorState } from "./components/ErrorState"
 import { EmptyAccountsState } from "./components/EmptyAccountsState"
 import { AccountHeader } from "./components/AccountHeader"
+import { PortfolioSection } from "./components/PortfolioSection"
 
 const AdminCustomerAccountDetails = () => {
     const {
@@ -16,6 +18,24 @@ const AdminCustomerAccountDetails = () => {
         accountIdFromQuery,
         setAccountId,
     } = useCustomerAccountDetails()
+
+    const availableBalance = useMemo(() => {
+        if (!transactionDetails) return 0
+        const usdItem = transactionDetails.portfolio.find((p) => p.symbol === "USD")
+        return usdItem?.total || 0
+    }, [transactionDetails])
+
+    const metalPrices = useMemo(() => {
+        if (!transactionDetails) return []
+        return transactionDetails.metals_transactions
+            .filter((t) => t.pricing_snapshot && t.pricing_snapshot.asset)
+            .map((t) => ({
+                symbol: t.pricing_snapshot!.asset,
+                name: t.pricing_snapshot!.asset,
+                price: t.pricing_snapshot!.total,
+                timestamp: t.created_at,
+            }))
+    }, [transactionDetails])
 
     if (isLoadingClient) {
         return <LoadingState />
@@ -54,49 +74,12 @@ const AdminCustomerAccountDetails = () => {
                 onAccountChange={setAccountId}
             />
 
-            <Box sx={{ py: 3, px: 2 }}>
-                <Box sx={{ mt: 3 }}>
-                    <Typography variant="h6" gutterBottom>
-                        Información de Contacto
-                    </Typography>
-                    <Typography variant="body1">
-                        <strong>Dirección:</strong> {clientDetails.contact_information.address1}{" "}
-                        {clientDetails.contact_information.address2}
-                    </Typography>
-                    <Typography variant="body1">
-                        <strong>Ciudad:</strong> {clientDetails.contact_information.city},{" "}
-                        {clientDetails.contact_information.state}
-                    </Typography>
-                    <Typography variant="body1">
-                        <strong>Código Postal:</strong> {clientDetails.contact_information.zipcode}
-                    </Typography>
-                </Box>
-
-                <Box sx={{ mt: 3 }}>
-                    <Typography variant="h6" gutterBottom>
-                        Detalles de la Cuenta
-                    </Typography>
-                    <Typography variant="body1">
-                        <strong>Número de Cuenta:</strong> {transactionDetails.account_number}
-                    </Typography>
-                    <Typography variant="body1">
-                        <strong>Tipo de Cuenta:</strong> {transactionDetails.account_type}
-                    </Typography>
-                </Box>
-
-                <Box sx={{ mt: 3 }}>
-                    <Typography variant="h6" gutterBottom>
-                        Holdings de Metales
-                    </Typography>
-                    {clientDetails.accounts
-                        .find((acc) => acc.account_id === accountIdFromQuery)
-                        ?.metal_holdings.map((holding) => (
-                            <Typography key={holding.symbol} variant="body1">
-                                <strong>{holding.symbol}:</strong> {holding.total_ounces} oz
-                            </Typography>
-                        ))}
-                </Box>
-            </Box>
+            <PortfolioSection
+                availableBalance={availableBalance}
+                portfolio={transactionDetails.portfolio}
+                metalPrices={metalPrices}
+                currency="usd"
+            />
         </Container>
     )
 }
