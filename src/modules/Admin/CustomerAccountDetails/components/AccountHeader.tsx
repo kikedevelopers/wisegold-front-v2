@@ -44,7 +44,7 @@ export const AccountHeader = ({
             }}
         >
             <Box>
-                <Typography variant="caption" color="text.secondary" sx={{ textTransform: "uppercase", fontSize: "0.75rem", letterSpacing: "0.5px" }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.75rem", letterSpacing: "0.5px" }}>
                     Client
                 </Typography>
                 <Typography variant="h6" sx={{ fontWeight: 500, mt: 0.5 }}>
@@ -56,7 +56,7 @@ export const AccountHeader = ({
             </Box>
 
             <Box>
-                <Typography variant="caption" color="text.secondary" sx={{ textTransform: "uppercase", fontSize: "0.75rem", letterSpacing: "0.5px" }}>
+                <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.75rem", letterSpacing: "0.5px" }}>
                     Professional Intermediary
                 </Typography>
                 <Typography variant="h6" sx={{ fontWeight: 500, mt: 0.5 }}>

@@ -1,5 +1,7 @@
 import { Box, Button, Card, CardContent, Typography, styled } from "@mui/material"
 import { useMemo } from "react"
+import dayjs from "dayjs"
+import { formatCurrency as formatCurrencyUtil } from "../../../../utils/numbers"
 
 const DiamondIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -8,6 +10,37 @@ const DiamondIcon = () => (
         <path d="M2 9h20" />
     </svg>
 )
+
+const CubeIcon = ({ type }: { type: "single" | "stacked" | "hexagon" | "diamond" }) => {
+    const icons = {
+        single: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+        ),
+        stacked: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+        ),
+        hexagon: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z" />
+                <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+            </svg>
+        ),
+        diamond: (
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 3h12l4 6-10 13L2 9l4-6z" />
+                <path d="M11 3L8 9l4 13 4-13-3-6z" />
+                <path d="M2 9h20" />
+            </svg>
+        ),
+    }
+    return icons[type] || icons.single
+}
 
 interface ActionButtonProps {
     variant?: "contained" | "outlined"
@@ -65,19 +98,11 @@ interface PortfolioSectionProps {
     currency?: string
 }
 
-const METAL_CONFIG: Record<string, { name: string; icon: string }> = {
-    AU: { name: "Gold", icon: "🏅" },
-    AG: { name: "Silver", icon: "🥈" },
-    PT: { name: "Platinum", icon: "⚪" },
-    PD: { name: "Palladium", icon: "⚫" },
-}
-
-const formatCurrency = (value: number, currency: string = "usd"): string => {
-    const formatted = new Intl.NumberFormat("de-DE", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(value)
-    return `$ ${formatted} ${currency.toLowerCase()}`
+const METAL_CONFIG: Record<string, { name: string; iconType: "single" | "stacked" | "hexagon" | "diamond" }> = {
+    AU: { name: "Gold", iconType: "single" },
+    AG: { name: "Silver", iconType: "stacked" },
+    PT: { name: "Platinum", iconType: "hexagon" },
+    PD: { name: "Palladium", iconType: "diamond" },
 }
 
 export const PortfolioSection = ({
@@ -95,9 +120,9 @@ export const PortfolioSection = ({
             return {
                 symbol,
                 name: config.name,
-                icon: config.icon,
+                iconType: config.iconType,
                 price: priceData?.price || 0,
-                timestamp: priceData?.timestamp || new Date().toISOString(),
+                timestamp: priceData?.timestamp || dayjs().toISOString(),
                 holding: holding?.total_ounces || 0,
             }
         })
@@ -108,16 +133,18 @@ export const PortfolioSection = ({
             sx={{
                 display: "flex",
                 justifyContent: "space-between",
-                alignItems: "flex-start",
+                alignItems: "center",
                 gap: 4,
                 py: 4,
                 px: 2,
+                borderBottom: "1px solid",
+                borderBottomColor: "#e5e7eb",
             }}
         >
             <Box>
                 <Typography
                     sx={{
-                        fontSize: "0.75rem",
+                        fontSize: "1rem",
                         color: "#6b7280",
                         letterSpacing: "0.05em",
                         lineHeight: 1.5,
@@ -127,14 +154,14 @@ export const PortfolioSection = ({
                 </Typography>
                 <Typography
                     sx={{
-                        fontSize: "1.75rem",
+                        fontSize: "2.8rem",
                         fontWeight: 600,
                         color: "#1a1a4e",
                         mt: 0.5,
                         lineHeight: 1.2,
                     }}
                 >
-                    {formatCurrency(availableBalance, currency)}
+                    {formatCurrencyUtil(availableBalance, currency.toUpperCase())}
                 </Typography>
                 <Box sx={{ display: "flex", gap: 1.5, mt: 2.5 }}>
                     <ActionButton variant="contained">
@@ -148,107 +175,152 @@ export const PortfolioSection = ({
                 </Box>
             </Box>
 
-            <Box
-                sx={{
-                    display: "flex",
-                    gap: 0,
-                    border: "1px solid",
-                    borderColor: "divider",
-                    borderRadius: 2,
-                    overflow: "hidden",
-                }}
-            >
-                {displayMetals.map((metal, index) => (
-                    <Card
-                        key={metal.symbol}
+            <Box>
+                <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1, gap: 2 }}>
+                    <Button
                         sx={{
-                            minWidth: 140,
-                            boxShadow: "none",
-                            borderRadius: 0,
-                            borderRight:
-                                index < displayMetals.length - 1 ? "1px solid" : "none",
-                            borderColor: "divider",
-                            bgcolor: "background.paper",
+                            fontSize: "0.75rem",
+                            color: "#374151",
+                            fontWeight: 500,
+                            textTransform: "none",
+                            padding: 0,
+                            minWidth: "auto",
+                            lineHeight: 1.5,
+                            letterSpacing: "0.02em",
+                            "&:hover": {
+                                backgroundColor: "transparent",
+                                textDecoration: "underline",
+                            },
                         }}
                     >
-                        <CardContent sx={{ p: 2, "&:last-child": { pb: 2 }, textAlign: "center" }}>
-                            <Typography
-                                variant="h4"
-                                component="span"
-                                sx={{ fontSize: "1.5rem", display: "block", mb: 0.5 }}
-                            >
-                                {metal.icon}
-                            </Typography>
-                            <Typography
-                                variant="subtitle2"
-                                sx={{
-                                    fontWeight: 600,
-                                    textTransform: "capitalize",
-                                    mb: 0.5,
-                                }}
-                            >
-                                {metal.name}
-                            </Typography>
-                            <Typography
-                                variant="body2"
-                                sx={{
-                                    fontWeight: 500,
-                                    color: "text.primary",
-                                    mb: 0.5,
-                                }}
-                            >
-                                {formatCurrency(metal.price)}
-                            </Typography>
-                            <Typography
-                                variant="caption"
-                                color="text.secondary"
-                                sx={{ display: "block", mb: 1.5, fontSize: "0.65rem" }}
-                            >
-                                {new Date(metal.timestamp).toLocaleString("en-US", {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                })}
-                            </Typography>
-                            <Box sx={{ display: "flex", gap: 1, justifyContent: "center" }}>
-                                <Button
-                                    variant="outlined"
-                                    size="small"
+                        Spot
+                    </Button>
+                    <Button
+                        sx={{
+                            fontSize: "0.75rem",
+                            color: "#9ca3af",
+                            fontWeight: 400,
+                            textTransform: "none",
+                            padding: 0,
+                            minWidth: "auto",
+                            lineHeight: 1.5,
+                            letterSpacing: "0.02em",
+                            "&:hover": {
+                                backgroundColor: "transparent",
+                                textDecoration: "underline",
+                            },
+                        }}
+                    >
+                        Closing
+                    </Button>
+                </Box>
+                <Box
+                    sx={{
+                        display: "flex",
+                        gap: 0,
+                        border: "1.5px solid",
+                        borderColor: "#93c5fd",
+                        borderRadius: 3,
+                        overflow: "hidden",
+                        bgcolor: "#fff",
+                    }}
+                >
+                    {displayMetals.map((metal, index) => (
+                        <Card
+                            key={metal.symbol}
+                            sx={{
+                                width: 180,
+                                boxShadow: "none",
+                                borderRadius: 0,
+                                borderRight:
+                                    index < displayMetals.length - 1 ? "1px solid" : "none",
+                                borderColor: "#93c5fd",
+                                bgcolor: "transparent",
+                            }}
+                        >
+                            <CardContent sx={{ p: 3, "&:last-child": { pb: 3 }, textAlign: "center" }}>
+                                <Box sx={{ display: "flex", justifyContent: "center", mb: 1.5 }}>
+                                    <CubeIcon type={metal.iconType} />
+                                </Box>
+                                <Typography
                                     sx={{
-                                        borderColor: "grey.400",
-                                        color: "text.primary",
-                                        textTransform: "none",
-                                        fontSize: "0.7rem",
-                                        px: 1.5,
-                                        py: 0.5,
-                                        minWidth: "auto",
-                                        borderRadius: 1,
+                                        fontSize: "1rem",
+                                        fontWeight: 600,
+                                        color: "#111827",
+                                        mb: 1,
                                     }}
                                 >
-                                    Sell
-                                </Button>
-                                <Button
-                                    variant="outlined"
-                                    size="small"
+                                    {metal.name}
+                                </Typography>
+                                <Typography
                                     sx={{
-                                        borderColor: "grey.400",
-                                        color: "text.primary",
-                                        textTransform: "none",
-                                        fontSize: "0.7rem",
-                                        px: 1.5,
-                                        py: 0.5,
-                                        minWidth: "auto",
-                                        borderRadius: 1,
+                                        fontSize: "1.25rem",
+                                        fontWeight: 600,
+                                        color: "#6b7280",
+                                        mb: 1,
                                     }}
                                 >
-                                    Buy
-                                </Button>
-                            </Box>
-                        </CardContent>
-                    </Card>
-                ))}
+                                    {formatCurrencyUtil(metal.price)}
+                                </Typography>
+                                <Typography
+                                    sx={{
+                                        fontSize: "0.625rem",
+                                        color: "#9ca3af",
+                                        display: "block",
+                                        mb: 2,
+                                        letterSpacing: "0.02em",
+                                    }}
+                                >
+                                    {dayjs(metal.timestamp).format("YYYY-MM-DD HH:mm A")}
+                                </Typography>
+                                <Box sx={{ display: "flex", gap: 1.5, justifyContent: "center" }}>
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        sx={{
+                                            borderColor: "#d1d5db",
+                                            color: "#374151",
+                                            textTransform: "none",
+                                            fontSize: "0.75rem",
+                                            px: 2.5,
+                                            py: 0.75,
+                                            minWidth: 60,
+                                            borderRadius: 2,
+                                            fontWeight: 500,
+                                            "&:hover": {
+                                                borderColor: "#9ca3af",
+                                                bgcolor: "#f9fafb",
+                                            },
+                                        }}
+                                    >
+                                        Sell
+                                    </Button>
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        sx={{
+                                            borderColor: "#d1d5db",
+                                            color: "#374151",
+                                            textTransform: "none",
+                                            fontSize: "0.75rem",
+                                            px: 2.5,
+                                            py: 0.75,
+                                            minWidth: 60,
+                                            borderRadius: 2,
+                                            fontWeight: 500,
+                                            "&:hover": {
+                                                borderColor: "#9ca3af",
+                                                bgcolor: "#f9fafb",
+                                            },
+                                        }}
+                                    >
+                                        Buy
+                                    </Button>
+                                </Box>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </Box>
             </Box>
         </Box>
     )
