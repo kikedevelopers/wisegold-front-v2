@@ -1,0 +1,956 @@
+[getClientDetailsById] Zod validation errors: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "data",
+      "accounts",
+      0,
+      "account_number"
+    ],
+    "message": "Invalid input: expected string, received number"
+  }
+]
+overrideMethod @ installHook.js:1
+getClientDetailsById @ index.ts:124
+await in getClientDetailsById
+queryFn @ useGetClientDetails.ts:7
+fetchFn @ chunk-CUMQQ5TM.js?v=ae87c8c9:1087
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:797
+start @ chunk-CUMQQ5TM.js?v=ae87c8c9:839
+fetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1134
+#executeFetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1456
+onSubscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:1329
+subscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:19
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:3307
+subscribeToStore @ react-dom_client.js?v=ae87c8c9:6089
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18567
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+commitHookEffectListMount @ react-dom_client.js?v=ae87c8c9:9411
+commitHookPassiveMountEffects @ react-dom_client.js?v=ae87c8c9:9465
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11040
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11066
+flushPassiveEffects @ react-dom_client.js?v=ae87c8c9:13150
+(anónimas) @ react-dom_client.js?v=ae87c8c9:12776
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AdminCustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+CustomerAccountDetails @ index.tsx:10
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooksAgain @ react-dom_client.js?v=ae87c8c9:5729
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5665
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopConcurrentByScheduler @ react-dom_client.js?v=ae87c8c9:12557
+renderRootConcurrent @ react-dom_client.js?v=ae87c8c9:12539
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<CustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ useAppRoutes.tsx:62
+mountMemo @ react-dom_client.js?v=ae87c8c9:6527
+useMemo @ react-dom_client.js?v=ae87c8c9:18709
+exports.useMemo @ chunk-7YVJGWR2.js?v=ae87c8c9:947
+useAppRoutes @ useAppRoutes.tsx:28
+AppRouterProvider @ AppRouterProvider.tsx:6
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5654
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopSync @ react-dom_client.js?v=ae87c8c9:12424
+renderRootSync @ react-dom_client.js?v=ae87c8c9:12408
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AppRouterProvider>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ main.tsx:9Comprende este error
+installHook.js:1 [getClientDetailsById] Raw data received: {
+  "data": {
+    "accounts": [
+      {
+        "account_id": "69ab31cb9406a2ef47ab3682",
+        "account_number": 182977,
+        "account_type": "individual",
+        "metal_holdings": [
+          {
+            "symbol": "AU",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "AG",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "PT",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "PD",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "USD",
+            "total_ounces": 0
+          }
+        ]
+      }
+    ],
+    "affiliations": {
+      "broker_dealer": false,
+      "political_figure": false,
+      "public_company_officer": false
+    },
+    "contact_information": {
+      "address1": "AV. CARRERA 10 Manzana 2 - 201 LOS SAUCES",
+      "address2": "201",
+      "city": "Pamplona",
+      "country_citizenship": "Colombia",
+      "country_residency": "Colombia",
+      "date_birth": "1993-04-04T19:52:37.729Z",
+      "first_name": "Keishmer",
+      "home_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "last_name": "Pérez Torres",
+      "middle_name": "Enrique",
+      "mobile_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "prefix": "Mr.",
+      "same_country_as_residence": false,
+      "state": "Norte de Santander",
+      "work_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "zipcode": "545030"
+    },
+    "document_identity": {
+      "data_identity": {
+        "document_id_expiration": "2034-03-27T19:55:48.729Z",
+        "document_id_number": "BG333690",
+        "primary_id": "1090461676",
+        "type_document_id": "passport"
+      },
+      "file_references": [
+        {
+          "base64": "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
+overrideMethod @ installHook.js:1
+getClientDetailsById @ index.ts:125
+await in getClientDetailsById
+queryFn @ useGetClientDetails.ts:7
+fetchFn @ chunk-CUMQQ5TM.js?v=ae87c8c9:1087
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:797
+start @ chunk-CUMQQ5TM.js?v=ae87c8c9:839
+fetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1134
+#executeFetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1456
+onSubscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:1329
+subscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:19
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:3307
+subscribeToStore @ react-dom_client.js?v=ae87c8c9:6089
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18567
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+commitHookEffectListMount @ react-dom_client.js?v=ae87c8c9:9411
+commitHookPassiveMountEffects @ react-dom_client.js?v=ae87c8c9:9465
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11040
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11066
+flushPassiveEffects @ react-dom_client.js?v=ae87c8c9:13150
+(anónimas) @ react-dom_client.js?v=ae87c8c9:12776
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AdminCustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+CustomerAccountDetails @ index.tsx:10
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooksAgain @ react-dom_client.js?v=ae87c8c9:5729
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5665
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopConcurrentByScheduler @ react-dom_client.js?v=ae87c8c9:12557
+renderRootConcurrent @ react-dom_client.js?v=ae87c8c9:12539
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<CustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ useAppRoutes.tsx:62
+mountMemo @ react-dom_client.js?v=ae87c8c9:6527
+useMemo @ react-dom_client.js?v=ae87c8c9:18709
+exports.useMemo @ chunk-7YVJGWR2.js?v=ae87c8c9:947
+useAppRoutes @ useAppRoutes.tsx:28
+AppRouterProvider @ AppRouterProvider.tsx:6
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5654
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopSync @ react-dom_client.js?v=ae87c8c9:12424
+renderRootSync @ react-dom_client.js?v=ae87c8c9:12408
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AppRouterProvider>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ main.tsx:9Comprende este error
+installHook.js:1 [getClientDetailsById] Zod validation errors: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "data",
+      "accounts",
+      0,
+      "account_number"
+    ],
+    "message": "Invalid input: expected string, received number"
+  }
+]
+overrideMethod @ installHook.js:1
+getClientDetailsById @ index.ts:124
+await in getClientDetailsById
+queryFn @ useGetClientDetails.ts:7
+fetchFn @ chunk-CUMQQ5TM.js?v=ae87c8c9:1087
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:797
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:821
+Promise.then
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:817
+Promise.catch
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:801
+start @ chunk-CUMQQ5TM.js?v=ae87c8c9:839
+fetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1134
+#executeFetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1456
+onSubscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:1329
+subscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:19
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:3307
+subscribeToStore @ react-dom_client.js?v=ae87c8c9:6089
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18567
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+commitHookEffectListMount @ react-dom_client.js?v=ae87c8c9:9411
+commitHookPassiveMountEffects @ react-dom_client.js?v=ae87c8c9:9465
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11040
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11066
+flushPassiveEffects @ react-dom_client.js?v=ae87c8c9:13150
+(anónimas) @ react-dom_client.js?v=ae87c8c9:12776
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AdminCustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+CustomerAccountDetails @ index.tsx:10
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooksAgain @ react-dom_client.js?v=ae87c8c9:5729
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5665
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopConcurrentByScheduler @ react-dom_client.js?v=ae87c8c9:12557
+renderRootConcurrent @ react-dom_client.js?v=ae87c8c9:12539
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<CustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ useAppRoutes.tsx:62
+mountMemo @ react-dom_client.js?v=ae87c8c9:6527
+useMemo @ react-dom_client.js?v=ae87c8c9:18709
+exports.useMemo @ chunk-7YVJGWR2.js?v=ae87c8c9:947
+useAppRoutes @ useAppRoutes.tsx:28
+AppRouterProvider @ AppRouterProvider.tsx:6
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5654
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopSync @ react-dom_client.js?v=ae87c8c9:12424
+renderRootSync @ react-dom_client.js?v=ae87c8c9:12408
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AppRouterProvider>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ main.tsx:9Comprende este error
+installHook.js:1 [getClientDetailsById] Raw data received: {
+  "data": {
+    "accounts": [
+      {
+        "account_id": "69ab31cb9406a2ef47ab3682",
+        "account_number": 182977,
+        "account_type": "individual",
+        "metal_holdings": [
+          {
+            "symbol": "AU",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "AG",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "PT",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "PD",
+            "total_ounces": 0
+          },
+          {
+            "symbol": "USD",
+            "total_ounces": 0
+          }
+        ]
+      }
+    ],
+    "affiliations": {
+      "broker_dealer": false,
+      "political_figure": false,
+      "public_company_officer": false
+    },
+    "contact_information": {
+      "address1": "AV. CARRERA 10 Manzana 2 - 201 LOS SAUCES",
+      "address2": "201",
+      "city": "Pamplona",
+      "country_citizenship": "Colombia",
+      "country_residency": "Colombia",
+      "date_birth": "1993-04-04T19:52:37.729Z",
+      "first_name": "Keishmer",
+      "home_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "last_name": "Pérez Torres",
+      "middle_name": "Enrique",
+      "mobile_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "prefix": "Mr.",
+      "same_country_as_residence": false,
+      "state": "Norte de Santander",
+      "work_phone": {
+        "alpha": "COL",
+        "phone": "3186800595"
+      },
+      "zipcode": "545030"
+    },
+    "document_identity": {
+      "data_identity": {
+        "document_id_expiration": "2034-03-27T19:55:48.729Z",
+        "document_id_number": "BG333690",
+        "primary_id": "1090461676",
+        "type_document_id": "passport"
+      },
+      "file_references": [
+        {
+          "base64": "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
+overrideMethod @ installHook.js:1
+getClientDetailsById @ index.ts:125
+await in getClientDetailsById
+queryFn @ useGetClientDetails.ts:7
+fetchFn @ chunk-CUMQQ5TM.js?v=ae87c8c9:1087
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:797
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:821
+Promise.then
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:817
+Promise.catch
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:801
+start @ chunk-CUMQQ5TM.js?v=ae87c8c9:839
+fetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1134
+#executeFetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1456
+onSubscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:1329
+subscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:19
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:3307
+subscribeToStore @ react-dom_client.js?v=ae87c8c9:6089
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18567
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+commitHookEffectListMount @ react-dom_client.js?v=ae87c8c9:9411
+commitHookPassiveMountEffects @ react-dom_client.js?v=ae87c8c9:9465
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11040
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11066
+flushPassiveEffects @ react-dom_client.js?v=ae87c8c9:13150
+(anónimas) @ react-dom_client.js?v=ae87c8c9:12776
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AdminCustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+CustomerAccountDetails @ index.tsx:10
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooksAgain @ react-dom_client.js?v=ae87c8c9:5729
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5665
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopConcurrentByScheduler @ react-dom_client.js?v=ae87c8c9:12557
+renderRootConcurrent @ react-dom_client.js?v=ae87c8c9:12539
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<CustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ useAppRoutes.tsx:62
+mountMemo @ react-dom_client.js?v=ae87c8c9:6527
+useMemo @ react-dom_client.js?v=ae87c8c9:18709
+exports.useMemo @ chunk-7YVJGWR2.js?v=ae87c8c9:947
+useAppRoutes @ useAppRoutes.tsx:28
+AppRouterProvider @ AppRouterProvider.tsx:6
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5654
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopSync @ react-dom_client.js?v=ae87c8c9:12424
+renderRootSync @ react-dom_client.js?v=ae87c8c9:12408
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AppRouterProvider>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ main.tsx:9Comprende este error
+installHook.js:1 [getClientDetailsById] Zod validation errors: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "data",
+      "accounts",
+      0,
+      "account_number"
+    ],
+    "message": "Invalid input: expected string, received number"
+  }
+]
+overrideMethod @ installHook.js:1
+getClientDetailsById @ index.ts:124
+await in getClientDetailsById
+queryFn @ useGetClientDetails.ts:7
+fetchFn @ chunk-CUMQQ5TM.js?v=ae87c8c9:1087
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:797
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:821
+Promise.then
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:817
+Promise.catch
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:801
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:821
+Promise.then
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:817
+Promise.catch
+run @ chunk-CUMQQ5TM.js?v=ae87c8c9:801
+start @ chunk-CUMQQ5TM.js?v=ae87c8c9:839
+fetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1134
+#executeFetch @ chunk-CUMQQ5TM.js?v=ae87c8c9:1456
+onSubscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:1329
+subscribe @ chunk-CUMQQ5TM.js?v=ae87c8c9:19
+(anónimas) @ chunk-CUMQQ5TM.js?v=ae87c8c9:3307
+subscribeToStore @ react-dom_client.js?v=ae87c8c9:6089
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18567
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+commitHookEffectListMount @ react-dom_client.js?v=ae87c8c9:9411
+commitHookPassiveMountEffects @ react-dom_client.js?v=ae87c8c9:9465
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11040
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11055
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11033
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11201
+recursivelyTraversePassiveMountEffects @ react-dom_client.js?v=ae87c8c9:11010
+commitPassiveMountOnFiber @ react-dom_client.js?v=ae87c8c9:11066
+flushPassiveEffects @ react-dom_client.js?v=ae87c8c9:13150
+(anónimas) @ react-dom_client.js?v=ae87c8c9:12776
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AdminCustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+CustomerAccountDetails @ index.tsx:10
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooksAgain @ react-dom_client.js?v=ae87c8c9:5729
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5665
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopConcurrentByScheduler @ react-dom_client.js?v=ae87c8c9:12557
+renderRootConcurrent @ react-dom_client.js?v=ae87c8c9:12539
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<CustomerAccountDetails>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ useAppRoutes.tsx:62
+mountMemo @ react-dom_client.js?v=ae87c8c9:6527
+useMemo @ react-dom_client.js?v=ae87c8c9:18709
+exports.useMemo @ chunk-7YVJGWR2.js?v=ae87c8c9:947
+useAppRoutes @ useAppRoutes.tsx:28
+AppRouterProvider @ AppRouterProvider.tsx:6
+react_stack_bottom_frame @ react-dom_client.js?v=ae87c8c9:18509
+renderWithHooks @ react-dom_client.js?v=ae87c8c9:5654
+updateFunctionComponent @ react-dom_client.js?v=ae87c8c9:7475
+beginWork @ react-dom_client.js?v=ae87c8c9:8525
+runWithFiberInDEV @ react-dom_client.js?v=ae87c8c9:997
+performUnitOfWork @ react-dom_client.js?v=ae87c8c9:12561
+workLoopSync @ react-dom_client.js?v=ae87c8c9:12424
+renderRootSync @ react-dom_client.js?v=ae87c8c9:12408
+performWorkOnRoot @ react-dom_client.js?v=ae87c8c9:11766
+performWorkOnRootViaSchedulerTask @ react-dom_client.js?v=ae87c8c9:13505
+performWorkUntilDeadline @ react-dom_client.js?v=ae87c8c9:36
+<AppRouterProvider>
+exports.jsxDEV @ react_jsx-dev-runtime.js?v=ae87c8c9:247
+(anónimas) @ main.tsx:9Comprende este error
+installHook.js:1 [

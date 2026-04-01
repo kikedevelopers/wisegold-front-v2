@@ -3,6 +3,7 @@ import { TabContext, TabPanel, TabList } from "@mui/lab"
 import { useState, useMemo } from "react"
 import Tab from "@mui/material/Tab"
 import { useCustomerAccountDetails } from "./hooks/useCustomerAccountDetails"
+import { useLivePrices } from "./hooks/useLivePrices"
 import { LoadingState } from "./components/LoadingState"
 import { ErrorState } from "./components/ErrorState"
 import { EmptyAccountsState } from "./components/EmptyAccountsState"
@@ -15,6 +16,7 @@ const AdminCustomerAccountDetails = () => {
     const {
         clientDetails,
         transactionDetails,
+        simpleBalance,
         isLoadingClient,
         isErrorClient,
         isLoadingTransaction,
@@ -22,6 +24,8 @@ const AdminCustomerAccountDetails = () => {
         accountIdFromQuery,
         setAccountId,
     } = useCustomerAccountDetails()
+
+    const { data: livePricesData } = useLivePrices()
 
     const handleTabChange = (_: React.SyntheticEvent, newValue: string) => {
         setActiveTab(newValue)
@@ -46,22 +50,22 @@ const AdminCustomerAccountDetails = () => {
     ]
 
     const availableBalance = useMemo(() => {
-        if (!transactionDetails) return 0
-        const usdItem = transactionDetails.portfolio.find((p) => p.symbol === "USD")
-        return usdItem?.total || 0
-    }, [transactionDetails])
+        return simpleBalance?.lastTransactionBalance.USD ?? 0
+    }, [simpleBalance])
 
     const metalPrices = useMemo(() => {
-        if (!transactionDetails) return []
-        return transactionDetails.metals_transactions
-            .filter((t) => t.pricing_snapshot && t.pricing_snapshot.asset)
-            .map((t) => ({
-                symbol: t.pricing_snapshot!.asset,
-                name: t.pricing_snapshot!.asset,
-                price: t.pricing_snapshot!.total,
-                timestamp: t.created_at,
-            }))
-    }, [transactionDetails])
+        const metals = ["AU", "AG", "PT", "PD"] as const
+        return metals.flatMap((symbol) => {
+            const priceDetail = livePricesData?.data.prices[symbol]
+            if (!priceDetail) return []
+            return [{
+                symbol,
+                name: symbol,
+                price: priceDetail.LiveValue,
+                timestamp: priceDetail.LiveTimestamp,
+            }]
+        })
+    }, [livePricesData])
 
     if (isLoadingClient) {
         return <LoadingState />

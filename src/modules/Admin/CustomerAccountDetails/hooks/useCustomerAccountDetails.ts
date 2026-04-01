@@ -2,12 +2,14 @@ import { useEffect } from "react"
 import { useParams, useSearchParams } from "react-router"
 import { useGetClientDetails } from "./useGetClientDetails"
 import { useGetTransactionDetails } from "./useGetTransactionDetails"
+import { useSimpleBalance } from "./useSimpleBalance"
 
 interface UseCustomerAccountDetailsReturn {
     customerId: string | undefined
     accountIdFromQuery: string | null
     clientDetails: ReturnType<typeof useGetClientDetails>["data"]
     transactionDetails: ReturnType<typeof useGetTransactionDetails>["data"]
+    simpleBalance: ReturnType<typeof useSimpleBalance>["data"]
     isLoadingClient: boolean
     isErrorClient: boolean
     isLoadingTransaction: boolean
@@ -33,6 +35,8 @@ export const useCustomerAccountDetails = (): UseCustomerAccountDetailsReturn => 
         isError: isErrorTransaction,
     } = useGetTransactionDetails(accountIdFromQuery)
 
+    const { data: simpleBalance } = useSimpleBalance(accountIdFromQuery)
+
     useEffect(() => {
         if (!isLoadingClient && clientDetails) {
             if (clientDetails.accounts.length === 0) {
@@ -41,7 +45,7 @@ export const useCustomerAccountDetails = (): UseCustomerAccountDetailsReturn => 
 
             if (!accountIdFromQuery) {
                 const firstAccountId = clientDetails.accounts[0].account_id
-                setSearchParams({ account_id: firstAccountId })
+                setSearchParams({ account_id: firstAccountId }, { replace: true })
             }
         }
     }, [clientDetails, isLoadingClient, accountIdFromQuery, setSearchParams])
@@ -55,6 +59,7 @@ export const useCustomerAccountDetails = (): UseCustomerAccountDetailsReturn => 
         accountIdFromQuery,
         clientDetails,
         transactionDetails,
+        simpleBalance,
         isLoadingClient,
         isErrorClient,
         isLoadingTransaction,

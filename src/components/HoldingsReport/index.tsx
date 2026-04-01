@@ -61,16 +61,19 @@ const HoldingsReport: FC<HoldingsReportComponentProps> = ({
     const isAdmin = userType === "admin"
     const { rows } = useHoldingsData({ holdings, prices, priceType })
 
-    // Default mock data matching the image
-    const displayRows = rows.length > 0 ? rows : [
+    // In admin mode, adminData.rows is the authoritative source (has closing price + live quotes)
+    // For client/broker mode, fall back to useHoldingsData rows or mock data
+    const mockRows = [
         { product: "Gold", productKey: "XAU", quantity: 100, price: 4125.00, marketValue: 5142.00 },
         { product: "Silver", productKey: "XAG", quantity: 100, price: 4125.00, marketValue: 5142.00 },
         { product: "Platinum", productKey: "XPT", quantity: 100, price: 4125.00, marketValue: 5142.00 },
         { product: "Palladium", productKey: "XPD", quantity: 100, price: 4125.00, marketValue: 5142.00 },
         { product: "Cash USD", productKey: "USD", quantity: 100, price: 4125.00, marketValue: 5142.00 },
     ]
+    const displayRows = (isAdmin && adminData?.rows?.length)
+        ? adminData.rows
+        : (rows.length > 0 ? rows : mockRows)
 
-    // Mock live quotes data matching the image
     const liveQuotesData = adminData?.rows || displayRows.map(row => ({
         ...row,
         live: 20495.83,

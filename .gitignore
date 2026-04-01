@@ -26,3 +26,4 @@ reports
 # Environment files
 .env*
 !.env.example
+requests.md

@@ -12,7 +12,7 @@ const metalHoldingSchema = z.object({
 
 const accountSchema = z.object({
     account_id: z.string(),
-    account_number: z.string().optional().default(""),
+    account_number: z.coerce.string().optional().default(""),
     account_type: z.string().optional().default(""),
     metal_holdings: z.array(metalHoldingSchema).optional().default([]),
 }).passthrough()
