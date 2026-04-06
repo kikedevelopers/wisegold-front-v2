@@ -63,6 +63,18 @@ const TypeCell = styled(DataCell)(({ theme }) => ({
     fontStyle: "italic",
 }))
 
+const TotalRow = styled(TableRow)(({ theme }) => ({
+    backgroundColor: "#f1f5f9 !important",
+    fontWeight: 600,
+    "& .MuiTableCell-root": {
+        borderTop: `2px solid ${theme.palette.grey[300]}`,
+        borderBottom: "none",
+        fontWeight: 600,
+        fontSize: "0.75rem",
+        color: theme.palette.text.primary,
+    },
+}))
+
 interface Transaction {
     id: string
     date: string
@@ -352,6 +364,38 @@ const formatQuantity = (value: number): string => {
 }
 
 const AccountTransactions = () => {
+    // Calculate totals
+    const totals = mockTransactions.reduce(
+        (acc, transaction) => ({
+            quantity: acc.quantity + transaction.quantity,
+            price: acc.price + transaction.price,
+            productSettlement: acc.productSettlement + transaction.productSettlement,
+            intermediaryFees: acc.intermediaryFees + transaction.intermediaryFees,
+            totalCashOutflow: acc.totalCashOutflow + transaction.totalCashOutflow,
+            balances: {
+                gold: acc.balances.gold + transaction.balances.gold,
+                silver: acc.balances.silver + transaction.balances.silver,
+                platinum: acc.balances.platinum + transaction.balances.platinum,
+                palladium: acc.balances.palladium + transaction.balances.palladium,
+                usdOfb: acc.balances.usdOfb + transaction.balances.usdOfb,
+            },
+        }),
+        {
+            quantity: 0,
+            price: 0,
+            productSettlement: 0,
+            intermediaryFees: 0,
+            totalCashOutflow: 0,
+            balances: {
+                gold: 0,
+                silver: 0,
+                platinum: 0,
+                palladium: 0,
+                usdOfb: 0,
+            },
+        }
+    )
+
     return (
         <Box>
             <StyledTableContainer>
@@ -420,6 +464,20 @@ const AccountTransactions = () => {
                                 <NumericCell>{formatCurrency(transaction.balances.usdOfb)}</NumericCell>
                             </TableRow>
                         ))}
+                        {/* Total Row */}
+                        <TotalRow>
+                            <DataCell colSpan={4}>Total</DataCell>
+                            <NumericCell>{formatQuantity(totals.quantity)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.price)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.productSettlement)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.intermediaryFees)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.totalCashOutflow)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.balances.gold)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.balances.silver)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.balances.platinum)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.balances.palladium)}</NumericCell>
+                            <NumericCell>{formatCurrency(totals.balances.usdOfb)}</NumericCell>
+                        </TotalRow>
                     </TableBody>
                 </StyledTable>
             </StyledTableContainer>
