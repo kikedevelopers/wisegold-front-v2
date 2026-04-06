@@ -10,6 +10,7 @@ import { EmptyAccountsState } from "./components/EmptyAccountsState"
 import { AccountHeader } from "./components/AccountHeader"
 import { PortfolioSection } from "./components/PortfolioSection"
 import PortfolioTab from "./components/Portfolio"
+import AccountTransactions from "./components/AccountTransactions"
 
 const AdminCustomerAccountDetails = () => {
     const [activeTab, setActiveTab] = useState("portfolio")
@@ -178,9 +179,7 @@ const AdminCustomerAccountDetails = () => {
                     </TabPanel>
 
                     <TabPanel value="transactions" sx={{ p: 0, pt: 2 }}>
-                        <Box sx={{ p: 4, textAlign: "center", color: "#6b7280" }}>
-                            Account Transactions content coming soon...
-                        </Box>
+                        <AccountTransactions />
                     </TabPanel>
 
                     <TabPanel value="deposit" sx={{ p: 0, pt: 2 }}>
