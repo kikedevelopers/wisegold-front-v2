@@ -51,6 +51,11 @@ import {
     transformSimpleBalanceData,
     type SimpleBalanceTransformed,
 } from "./schemas/simpleBalanceByIdSchema"
+import {
+    dayEndReportResponseSchema,
+    transformDayEndReportData,
+    type DayEndReportRowTransformed,
+} from "./schemas/dayEndReportSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -142,4 +147,19 @@ export const getSimpleBalanceById = async (
     }
 
     return transformSimpleBalanceData(result.data.data)
+}
+
+export const getDayEndReportByAccountId = async (
+    accountId: string
+): Promise<DayEndReportRowTransformed[]> => {
+    const { data } = await api.get(`/transaction/day_end_report_by_account_id/${accountId}`)
+    const result = dayEndReportResponseSchema.safeParse(data)
+
+    if (!result.success) {
+        console.error("[getDayEndReportByAccountId] Zod validation errors:", JSON.stringify(result.error.issues, null, 2))
+        console.error("[getDayEndReportByAccountId] Raw data received:", JSON.stringify(data, null, 2))
+        throw new Error(`Schema validation failed: ${result.error.issues.map((i) => `${i.path.join(".")} - ${i.message}`).join("; ")}`)
+    }
+
+    return transformDayEndReportData(result.data.data)
 }

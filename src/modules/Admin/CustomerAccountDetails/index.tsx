@@ -184,7 +184,7 @@ const AdminCustomerAccountDetails = () => {
                     </TabPanel>
 
                     <TabPanel value="deposit" sx={{ p: 0, pt: 2 }}>
-                        <DepositInterestCredit />
+                        <DepositInterestCredit accountId={accountIdFromQuery} />
                     </TabPanel>
                 </TabContext>
             </Box>

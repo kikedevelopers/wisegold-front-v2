@@ -10,14 +10,15 @@ export const roundToDecimals = (value: unknown, decimals: number = 4): number =>
 }
 
 export const formatCurrency = (value: unknown, currency: string = "USD"): string => {
-    const num = roundToDecimals(value, 4)
+    const num = roundToDecimals(value, 2)
 
     if (num === -1) return "$0.00"
 
     const hasDecimals = num % 1 !== 0
+    const locale = "en-US"
 
     if (!hasDecimals) {
-        return new Intl.NumberFormat("en-US", {
+        return new Intl.NumberFormat(locale, {
             style: "currency",
             currency,
             minimumFractionDigits: 0,
@@ -25,7 +26,7 @@ export const formatCurrency = (value: unknown, currency: string = "USD"): string
         }).format(num)
     }
 
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
         style: "currency",
         currency,
         minimumFractionDigits: 2,

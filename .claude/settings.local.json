@@ -42,7 +42,9 @@
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)\\)\")",
       "Bash(pnpm exec:*)",
       "Bash(cat .env*)",
-      "Bash(security find-generic-password:*)"
+      "Bash(security find-generic-password:*)",
+      "Bash(curl -s -X POST https://dev.wisegold.io/api/auth/login1 -H 'Content-Type: application/json' -H 'Origin: https://dev.wisegold.io' -d '{\"email\": \"wisegoldadmin@yopmail.com\", \"password\": \"1q2w3e$R%T\"}')",
+      "Bash(curl -s -X GET https://dev.wisegold.io/api/transaction/day_end_report_by_account_id/69939df8ec132b0334148ee6 -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NTU2NTc0MCwianRpIjoiMTYxNmM4YzUtZTgxMy00MGZlLTk0MzAtZjVkYWJkNWZmOWNlIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6Indpc2Vnb2xkYWRtaW5AeW9wbWFpbC5jb20iLCJuYmYiOjE3NzU1NjU3NDAsImNzcmYiOiIxMmE3ZDdjNi02YjZiLTQ4ODQtYTJkOC0wNTc0NGU1YWY1NmEiLCJleHAiOjE3NzU1ODM3NDB9.at9Q_PNhszPrwdJ_UaU4pIn4GWn846PYyup49F1JKVA' -H 'Content-Type: application/json' -H 'Origin: https://dev.wisegold.io')"
     ]
   }
 }

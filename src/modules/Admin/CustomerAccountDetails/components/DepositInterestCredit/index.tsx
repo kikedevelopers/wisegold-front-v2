@@ -10,200 +10,30 @@ import {
     DateCell,
     DashCell,
 } from "./DepositInterestCredit.styled"
+import { useDayEndReport } from "../../hooks/useDayEndReport"
 
-interface StorageFeeRow {
-    id: string
-    date: string
-    gold: {
-        quantity: number
-        price: number
-        marketValue: number
-        fees: number
-        rebate: number
-    }
-    silver: {
-        quantity: number
-        price: number
-        marketValue: number
-        fees: number
-        rebate: number
-    }
-    platinum: {
-        quantity: number
-        price: number
-        marketValue: number
-        fees: number
-        rebate: number
-    }
-    palladium: {
-        quantity: number
-        price: number
-        marketValue: number
-        fees: number
-        rebate: number
-    }
-    totalStorage: {
-        fees: number
-        rebate: number
-    }
-    interestCharges: {
-        balance: number
-        charges: number
-        credit: number
-        rebate: number
-    }
+interface DepositInterestCreditProps {
+    accountId: string
 }
 
-const mockData: StorageFeeRow[] = [
-    {
-        id: "1",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "2",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "3",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "4",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "5",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "6",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "7",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "8",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "9",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "10",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "11",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "12",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-    {
-        id: "13",
-        date: "2025-11-08",
-        gold: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        silver: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        platinum: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        palladium: { quantity: 0.0, price: 5111.77, marketValue: 0, fees: 0, rebate: 0 },
-        totalStorage: { fees: 6.93, rebate: 0 },
-        interestCharges: { balance: 85337.99, charges: 0, credit: 3.52, rebate: 0 },
-    },
-]
+const DepositInterestCredit = ({ accountId }: DepositInterestCreditProps) => {
+    const { data = [] } = useDayEndReport(accountId)
 
-const DepositInterestCredit = () => {
-    const formatPrice = (value: number): string => formatCurrency(value)
-
-    const totals = mockData.reduce(
+    const totals = data.reduce(
         (acc, row) => ({
-            totalStorageFees: acc.totalStorageFees + row.totalStorage.fees,
-            totalStorageRebate: acc.totalStorageRebate + row.totalStorage.rebate,
-            interestCharges: acc.interestCharges + row.interestCharges.charges,
-            interestCredit: acc.interestCredit + row.interestCharges.credit,
+            total_storage_fees: acc.total_storage_fees + row.total_storage.fees,
+            total_storage_rebate: acc.total_storage_rebate + row.total_storage.rebate,
+            interest_charges: acc.interest_charges + row.interest_charges.charges,
+            interest_credit: acc.interest_credit + row.interest_charges.credit,
         }),
         {
-            totalStorageFees: 0,
-            totalStorageRebate: 0,
-            interestCharges: 0,
-            interestCredit: 0,
+            total_storage_fees: 0,
+            total_storage_rebate: 0,
+            interest_charges: 0,
+            interest_credit: 0,
         }
     )
+
     return (
         <Box sx={{ width: "100%", pb: 1 }}>
             <StyledTableContainer sx={{ minWidth: 1200, overflowX: "auto", }}>
@@ -256,7 +86,7 @@ const DepositInterestCredit = () => {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {mockData.map((row, index) => (
+                        {data.map((row, index) => (
                             <TableRow
                                 key={row.id}
                                 sx={{
@@ -268,30 +98,30 @@ const DepositInterestCredit = () => {
                             >
                                 <DateCell>{row.date}</DateCell>
                                 <NumericCell>{formatQuantity(row.gold.quantity, "AU")}</NumericCell>
-                                <NumericCell>{formatPrice(row.gold.price)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.gold.marketValue)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.gold.price)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.gold.market_value)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.gold.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
                                 <NumericCell>{formatQuantity(row.silver.quantity, "AG")}</NumericCell>
-                                <NumericCell>{formatPrice(row.silver.price)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.silver.marketValue)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.silver.price)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.silver.market_value)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.silver.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
                                 <NumericCell>{formatQuantity(row.platinum.quantity, "PT")}</NumericCell>
-                                <NumericCell>{formatPrice(row.platinum.price)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.platinum.marketValue)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.platinum.price)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.platinum.market_value)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.platinum.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
                                 <NumericCell>{formatQuantity(row.palladium.quantity, "PD")}</NumericCell>
-                                <NumericCell>{formatPrice(row.palladium.price)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.palladium.marketValue)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.palladium.price)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.palladium.market_value)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.palladium.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatCurrency(row.totalStorage.fees)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.total_storage.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatCurrency(row.interestCharges.balance)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.interestCharges.charges)}</NumericCell>
-                                <NumericCell>{formatCurrency(row.interestCharges.credit)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interest_charges.balance)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interest_charges.charges)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interest_charges.credit)}</NumericCell>
                                 <DashCell>-</DashCell>
                             </TableRow>
                         ))}
@@ -321,11 +151,11 @@ const DepositInterestCredit = () => {
                             <DashCell></DashCell>
                             <DashCell></DashCell>
                             <DashCell></DashCell>
-                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.totalStorageFees)}</NumericCell>
-                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.totalStorageRebate)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.total_storage_fees)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.total_storage_rebate)}</NumericCell>
                             <DashCell></DashCell>
-                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interestCharges)}</NumericCell>
-                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interestCredit)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interest_charges)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interest_credit)}</NumericCell>
                             <DashCell></DashCell>
                         </TableRow>
                     </TableBody>
