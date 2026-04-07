@@ -129,3 +129,64 @@ export const transformTransactionDetailsData = (
 }
 
 export type TransactionDetailsTransformed = ReturnType<typeof transformTransactionDetailsData>
+
+export interface TransactionTableRow {
+    id: string
+    date: string
+    trade_id: string
+    product: string
+    type: string
+    quantity: number
+    price: number
+    product_settlement: number
+    intermediary_fees: number
+    total_cash_outflow: number
+    balances: {
+        gold: number
+        silver: number
+        platinum: number
+        palladium: number
+        usd_ofb: number
+    }
+}
+
+export const transformMetalsTransactionsForTable = (
+    metals_transactions: TransactionDetailsTransformed["metals_transactions"]
+): TransactionTableRow[] => {
+    let runningUsdBalance = 0
+
+    return metals_transactions.map((t) => {
+        const total = t.total ?? 0
+
+        // Running USD/OFB balance calculated manually because balance_snapshot.after["USD"]
+        // is not reliable across all transactions in the API response.
+        // add_funds / sell / DEB → credit (add to balance)
+        // buy → debit (subtract from balance)
+        if (t.type === "buy") {
+            runningUsdBalance -= total
+        } else {
+            // add_funds, sell, DEB all increase the USD balance
+            runningUsdBalance += total
+        }
+
+        return {
+            id: t._id,
+            date: t.created_at,
+            trade_id: t.transaction_code,
+            product: t.asset ?? "-",
+            type: t.type,
+            quantity: t.pricing_snapshot?.quantity_oz ?? 0,
+            price: t.pricing_snapshot?.price_oz_process ?? 0,
+            product_settlement: t.pricing_snapshot?.sub_total ?? 0,
+            intermediary_fees: t.pricing_snapshot?.broker_fee ?? 0,
+            total_cash_outflow: total,
+            balances: {
+                gold: t.balance_snapshot?.after?.["AU"] ?? 0,
+                silver: t.balance_snapshot?.after?.["AG"] ?? 0,
+                platinum: t.balance_snapshot?.after?.["PT"] ?? 0,
+                palladium: t.balance_snapshot?.after?.["PD"] ?? 0,
+                usd_ofb: runningUsdBalance,
+            },
+        }
+    })
+}

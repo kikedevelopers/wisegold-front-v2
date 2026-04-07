@@ -1,84 +1,15 @@
-import { Box, Table, TableBody, TableCell, TableHead, TableRow, Paper } from "@mui/material"
-import { styled } from "@mui/material/styles"
-
-const StyledTableContainer = styled(Paper)(({ theme }) => ({
-    borderRadius: Number(theme.shape.borderRadius) * 2,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
-    overflow: "hidden",
-    border: `1px solid ${theme.palette.grey[200]}`,
-}))
-
-const StyledTable = styled(Table)({
-    borderCollapse: "collapse",
-    tableLayout: "fixed",
-    minWidth: 1800,
-})
-
-const MainHeaderCell = styled(TableCell)(({ theme }) => ({
-    backgroundColor: "#f1f5f9",
-    color: theme.palette.text.primary,
-    fontWeight: 700,
-    fontSize: "0.75rem",
-    letterSpacing: "0.025em",
-    textTransform: "uppercase",
-    borderBottom: `2px solid ${theme.palette.grey[300]}`,
-    borderRight: `1px solid ${theme.palette.grey[200]}`,
-    padding: theme.spacing(1, 1.5),
-    textAlign: "center",
-    whiteSpace: "nowrap",
-}))
-
-const MetalHeaderCell = styled(TableCell)(({ theme }) => ({
-    backgroundColor: "#f8fafc",
-    color: theme.palette.text.primary,
-    fontWeight: 600,
-    fontSize: "0.7rem",
-    letterSpacing: "0.02em",
-    textTransform: "uppercase",
-    borderBottom: `1px solid ${theme.palette.grey[200]}`,
-    borderRight: `1px solid ${theme.palette.grey[200]}`,
-    padding: theme.spacing(0.75, 1),
-    textAlign: "center",
-    whiteSpace: "nowrap",
-}))
-
-const SubHeaderCell = styled(TableCell)(({ theme }) => ({
-    backgroundColor: "#f8fafc",
-    color: theme.palette.text.secondary,
-    fontWeight: 500,
-    fontSize: "0.65rem",
-    borderBottom: `1px solid ${theme.palette.grey[200]}`,
-    borderRight: `1px solid ${theme.palette.grey[100]}`,
-    padding: theme.spacing(0.75, 1),
-    textAlign: "left",
-    whiteSpace: "nowrap",
-}))
-
-const DataCell = styled(TableCell)(({ theme }) => ({
-    fontSize: "0.7rem",
-    borderBottom: `1px solid ${theme.palette.grey[100]}`,
-    borderRight: `1px solid ${theme.palette.grey[50]}`,
-    padding: theme.spacing(0.75, 1),
-    color: theme.palette.text.primary,
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-}))
-
-const NumericCell = styled(DataCell)({
-    textAlign: "right",
-    fontFamily: "'Roboto Mono', monospace",
-})
-
-const DateCell = styled(DataCell)({
-    color: "#6b7280",
-    fontSize: "0.7rem",
-    textAlign: "left",
-})
-
-const DashCell = styled(NumericCell)({
-    color: "#9ca3af",
-})
+import { Box, TableBody, TableHead, TableRow } from "@mui/material"
+import { formatCurrency, formatQuantity } from "@/utils/numbers"
+import {
+    StyledTableContainer,
+    StyledTable,
+    MainHeaderCell,
+    MetalHeaderCell,
+    SubHeaderCell,
+    NumericCell,
+    DateCell,
+    DashCell,
+} from "./DepositInterestCredit.styled"
 
 interface StorageFeeRow {
     id: string
@@ -256,59 +187,24 @@ const mockData: StorageFeeRow[] = [
     },
 ]
 
-const formatCurrency = (value: number): string => {
-    if (value === 0) return "$0"
-    return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-    }).format(value)
-}
-
-const formatPrice = (value: number): string => {
-    return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(value)
-}
-
-const formatQuantity = (value: number): string => {
-    return new Intl.NumberFormat("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(value)
-}
-
-const formatSmallCurrency = (value: number): string => {
-    if (value === 0) return "$0"
-    return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(value)
-}
-
 const DepositInterestCredit = () => {
+    // Use formatPrice alias for consistency with existing usage
+    const formatPrice = (value: number): string => formatCurrency(value)
     return (
-        <Box sx={{ overflowX: "auto" }}>
-            <StyledTableContainer>
+        <Box sx={{ width: "100%", pb: 1 }}>
+            <StyledTableContainer sx={{ minWidth: 1200, overflowX: "auto", }}>
                 <StyledTable size="small">
                     <TableHead>
                         <TableRow>
                             <MainHeaderCell colSpan={21} align="center">
                                 Storage Fees
                             </MainHeaderCell>
-                            <MainHeaderCell colSpan={4} align="center">
+                            <MainHeaderCell colSpan={6} align="center">
                                 Interest Charges
                             </MainHeaderCell>
                         </TableRow>
                         <TableRow>
-                            <MetalHeaderCell sx={{ width: 80 }}>Date</MetalHeaderCell>
-                            <MetalHeaderCell colSpan={5}>Gold</MetalHeaderCell>
+                            <MetalHeaderCell colSpan={6}>Gold</MetalHeaderCell>
                             <MetalHeaderCell colSpan={5}>Silver</MetalHeaderCell>
                             <MetalHeaderCell colSpan={5}>Platinum</MetalHeaderCell>
                             <MetalHeaderCell colSpan={5}>Palladium</MetalHeaderCell>
@@ -357,31 +253,31 @@ const DepositInterestCredit = () => {
                                 }}
                             >
                                 <DateCell sx={{ width: 80 }}>{row.date}</DateCell>
-                                <NumericCell>{formatQuantity(row.gold.quantity)}</NumericCell>
+                                <NumericCell>{formatQuantity(row.gold.quantity, "AU")}</NumericCell>
                                 <NumericCell>{formatPrice(row.gold.price)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.gold.marketValue)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.gold.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatQuantity(row.silver.quantity)}</NumericCell>
+                                <NumericCell>{formatQuantity(row.silver.quantity, "AG")}</NumericCell>
                                 <NumericCell>{formatPrice(row.silver.price)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.silver.marketValue)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.silver.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatQuantity(row.platinum.quantity)}</NumericCell>
+                                <NumericCell>{formatQuantity(row.platinum.quantity, "PT")}</NumericCell>
                                 <NumericCell>{formatPrice(row.platinum.price)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.platinum.marketValue)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.platinum.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatQuantity(row.palladium.quantity)}</NumericCell>
+                                <NumericCell>{formatQuantity(row.palladium.quantity, "PD")}</NumericCell>
                                 <NumericCell>{formatPrice(row.palladium.price)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.palladium.marketValue)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.palladium.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatSmallCurrency(row.totalStorage.fees)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.totalStorage.fees)}</NumericCell>
                                 <DashCell>-</DashCell>
-                                <NumericCell>{formatSmallCurrency(row.interestCharges.balance)}</NumericCell>
-                                <NumericCell>{formatSmallCurrency(row.interestCharges.charges)}</NumericCell>
-                                <NumericCell>{formatSmallCurrency(row.interestCharges.credit)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interestCharges.balance)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interestCharges.charges)}</NumericCell>
+                                <NumericCell>{formatCurrency(row.interestCharges.credit)}</NumericCell>
                                 <DashCell>-</DashCell>
                             </TableRow>
                         ))}

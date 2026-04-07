@@ -180,7 +180,7 @@ const AdminCustomerAccountDetails = () => {
                     </TabPanel>
 
                     <TabPanel value="transactions" sx={{ p: 0, pt: 2 }}>
-                        <AccountTransactions />
+                        <AccountTransactions metals_transactions={transactionDetails.metals_transactions} />
                     </TabPanel>
 
                     <TabPanel value="deposit" sx={{ p: 0, pt: 2 }}>

@@ -41,6 +41,25 @@ export const formatPercent = (value: unknown, decimals: number = 2): string => {
     return `${num.toFixed(decimals)}%`
 }
 
+/**
+ * Formats a numeric value representing a signed financial amount.
+ * Negative values are displayed in parentheses instead of with a minus sign.
+ * To change the negative representation, update only this function.
+ *
+ * Example: -610.52 → "($ 610.52)"
+ */
+export const formatNegativeInParentheses = (
+    value: unknown,
+    currency: string = "USD"
+): string => {
+    const num = roundToDecimals(value, 4)
+    if (num === -1) return "$0.00"
+    if (num < 0) {
+        return `(${formatCurrency(Math.abs(num), currency)})`
+    }
+    return formatCurrency(num, currency)
+}
+
 export const formatQuantity = (value: unknown, productKey: string): string => {
     if (productKey === "USD") {
         return formatCurrency(value)

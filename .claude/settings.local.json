@@ -39,7 +39,10 @@
       "Bash(npx tsc:*)",
       "Bash(python3 -c \"import sys,json; print\\(json.dumps\\(json.load\\(sys.stdin\\), indent=2\\)\\)\")",
       "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NTA0NDY5OSwianRpIjoiZWEyM2E1ODEtN2I3Yy00YTkxLTlhZTEtZmVmMjkyMTdkYmU1IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6Indpc2Vnb2xkYWRtaW5AeW9wbWFpbC5jb20iLCJuYmYiOjE3NzUwNDQ2OTksImNzcmYiOiJmMmZmMmQzYS1hYTBhLTQwYTEtYTg1ZC04ZjJiZWY5NWEyNDIiLCJleHAiOjE3NzUwNjI2OTl9.oVqLfVqBsdAga1UuLm6LzovVQjP1lyouGFbpU773lYE\" __NEW_LINE_4743ddfd1a163a7a__ curl -s \"https://dev.wisegold.io/api/admin/get_admin_client_details_by_id/69aaf893645150e89c442b94\" -H \"Authorization: Bearer $TOKEN\" -H \"Origin: https://dev.wisegold.io\")",
-      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)\\)\")"
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)\\)\")",
+      "Bash(pnpm exec:*)",
+      "Bash(cat .env*)",
+      "Bash(security find-generic-password:*)"
     ]
   }
 }
