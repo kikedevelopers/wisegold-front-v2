@@ -188,8 +188,22 @@ const mockData: StorageFeeRow[] = [
 ]
 
 const DepositInterestCredit = () => {
-    // Use formatPrice alias for consistency with existing usage
     const formatPrice = (value: number): string => formatCurrency(value)
+
+    const totals = mockData.reduce(
+        (acc, row) => ({
+            totalStorageFees: acc.totalStorageFees + row.totalStorage.fees,
+            totalStorageRebate: acc.totalStorageRebate + row.totalStorage.rebate,
+            interestCharges: acc.interestCharges + row.interestCharges.charges,
+            interestCredit: acc.interestCredit + row.interestCharges.credit,
+        }),
+        {
+            totalStorageFees: 0,
+            totalStorageRebate: 0,
+            interestCharges: 0,
+            interestCredit: 0,
+        }
+    )
     return (
         <Box sx={{ width: "100%", pb: 1 }}>
             <StyledTableContainer sx={{ minWidth: 1200, overflowX: "auto", }}>
@@ -281,6 +295,39 @@ const DepositInterestCredit = () => {
                                 <DashCell>-</DashCell>
                             </TableRow>
                         ))}
+                        <TableRow
+                            sx={{
+                                fontWeight: 700,
+                            }}
+                        >
+                            <DateCell sx={{ fontWeight: 700 }}>Total</DateCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <DashCell></DashCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.totalStorageFees)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.totalStorageRebate)}</NumericCell>
+                            <DashCell></DashCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interestCharges)}</NumericCell>
+                            <NumericCell sx={{ fontWeight: 700 }}>{formatCurrency(totals.interestCredit)}</NumericCell>
+                            <DashCell></DashCell>
+                        </TableRow>
                     </TableBody>
                 </StyledTable>
             </StyledTableContainer>
