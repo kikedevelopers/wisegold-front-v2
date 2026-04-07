@@ -212,7 +212,7 @@ const DepositInterestCredit = () => {
                             <MetalHeaderCell colSpan={4}>USD / (OFB)</MetalHeaderCell>
                         </TableRow>
                         <TableRow>
-                            <SubHeaderCell sx={{ width: 80 }}>Date</SubHeaderCell>
+                            <SubHeaderCell>Date</SubHeaderCell>
                             <SubHeaderCell align="right">Quantity</SubHeaderCell>
                             <SubHeaderCell align="right">Price</SubHeaderCell>
                             <SubHeaderCell align="right">Market Value</SubHeaderCell>
@@ -252,7 +252,7 @@ const DepositInterestCredit = () => {
                                     },
                                 }}
                             >
-                                <DateCell sx={{ width: 80 }}>{row.date}</DateCell>
+                                <DateCell>{row.date}</DateCell>
                                 <NumericCell>{formatQuantity(row.gold.quantity, "AU")}</NumericCell>
                                 <NumericCell>{formatPrice(row.gold.price)}</NumericCell>
                                 <NumericCell>{formatCurrency(row.gold.marketValue)}</NumericCell>

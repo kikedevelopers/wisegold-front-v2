@@ -10,8 +10,8 @@ export const StyledTableContainer = styled(Paper)(({ theme }) => ({
 
 export const StyledTable = styled(Table)({
     borderCollapse: "collapse",
-    tableLayout: "fixed",
-    minWidth: 1800,
+    tableLayout: "auto",
+    minWidth: 2800,
 })
 
 export const MainHeaderCell = styled(TableCell)(({ theme }) => ({
@@ -52,6 +52,7 @@ export const SubHeaderCell = styled(TableCell)(({ theme }) => ({
     padding: theme.spacing(0.75, 1),
     textAlign: "left",
     whiteSpace: "nowrap",
+    minWidth: 100,
 }))
 
 export const DataCell = styled(TableCell)(({ theme }) => ({
@@ -61,8 +62,7 @@ export const DataCell = styled(TableCell)(({ theme }) => ({
     padding: theme.spacing(0.75, 1),
     color: theme.palette.text.primary,
     whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
+    minWidth: 100,
 }))
 
 export const NumericCell = styled(DataCell)({
@@ -74,6 +74,7 @@ export const DateCell = styled(DataCell)({
     color: "#6b7280",
     fontSize: "0.7rem",
     textAlign: "left",
+    minWidth: 100,
 })
 
 export const DashCell = styled(NumericCell)({
