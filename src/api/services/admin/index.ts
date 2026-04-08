@@ -56,6 +56,12 @@ import {
     transformDayEndReportData,
     type DayEndReportRowTransformed,
 } from "./schemas/dayEndReportSchema"
+import {
+    fundsRequestSchema,
+    fundsResponseSchema,
+    type FundsRequest,
+    type FundsResponse,
+} from "./schemas/fundsSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -147,6 +153,18 @@ export const getSimpleBalanceById = async (
     }
 
     return transformSimpleBalanceData(result.data.data)
+}
+
+export const addFundsToAccount = async (payload: FundsRequest): Promise<FundsResponse> => {
+    const validatedPayload = fundsRequestSchema.parse(payload)
+    const { data } = await api.post("/transaction/add_funds_to_account", validatedPayload)
+    return fundsResponseSchema.parse(data)
+}
+
+export const withdrawFundsFromAccount = async (payload: FundsRequest): Promise<FundsResponse> => {
+    const validatedPayload = fundsRequestSchema.parse(payload)
+    const { data } = await api.post("/transaction/withdraw_funds_to_account", validatedPayload)
+    return fundsResponseSchema.parse(data)
 }
 
 export const getDayEndReportByAccountId = async (

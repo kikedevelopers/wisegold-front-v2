@@ -109,6 +109,7 @@ const AdminCustomerAccountDetails = () => {
                 availableBalance={availableBalance}
                 portfolio={transactionDetails.portfolio}
                 metalPrices={metalPrices}
+                accountId={accountIdFromQuery}
                 currency="usd"
             />
             <Box sx={{ mt: 2 }}>
