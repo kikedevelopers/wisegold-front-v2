@@ -62,6 +62,12 @@ import {
     type FundsRequest,
     type FundsResponse,
 } from "./schemas/fundsSchema"
+import {
+    tradeAssetRequestSchema,
+    tradeAssetResponseSchema,
+    type TradeAssetRequest,
+    type TradeAssetResponse,
+} from "./schemas/tradeAssetSchema"
 
 export const listIdentityValidations = async (): Promise<IdentityValidationTransformed[]> => {
     const { data } = await api.get("/admin/request/list_identity_validation")
@@ -165,6 +171,12 @@ export const withdrawFundsFromAccount = async (payload: FundsRequest): Promise<F
     const validatedPayload = fundsRequestSchema.parse(payload)
     const { data } = await api.post("/transaction/withdraw_funds_to_account", validatedPayload)
     return fundsResponseSchema.parse(data)
+}
+
+export const tradeAsset = async (payload: TradeAssetRequest): Promise<TradeAssetResponse> => {
+    const validatedPayload = tradeAssetRequestSchema.parse(payload)
+    const { data } = await api.post("/transaction/trade_asset", validatedPayload)
+    return tradeAssetResponseSchema.parse(data)
 }
 
 export const getDayEndReportByAccountId = async (

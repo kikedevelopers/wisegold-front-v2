@@ -3,7 +3,8 @@ import { useMemo } from "react"
 import dayjs from "dayjs"
 import { formatCurrency as formatCurrencyUtil } from "@util/numbers"
 import { FundsModal } from "./components/FundsModal"
-import { useFundsModalStore } from "./store/fundsModalStore"
+import { MetalTradeDrawer } from "./components/MetalTradeDrawer"
+import { useFundsModalStore, useMetalTradeStore, type MetalSymbol } from "./store"
 
 const DiamondIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -116,6 +117,7 @@ export const PortfolioSection = ({
     currency = "usd",
 }: PortfolioSectionProps) => {
     const { openModal } = useFundsModalStore()
+    const { openDrawer } = useMetalTradeStore()
 
     const displayMetals = useMemo(() => {
         return ["AU", "AG", "PT", "PD"].map((symbol) => {
@@ -292,6 +294,7 @@ export const PortfolioSection = ({
                                         <Button
                                             variant="outlined"
                                             size="small"
+                                            onClick={() => openDrawer("sell", metal.symbol as MetalSymbol, accountId, metal.price)}
                                             sx={{
                                                 borderColor: "#d1d5db",
                                                 color: "#374151",
@@ -313,6 +316,7 @@ export const PortfolioSection = ({
                                         <Button
                                             variant="outlined"
                                             size="small"
+                                            onClick={() => openDrawer("buy", metal.symbol as MetalSymbol, accountId, metal.price)}
                                             sx={{
                                                 borderColor: "#d1d5db",
                                                 color: "#374151",
@@ -339,6 +343,7 @@ export const PortfolioSection = ({
                 </Box>
             </Box>
             <FundsModal />
+            <MetalTradeDrawer />
         </>
     )
 }

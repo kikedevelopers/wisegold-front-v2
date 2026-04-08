@@ -48,7 +48,10 @@
       "Bash(ls \"/Volumes/KiKe 1/development/wisegold-system/.env\"*)",
       "Bash(curl -s -X POST https://dev.wisegold.io/api/transaction/add_funds_to_account -H 'Content-Type: application/json' -H 'Origin: https://dev.wisegold.io' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NTY1MzIxOSwianRpIjoiODMxYmZkOTgtNDE5Yi00ZTQ2LTllYmMtY2QxM2MyMTA4MjQxIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6Indpc2Vnb2xkYWRtaW5AeW9wbWFpbC5jb20iLCJuYmYiOjE3NzU2NTMyMTksImNzcmYiOiI0NDg2YmQ2Yi1hYjA2LTRhY2YtODdjOS1hOWI0MmRiYzBiMjQiLCJleHAiOjE3NzU2NzEyMTl9.728GxO43D_6Qokb5E24qzGgxZ6_iHuEd8riBiLJYV1U' -d '{\"amount\": 1, \"account_id\": \"69a8648b07faffb38be5880c\"}')",
       "Bash(curl -s -X POST https://dev.wisegold.io/api/transaction/add_funds_to_account -H 'Content-Type: application/json' -H 'Origin: https://dev.wisegold.io' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NTY1MzIxOSwianRpIjoiODMxYmZkOTgtNDE5Yi00ZTQ2LTllYmMtY2QxM2MyMTA4MjQxIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6Indpc2Vnb2xkYWRtaW5AeW9wbWFpbC5jb20iLCJuYmYiOjE3NzU2NTMyMTksImNzcmYiOiI0NDg2YmQ2Yi1hYjA2LTRhY2YtODdjOS1hOWI0MmRiYzBiMjQiLCJleHAiOjE3NzU2NzEyMTl9.728GxO43D_6Qokb5E24qzGgxZ6_iHuEd8riBiLJYV1U' -d '{\"amount\": 0, \"account_id\": \"69a8648b07faffb38be5880c\"}')",
-      "Bash(pnpm build:*)"
+      "Bash(pnpm build:*)",
+      "Bash(curl:*)",
+      "Bash(pnpm tsc:*)",
+      "Bash(echo \"EXIT: $?\")"
     ]
   }
 }

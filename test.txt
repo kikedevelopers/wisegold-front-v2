@@ -1,4 +1,12 @@
 {
-    "amount": 1,
-    "account_id": "69a8648b07faffb38be5880c"
+    "account_id": "69a8648b07faffb38be5880c",
+    "asset": "AU",
+    "price_oz": 100,
+    "price_oz_process": 100,
+    "type_transaction": "sell", // sell, buy
+    "broker_fee_pct": 2,
+    "quantity_oz": 1,
+    "sub_total": 100,
+    "broker_fee": 2,
+    "total": 102
 }
